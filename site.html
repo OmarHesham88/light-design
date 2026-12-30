@@ -469,7 +469,7 @@ const T={
  oEye:['اطلب','Order'],oH:['طلبك وسعره قدامك','Your order, priced line by line'],oP:['اختار الباقات، والسعر بيتحسب بالخصومات والإضافات، والطلب يوصلني على واتساب.','Pick packages; the price is calculated with discounts and add-ons, then the order reaches me on WhatsApp.'],
  o1:['الخدمات','Services'],o2:['إضافات','Add-ons'],o3:['بياناتك','Your details'],addT:['ضيف خدمة','Add a service'],emptyC:['لسه ما اخترتش خدمة. اختار من تحت.','Nothing yet. Pick a service below.'],
  brQ:['عندك لوجو وألوان جاهزين؟','Do you already have a logo and colors?'],yn:[['أيوة، هبعتهم','Yes, I will send them'],['لا، لسه','Not yet']],br:[['','']],
- retT:['مدة الاشتراك الشهري للسوشيال','Monthly social plan length'],
+ retT:['مدة الاشتراك الشهري','Monthly plan length'],
  fName:['اسمك','Your name'],fBiz:['نشاطك','Your business'],fDet:['تفاصيل (اختياري)','Details (optional)'],fRef:['رابط تصميم مثال عاجبك (اختياري)','Link to a reference design (optional)'],howT:['نتواصل إزاي؟','How should we talk?'],
  how:[['محادثة واتساب','مكالمة واتساب','مكالمة فيديو'],['WhatsApp chat','WhatsApp call','Video call']],
  sumGo:['راجع وابعت','Review & send'],
@@ -655,7 +655,7 @@ const quote=c=>{let list=0,vol=0,ready=0,svcSet=new Set(),socialVal=0,socialList
  c.lines.forEach(l=>{if(l.k==='b'){const b=BUNDLES[l.i];list+=b.list;ready+=b.list-b.p;return}
   const s=SV[l.s];let lp,net;
   if(l.k==='t'){lp=net=s.tiers[l.i][1]}else{const base=s.unit[1][0][1];lp=base*l.q;net=unitTotal(s.unit[1],l.q)}
-  if(s.id==='social'&&l.k==='t'){lp*=c.months;net*=c.months;socialVal+=net;socialList+=lp}
+  if(s.ret&&l.k==='t'){lp*=c.months;net*=c.months;socialVal+=net;socialList+=lp}
   list+=lp;vol+=lp-net;bundleBase+=net;svcSet.add(s.id)});
  const n=svcSet.size,bPct=n>=3?.15:n===2?.10:0,bund=bundleBase*bPct,ret=socialVal*RET[c.months];
  let disc=vol+ready+Math.max(bund,ret),cap=false;
@@ -682,8 +682,8 @@ const save=()=>{try{localStorage.setItem('ld-cart',JSON.stringify(cart))}catch(e
 const toast=m=>{const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 const addLine=l=>{const same=cart.lines.find(x=>x.k===l.k&&x.s===l.s&&x.i===l.i);if(same&&l.k==='u')same.q+=l.q;else if(!same)cart.lines.push(l);save();toast(t('added'))};
 const lineName=l=>l.k==='b'?L(BUNDLES[l.i].n):L(SV[l.s].n)+' · '+(l.k==='t'?L(SV[l.s].tiers[l.i][0]):L(SV[l.s].unit[0]));
-const lineList=l=>{if(l.k==='b')return BUNDLES[l.i].list;const s=SV[l.s];const v=l.k==='t'?s.tiers[l.i][1]:s.unit[1][0][1]*l.q;return s.id==='social'&&l.k==='t'?v*cart.months:v};
-const lineAmt=l=>{if(l.k==='b')return BUNDLES[l.i].p;const s=SV[l.s];const v=l.k==='t'?s.tiers[l.i][1]:unitTotal(s.unit[1],l.q);return s.id==='social'&&l.k==='t'?v*cart.months:v};
+const lineList=l=>{if(l.k==='b')return BUNDLES[l.i].list;const s=SV[l.s];const v=l.k==='t'?s.tiers[l.i][1]:s.unit[1][0][1]*l.q;return s.ret&&l.k==='t'?v*cart.months:v};
+const lineAmt=l=>{if(l.k==='b')return BUNDLES[l.i].p;const s=SV[l.s];const v=l.k==='t'?s.tiers[l.i][1]:unitTotal(s.unit[1],l.q);return s.ret&&l.k==='t'?v*cart.months:v};
 
 /* ---------- render: services page ---------- */
 const priceH=n=>`${fmt(n)} <small>${t('egp')}</small>`;
@@ -716,12 +716,12 @@ document.addEventListener('click',e=>{
 /* ---------- render: order page ---------- */
 let addSel='social',how=0,br=-1;
 const drawOrder=()=>{
- $('lines').innerHTML=cart.lines.length?cart.lines.map((l,i)=>{const s=SV[l.s];return `<div class="line"><b>${lineName(l)}</b><small>${l.k==='t'?`${pl(s.tiers[l.i][3],'d',1)} · ${pl(s.tiers[l.i][4],'r',1)}`:l.k==='b'?L(BUNDLES[l.i].d):''}${s&&s.id==='social'&&l.k==='t'&&cart.months>1?` · × ${cart.months}`:''}</small><span class="amt">${fmt(lineList(l))} <small>${t('egp')}</small></span><button class="rm" data-rm="${i}" aria-label="${lang==='ar'?'شيل':'Remove'} ${lineName(l)}">×</button>${l.k==='u'?`<div class="qty">${L(s.unit[0])}<div class="stepper"><button data-q="${i}" data-d="-1">−</button><input data-qi="${i}" type="number" min="1" max="${s.unit[2]}" value="${l.q}" inputmode="numeric"><button data-q="${i}" data-d="1">+</button></div></div>`:''}</div>`}).join(''):`<div class="empty">${t('emptyC')}</div>`;
+ $('lines').innerHTML=cart.lines.length?cart.lines.map((l,i)=>{const s=SV[l.s];return `<div class="line"><b>${lineName(l)}</b><small>${l.k==='t'?`${pl(s.tiers[l.i][3],'d',1)} · ${pl(s.tiers[l.i][4],'r',1)}`:l.k==='b'?L(BUNDLES[l.i].d):''}${s&&s.ret&&l.k==='t'&&cart.months>1?` · × ${cart.months}`:''}</small><span class="amt">${fmt(lineList(l))} <small>${t('egp')}</small></span><button class="rm" data-rm="${i}" aria-label="${lang==='ar'?'شيل':'Remove'} ${lineName(l)}">×</button>${l.k==='u'?`<div class="qty">${L(s.unit[0])}<div class="stepper"><button data-q="${i}" data-d="-1">−</button><input data-qi="${i}" type="number" min="1" max="${s.unit[2]}" value="${l.q}" inputmode="numeric"><button data-q="${i}" data-d="1">+</button></div></div>`:''}</div>`}).join(''):`<div class="empty">${t('emptyC')}</div>`;
  $('addSvc').innerHTML=S.map(s=>`<button class="chip sm" data-as="${s.id}" aria-pressed="${s.id===addSel}">${L(s.n)}</button>`).join('')+`<button class="chip sm" data-as="bundles" aria-pressed="${addSel==='bundles'}">${t('bEye')}</button>`;
  $('addOpts').innerHTML=addSel==='bundles'?BUNDLES.map((b,i)=>`<button class="opt" data-addb="${i}"><b>${L(b.n)}</b><span>${fmt(b.p)} ${t('egp')}</span></button>`).join('')
   :SV[addSel].tiers.map(([nm,p],i)=>`<button class="opt" data-addt="${addSel}" data-i="${i}"><b>${L(nm)}</b><span>${fmt(p)} ${t('egp')}</span></button>`).join('')+(SV[addSel].unit?`<button class="opt" data-addu="${addSel}"><b>${t('perUnit')}</b><span>${fmt(SV[addSel].unit[1][0][1])} ${t('egp')} / ${L(SV[addSel].unit[0])}</span></button>`:'');
  $('addons').innerHTML=ADDONS.map(([id,nm,k,v])=>`<label class="ck"><input type="checkbox" data-ad="${id}" ${cart.addons[id]?'checked':''}><span>${L(nm)}</span>${k==='n'&&cart.addons[id]?`<div class="stepper"><button type="button" data-adq="${id}" data-d="-1">−</button><input value="${cart.addons[id]}" readonly><button type="button" data-adq="${id}" data-d="1">+</button></div>`:''}<em>${k==='pct'?'+'+v*100+'%':'+'+fmt(v)}</em></label>`).join('');
- const hasSocial=cart.lines.some(l=>l.s==='social'&&l.k==='t');$('addons').hidden=!cart.lines.length;$('retBox').hidden=!hasSocial;if(!hasSocial)cart.months=1;
+ const hasSocial=cart.lines.some(l=>SV[l.s].ret&&l.k==='t');$('addons').hidden=!cart.lines.length;$('retBox').hidden=!hasSocial;if(!hasSocial)cart.months=1;
  $('ret').innerHTML=[1,3,6].map(m=>`<button class="chip sm" data-m="${m}" aria-pressed="${cart.months===m}">${t('m'+m)}</button>`).join('');
  const needBr=cart.lines.some(l=>l.k!=='b'&&l.s!=='brand')&&!cart.lines.some(l=>l.s==='brand'||l.k==='b');$('brandQ').hidden=!needBr;if(!needBr)br=-1;
  $('br').innerHTML=t('yn').map((x,i)=>`<button class="chip sm" data-br="${i}" aria-pressed="${br===i}">${x}</button>`).join('');
@@ -737,7 +737,7 @@ const drawSum=()=>{const q=quote(cart),E=' '+t('egp'),row=(a,b,cl='')=>`<div cla
  q.saved=savD;
  $('tot').textContent=totD.toLocaleString('en');$('sbT').textContent=totD.toLocaleString('en')+E;$('tot').insertAdjacentHTML('beforeend',`<small style="font:600 14px 'IBM Plex Sans Arabic';color:#a1a1a6"> ${t('egp')}</small>`);
  const d1=q.three?Math.round(totD*.4):Math.round(totD/2),F=n=>n.toLocaleString('en');$('dep').textContent=q.total?(q.three?t('dep40')+' '+F(d1)+' · '+F(d1)+' · '+F(totD-2*d1)+E:t('dep50')+' '+F(d1)+E):'';
- const msg=[t('msgHi'),...cart.lines.map(l=>'- '+lineName(l)+(l.k==='u'?' × '+l.q:'')+(l.s==='social'&&l.k==='t'&&cart.months>1?` (${cart.months} ${lang==='ar'?'شهور':'months'})`:'')+': '+fmt(lineList(l))+E),
+ const msg=[t('msgHi'),...cart.lines.map(l=>'- '+lineName(l)+(l.k==='u'?' × '+l.q:'')+(SV[l.s].ret&&l.k==='t'&&cart.months>1?` (${cart.months} ${lang==='ar'?'شهور':'months'})`:'')+': '+fmt(lineList(l))+E),
   
   ...q.addRows.map(([nm,a,n])=>'+ '+L(nm)+(n>1?' × '+n:'')+': '+fmt(a)+E),
   q.saved?(lang==='ar'?'وفّرت: ':'You save: ')+q.saved.toLocaleString('en')+E:'',t('total')+': '+totD.toLocaleString('en')+E,(lang==='ar'?'الأسعار: ':'Prices: ')+{eg:['مصر · جنيه','Egypt · EGP'],arab:['الدول العربية · دولار','Arab countries · USD'],gulf:['الخليج والأجانب · دولار','Gulf & international · USD']}[REG][lang==='ar'?0:1],$('dep').textContent,(lang==='ar'?'الاسم: ':'Name: ')+($('nm').value.trim()||'-'),$('biz').value.trim()?(lang==='ar'?'النشاط: ':'Business: ')+$('biz').value.trim():'',$('det').value.trim()?(lang==='ar'?'التفاصيل: ':'Details: ')+$('det').value.trim():'',$('ref').value.trim()?(lang==='ar'?'تصميم مثال: ':'Reference: ')+$('ref').value.trim():'',br>=0?(lang==='ar'?'لوجو وألوان جاهزين: ':'Has logo and colors: ')+t('yn')[br]:'',(lang==='ar'?'التواصل: ':'Contact: ')+t('how')[how]].filter(Boolean).join('\n');

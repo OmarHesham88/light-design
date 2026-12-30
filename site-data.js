@@ -116,6 +116,102 @@ var SITE={
    ]
   },
   {
+   "id": "manage",
+   "n": [
+    "إدارة صفحتك كاملة",
+    "Full page management"
+   ],
+   "d": [
+    "بنستلم صفحتك شهريًا: التصميمات والريلز والكلام والنشر على إنستجرام وفيسبوك وتيك توك.",
+    "We run your page every month: designs, reels, copy and posting on Instagram, Facebook and TikTok."
+   ],
+   "smp": [
+    "sx-03",
+    "ld-02",
+    "sn-06"
+   ],
+   "tiers": [
+    [
+     [
+      "بداية",
+      "Starter"
+     ],
+     5500,
+     [
+      [
+       "15 تصميم + 2 ريل",
+       "15 designs + 2 reels"
+      ],
+      [
+       "النشر على منصتين",
+       "Posting on 2 platforms"
+      ],
+      [
+       "كتابة الكلام",
+       "Copywriting"
+      ]
+     ],
+     30,
+     2
+    ],
+    [
+     [
+      "كاملة",
+      "Full"
+     ],
+     10000,
+     [
+      [
+       "30 تصميم + 4 ريلز",
+       "30 designs + 4 reels"
+      ],
+      [
+       "النشر على إنستجرام وفيسبوك وتيك توك",
+       "Posting on Instagram, Facebook and TikTok"
+      ],
+      [
+       "كتابة الكلام وخطة نشر للشهر",
+       "Copy and a monthly posting plan"
+      ],
+      [
+       "تقرير آخر الشهر",
+       "A month-end report"
+      ]
+     ],
+     30,
+     3
+    ],
+    [
+     [
+      "مكثّفة",
+      "Plus"
+     ],
+     15000,
+     [
+      [
+       "30 تصميم + 8 ريلز + 10 ستوري",
+       "30 designs + 8 reels + 10 stories"
+      ],
+      [
+       "النشر على 3 منصات",
+       "Posting on 3 platforms"
+      ],
+      [
+       "كتابة الكلام وخطة نشر",
+       "Copy and a posting plan"
+      ],
+      [
+       "تقرير آخر الشهر",
+       "A month-end report"
+      ]
+     ],
+     30,
+     4
+    ]
+   ],
+   "ret": 1
+  },
+  {
    "id": "brand",
    "n": [
     "لوجو وهوية بصرية",
