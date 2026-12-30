@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR | السعودية لريادة الأعمال</title>
+<meta name="description" content="STAR — Solutions To Achieve Resources. تأسيس الشركات في السعودية بسرعة واحترافية مع دعم متكامل حتى بعد إتمام الخدمة.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens.css (STAR official) — headings overridden to Cairo 800 per brief ===== */
+:root{
+  --brand-primary:#8B1F3F; --brand-primary-hover:#701832; --brand-primary-subtle:rgba(139,31,63,.08);
+  --brand-secondary:#1F1F1F; --on-primary:#FFFFFF;
+  --bg-canvas:#F5F1ED; --bg-surface:#FFFFFF; --bg-inverse:#1F1F1F;
+  --text-primary:#1F1F1F; --text-secondary:#4A4A4A; --text-muted:#5F6571; --text-inverse:#F5F1ED; --accent-on-dark:#BF4A68; /* large elements on black only */
+  --neutral-gray:#6B7280; --border-subtle:rgba(31,31,31,.10); --border-strong:rgba(31,31,31,.22); --focus-ring:#8B1F3F;
+  --success:#1E7A4C; --danger:#B42318;
+  --font-display-en:"Playfair Display",Georgia,serif;
+  --font-sans:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  --leading-body-ar:1.7; --leading-heading:1.3;
+  --radius-sm:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-2xl:24px; --radius-3xl:32px; --radius-full:9999px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-expo:cubic-bezier(.16,1,.3,1); --dur-fast:150ms; --dur-base:200ms;
+  --shadow-lift:0 24px 48px -24px rgba(31,31,31,.28);
+  --shadow-note:0 18px 36px -18px rgba(31,31,31,.30), 0 2px 6px rgba(31,31,31,.06);
+}
+@media (prefers-reduced-motion: reduce){ :root{ --dur-fast:0ms; --dur-base:0ms; } }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-block-start:84px; scrollbar-color:var(--neutral-gray) var(--bg-surface); }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+body{ margin:0; background:var(--bg-surface); color:var(--text-primary); font:400 17px/var(--leading-body-ar) var(--font-sans); -webkit-font-smoothing:antialiased; overflow-x:clip; font-synthesis:none; }
+.skip{ position:absolute; inset-inline-start:16px; inset-block-start:-60px; z-index:50; background:var(--brand-primary); color:#fff; padding:10px 18px; border-radius:var(--radius-md); font-weight:700; text-decoration:none; transition:inset-block-start var(--dur-base) var(--ease-out); }
+.skip:focus{ inset-block-start:12px; }
+::selection{ background:var(--brand-primary); color:var(--on-primary); }
+input,select,textarea{ caret-color:var(--brand-primary); }
+img,svg{ display:block; max-width:100%; }
+img{ height:auto; }
+a{ color:var(--brand-primary); text-underline-offset:.3em; text-decoration-thickness:1px; }
+h1,h2,h3{ font-family:var(--font-sans); font-weight:800; line-height:1.15; margin:0; text-wrap:balance; letter-spacing:0; }
+p{ margin:0; text-wrap:pretty; }
+:focus-visible{ outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:var(--radius-sm); }
+.wrap{ width:100%; max-width:1240px; margin-inline:auto; padding-inline:16px; }
+@media (min-width:768px){ .wrap{ padding-inline:32px; } }
+.en{ font-family:var(--font-display-en); font-style:italic; font-weight:500; direction:ltr; unicode-bidi:isolate; }
+.ltr{ direction:ltr; unicode-bidi:isolate; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Pill badges */
+.pill{ display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 16px; border:1px solid var(--border-strong); border-radius:var(--radius-full); font-size:14px; font-weight:600; color:var(--text-secondary); background:var(--bg-surface); line-height:1.4; }
+.pill::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--brand-primary); }
+.on-dark .pill{ background:transparent; border-color:rgba(245,241,237,.28); color:var(--text-inverse); }
+.on-dark .pill::before{ background:var(--text-inverse); }
+.on-brand .pill{ background:transparent; border-color:rgba(255,255,255,.4); color:#fff; }
+.on-brand .pill::before{ background:#fff; }
+
+/* Buttons */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:12px 26px; border-radius:var(--radius-full); border:1px solid transparent; font:700 16px/1.2 var(--font-sans); text-decoration:none; cursor:pointer;
+  transition:background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.btn:active{ transform:translateY(1px); }
+.btn:disabled{ opacity:.5; cursor:not-allowed; }
+.btn svg{ width:18px; height:18px; }
+.btn-primary{ background:var(--brand-primary); color:var(--on-primary); }
+.btn-primary:hover{ background:var(--brand-primary-hover); }
+.btn-dark{ background:var(--brand-secondary); color:#fff; }
+.btn-dark:hover{ background:#000; }
+.btn-outline{ border-color:var(--text-primary); color:var(--text-primary); background:transparent; }
+.btn-outline:hover{ background:var(--text-primary); color:#fff; }
+.btn-white{ background:#fff; color:var(--brand-primary); }
+.btn-white:hover{ background:var(--bg-canvas); }
+.btn .arrow{ width:30px; height:30px; margin-inline-end:-14px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.16); }
+[dir="rtl"] .flip{ transform:scaleX(-1); }
+
+/* Reveal on scroll */
+.js .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease-expo), transform .9s var(--ease-expo); transition-delay:var(--d,0ms); }
+.js .reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .js .reveal{ opacity:1; transform:none; transition:none; } }
+
+/* Lift on hover */
+.lift{ transition:transform .35s var(--ease-expo), box-shadow .35s var(--ease-expo); }
+@media (hover:hover){ .lift:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lift); } }
+
+/* Section scaffolding */
+.sec{ padding-block:72px; position:relative; }
+@media (min-width:1024px){ .sec{ padding-block:120px; } }
+.sec-head{ display:grid; gap:18px; justify-items:start; margin-block-end:40px; }
+@media (min-width:1024px){ .sec-head{ margin-block-end:56px; } }
+.sec-head.center{ justify-items:center; text-align:center; }
+.h2{ font-size:clamp(34px, 5.2vw, 64px); }
+.sub{ font-size:19px; color:var(--text-secondary); max-width:46ch; }
+.bg-white{ background:var(--bg-surface); }
+.bg-ivory{ background:var(--bg-canvas); }
+.bg-black{ background:var(--bg-inverse); color:var(--text-inverse); }
+.bg-black .sub{ color:rgba(245,241,237,.72); }
+
+/* ===== Header ===== */
+.site-header{ position:sticky; inset-block-start:0; z-index:30; background:rgba(255,255,255,.94); border-block-end:1px solid transparent; transition:border-color var(--dur-base) var(--ease-out); }
+.site-header.scrolled{ border-block-end-color:var(--border-subtle); }
+.site-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:72px; }
+.brand{ width:112px; flex:none; display:block; }
+.brand svg{ width:100%; height:auto; }
+@media (min-width:1024px){ .brand{ width:132px; } }
+.nav{ display:none; gap:6px; padding:5px; background:var(--bg-canvas); border-radius:var(--radius-full); }
+.nav a{ color:var(--text-secondary); text-decoration:none; font-weight:600; font-size:15px; padding:8px 16px; border-radius:var(--radius-full); transition:background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+.nav a:hover{ background:#fff; color:var(--text-primary); }
+@media (min-width:1024px){ .nav{ display:flex; } }
+.site-header .btn{ min-height:44px; padding:10px 20px; font-size:15px; }
+.head-actions{ display:flex; align-items:center; gap:8px; }
+.menu-btn{ width:44px; height:44px; display:grid; place-items:center; border-radius:var(--radius-full); border:1px solid var(--border-strong); background:#fff; color:var(--text-primary); cursor:pointer; transition:background-color var(--dur-base) var(--ease-out); }
+.menu-btn:hover{ background:var(--bg-canvas); }
+.menu-btn svg{ width:20px; height:20px; }
+.menu-btn .x{ display:none; }
+.menu-btn[aria-expanded="true"] .x{ display:block; } .menu-btn[aria-expanded="true"] .bars3{ display:none; }
+.mnav{ position:fixed; inset-inline:0; inset-block-start:72px; z-index:29; background:#fff; border-block-end:1px solid var(--border-subtle); padding:8px 16px 20px; box-shadow:var(--shadow-lift); }
+.mnav[hidden]{ display:none; }
+.mnav a{ display:flex; align-items:center; min-height:52px; padding-inline:8px; font-weight:700; font-size:18px; color:var(--text-primary); text-decoration:none; border-block-end:1px solid var(--border-subtle); }
+.mnav a:hover{ color:var(--brand-primary); }
+.mnav .btn{ margin-block-start:16px; width:100%; border:0; color:#fff; }
+@media (min-width:1024px){ .menu-btn,.mnav{ display:none !important; } }
+@media (max-width:359px){ .site-header .btn{ padding-inline:14px; font-size:14px; } }
+
+/* ===== Hero ===== */
+.hero{ padding-block:48px 0; text-align:center; }
+@media (min-width:1024px){ .hero{ padding-block:72px 0; } }
+.hero h1{ font-size:clamp(46px, 9vw, 112px); line-height:1.08; margin-block-start:22px; }
+.hero h1 em{ font-style:normal; color:var(--brand-primary); }
+.hero .sub{ margin:20px auto 0; font-size:clamp(18px, 2vw, 22px); max-width:40ch; }
+.hero .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-block-start:32px; }
+.hero-media{ position:relative; margin-block-start:48px; }
+@media (min-width:1024px){ .hero-media{ margin-block-start:64px; } }
+.hero-frame{ position:relative; border-radius:var(--radius-2xl); overflow:hidden; aspect-ratio:4/5; background:var(--bg-canvas); }
+@media (min-width:640px){ .hero-frame{ aspect-ratio:16/10; } }
+@media (min-width:1024px){ .hero-frame{ aspect-ratio:21/9; } }
+.hero-frame img{ width:100%; height:100%; object-fit:cover; transform:scale(var(--hs,1.08)); transform-origin:center 40%; will-change:transform; }
+.hero-frame::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(31,31,31,.55), rgba(31,31,31,0) 45%); }
+.badge-float{ position:absolute; z-index:2; display:flex; align-items:center; gap:14px; background:#fff; border-radius:var(--radius-xl); padding:14px 18px; box-shadow:var(--shadow-note); text-align:start; }
+.badge-count{ inset-block-end:20px; inset-inline-start:20px; }
+.badge-count b{ font-size:34px; font-weight:800; line-height:1; color:var(--brand-primary); }
+.badge-count span{ font-size:14px; font-weight:600; color:var(--text-secondary); line-height:1.35; }
+.badge-star{ inset-block-start:20px; inset-inline-end:20px; background:var(--brand-primary); color:#fff; padding:12px 16px; gap:10px; font-weight:700; font-size:14px; }
+.badge-star svg{ width:34px; height:34px; }
+.badge-star .star-line path{ fill:none; stroke:#fff; stroke-width:14; stroke-dasharray:1; stroke-dashoffset:1; animation:draw 2.2s cubic-bezier(.65,0,.35,1) .4s forwards; }
+.badge-star .star-fill{ opacity:0; animation:fillIn .6s var(--ease-out) 2.2s forwards; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+@keyframes fillIn{ to{ opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .badge-star .star-line{ display:none; } .badge-star .star-fill{ opacity:1; animation:none; } }
+@media (max-width:639px){ .badge-star{ display:none; } .badge-count{ inset-inline:12px; inset-block-end:12px; } }
+.hero-bars{ position:absolute; inset-block-start:-28px; inset-inline-end:-10px; width:150px; height:72px; display:flex; gap:8px; z-index:-1; }
+.hero-bars i{ flex:1; transform:skewX(-28deg); }
+.hero-bars i:first-child{ background:var(--brand-primary); flex:2; }
+.hero-bars i:last-child{ background:var(--brand-secondary); }
+@media (max-width:767px){ .hero-bars{ display:none; } }
+
+/* Authorities strip */
+.strip{ margin-block-start:40px; padding-block:22px; border-block:1px solid var(--border-subtle); overflow:hidden; display:flex; align-items:center; gap:28px; }
+.strip > p{ flex:none; font-size:14px; font-weight:700; color:var(--text-muted); padding-inline-start:4px; }
+.marquee{ flex:1; overflow:hidden; mask-image:linear-gradient(to left, transparent, #000 8%, #000 92%, transparent); }
+.marquee ul{ list-style:none; margin:0; padding:0; display:flex; gap:40px; width:max-content; animation:slide 38s linear infinite; }
+.marquee li{ display:flex; align-items:center; gap:40px; white-space:nowrap; font-size:19px; font-weight:700; color:var(--text-secondary); }
+.marquee li::after{ content:""; width:18px; height:6px; background:var(--brand-primary); transform:skewX(-28deg); }
+@keyframes slide{ to{ transform:translateX(50%); } }
+@media (prefers-reduced-motion: reduce){ .marquee ul{ animation:none; flex-wrap:wrap; width:auto; } }
+@media (max-width:767px){ .strip{ flex-direction:column; align-items:stretch; gap:12px; } .strip > p{ text-align:center; } }
+
+/* ===== Services bento ===== */
+.bento{ display:grid; gap:16px; grid-template-columns:1fr; }
+@media (min-width:768px){ .bento{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1024px){ .bento{ grid-template-columns:repeat(4,1fr); grid-auto-rows:minmax(280px,auto); gap:20px; } }
+.tile{ position:relative; border-radius:var(--radius-2xl); overflow:hidden; padding:28px; display:flex; flex-direction:column; gap:12px; min-height:280px; isolation:isolate; }
+.tile h3{ font-size:clamp(26px, 2.6vw, 34px); }
+.tile p{ color:var(--text-secondary); max-width:36ch; }
+.tile .more{ margin-block-start:auto; display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; color:inherit; min-height:44px; }
+.tile .more svg{ width:18px; height:18px; transition:transform var(--dur-base) var(--ease-out); }
+.tile .more:hover svg{ transform:translateX(-4px) scaleX(-1); }
+.t-photo{ color:#fff; justify-content:flex-end; min-height:420px; }
+@media (min-width:1024px){ .t-photo{ grid-column:span 2; grid-row:span 2; min-height:600px; } }
+.t-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform 1.2s var(--ease-expo); }
+.t-photo::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top, rgba(31,31,31,.88) 0%, rgba(31,31,31,.2) 55%, rgba(31,31,31,0) 100%); }
+.t-photo:hover img{ transform:scale(1.04); }
+.t-photo h3{ font-size:clamp(34px, 4vw, 52px); }
+.t-photo p{ color:rgba(255,255,255,.85); }
+.t-photo .more{ margin-block-start:8px; }
+.t-black{ background:var(--bg-inverse); color:#fff; }
+@media (min-width:1024px){ .t-black{ grid-column:span 2; } }
+.t-black p{ color:rgba(245,241,237,.75); }
+.tags{ display:flex; flex-wrap:wrap; gap:8px; margin-block-start:auto; padding-block-start:12px; }
+.tags span{ padding:8px 14px; border-radius:var(--radius-full); background:#fff; color:var(--text-primary); font-size:14px; font-weight:700; }
+.tags span:nth-child(2){ transform:rotate(-3deg); }
+.tags span:nth-child(3){ background:var(--brand-primary); color:#fff; transform:rotate(2deg); }
+.tags span:nth-child(5){ transform:rotate(-2deg); }
+.t-brand{ background:var(--brand-primary); color:#fff; }
+.t-brand p{ color:rgba(255,255,255,.85); }
+.t-brand .mark{ position:absolute; inset-block-end:-30px; inset-inline-start:-24px; width:190px; height:190px; color:rgba(255,255,255,.12); z-index:-1; }
+.t-white{ background:#fff; border:1px solid var(--border-subtle); }
+.t-white .thumbs{ display:flex; margin-block-start:auto; }
+.t-white .thumbs img{ width:56px; height:56px; border-radius:50%; object-fit:cover; border:3px solid #fff; margin-inline-start:-14px; }
+.t-white .thumbs img:first-child{ margin-inline-start:0; }
+.t-white .thumbs span{ width:56px; height:56px; border-radius:50%; border:3px solid #fff; margin-inline-start:-14px; background:var(--bg-canvas); display:grid; place-items:center; color:var(--brand-primary); }
+.t-white .thumbs span svg{ width:22px; height:22px; }
+
+/* ===== Numbers ===== */
+.numbers{ overflow:hidden; }
+.numbers .watermark{ position:absolute; inset-inline:0; inset-block-end:-0.18em; text-align:center; font-family:var(--font-display-en); font-style:italic; font-weight:600; font-size:clamp(140px, 30vw, 420px); line-height:1; color:var(--accent-on-dark); opacity:.16; pointer-events:none; user-select:none; direction:ltr; }
+.stats{ display:grid; gap:0; grid-template-columns:1fr; position:relative; }
+@media (min-width:768px){ .stats{ grid-template-columns:repeat(3,1fr); } }
+.stat{ padding-block:28px; border-block-start:1px solid rgba(245,241,237,.16); }
+@media (min-width:768px){ .stat{ padding:36px 0; } .stat + .stat{ padding-inline-start:32px; border-inline-start:1px solid rgba(245,241,237,.16); } }
+.stat b{ display:block; font-size:clamp(72px, 10vw, 136px); font-weight:800; line-height:1; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.stat b sup{ font-size:.45em; color:var(--accent-on-dark); vertical-align:top; position:relative; inset-block-start:.25em; }
+.stat p{ margin-block-start:14px; font-size:19px; font-weight:600; color:rgba(245,241,237,.82); max-width:24ch; }
+
+/* ===== Why: scroll story ===== */
+.story{ display:grid; gap:40px; }
+@media (min-width:1024px){ .story{ grid-template-columns:1fr 1fr; gap:64px; align-items:start; } }
+.story-stage{ display:none; }
+.story-stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.06); transition:opacity .9s var(--ease-expo), transform 1.6s var(--ease-expo); }
+.story-stage img.on{ opacity:1; transform:none; }
+@media (min-width:1024px){ .story-stage{ display:block; position:sticky; inset-block-start:110px; height:calc(100vh - 150px); max-height:680px; border-radius:var(--radius-2xl); overflow:hidden; background:var(--bg-canvas); } }
+.story-steps{ display:grid; gap:48px; }
+@media (min-width:640px) and (max-width:1023px){ .story-steps{ grid-template-columns:repeat(2,1fr); gap:40px 24px; } .story-step:last-child{ grid-column:1/-1; } .story-step:last-child img{ aspect-ratio:21/9; } }
+.story-step img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:var(--radius-2xl); margin-block-end:20px; }
+@media (min-width:1024px){ .story-steps{ gap:0; } .story-step{ min-height:72vh; display:flex; flex-direction:column; justify-content:center; } .story-step img{ display:none; } }
+.story-step h3{ font-size:clamp(36px, 4.6vw, 60px); color:var(--text-primary); transition:color .5s var(--ease-out); }
+.story-step p{ margin-block-start:14px; font-size:20px; color:var(--text-secondary); max-width:34ch; }
+@media (min-width:1024px){ .js .story-step h3{ color:rgba(31,31,31,.18); } .js .story-step.on h3{ color:var(--text-primary); } .js .story-step.on h3 em{ color:var(--brand-primary); } }
+.story-step h3 em{ font-style:normal; }
+@media (max-width:1023px){ .story-step h3{ font-size:clamp(28px, 6vw, 40px); } .story-step h3 em{ color:var(--brand-primary); } }
+
+/* ===== Process: straight track (the logo's diagonal as markers) ===== */
+.track{ list-style:none; margin:0; padding:0; display:grid; gap:32px; position:relative; }
+.track::before{ content:""; position:absolute; inset-block:28px 28px; inset-inline-start:27px; width:2px; background:var(--border-strong); }
+.step{ position:relative; display:grid; grid-template-columns:56px 1fr; gap:20px; align-items:start; }
+.step .seg{ width:56px; height:56px; display:grid; place-items:center; position:relative; }
+.step .seg::before{ content:""; position:absolute; inset:0 8px; background:var(--bg-canvas); border:1.5px solid var(--text-primary); transform:skewX(-20deg); transition:background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.step .seg b{ position:relative; font:800 22px/1 var(--font-sans); font-variant-numeric:tabular-nums; }
+.step:first-child .seg::before, .step:hover .seg::before{ background:var(--brand-primary); border-color:var(--brand-primary); }
+.step:first-child .seg b, .step:hover .seg b{ color:#fff; }
+.step h3{ font-size:24px; }
+.step p{ margin-block-start:8px; color:var(--text-secondary); max-width:30ch; }
+@media (min-width:1024px){
+  .track{ grid-template-columns:repeat(4,1fr); gap:32px; }
+  .track::before{ inset-block:27px auto; inset-inline:28px 0; width:auto; height:2px; }
+  .step{ grid-template-columns:1fr; gap:24px; }
+}
+
+/* ===== Clients ledger ===== */
+.clients{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; border-block-start:1px solid var(--text-primary); }
+@media (min-width:640px){ .clients{ grid-template-columns:repeat(2,1fr); column-gap:32px; } }
+@media (min-width:1024px){ .clients{ grid-template-columns:repeat(3,1fr); column-gap:40px; } }
+.clients li{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding-block:20px; border-block-end:1px solid var(--border-strong); transition:color var(--dur-base) var(--ease-out); }
+.clients li:hover{ color:var(--brand-primary); }
+.clients .nm{ font-family:var(--font-sans); font-weight:800; font-size:clamp(17px, 1.6vw, 20px); direction:ltr; unicode-bidi:isolate; letter-spacing:.01em; }
+.clients .ix{ font-weight:700; font-size:15px; color:var(--text-muted); font-variant-numeric:tabular-nums; direction:ltr; flex:none; }
+.clients li.feat{ background:var(--brand-primary); color:#fff; border-radius:var(--radius-xl); padding:20px; border:0; margin-block:8px; }
+.clients li.feat .ix{ color:#fff; }
+
+/* ===== About: bento ===== */
+.about-grid{ display:grid; gap:16px; }
+@media (min-width:1024px){ .about-grid{ grid-template-columns:repeat(12,1fr); gap:20px; } }
+.ab{ border-radius:var(--radius-2xl); padding:28px; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:14px; }
+@media (min-width:768px){ .ab{ padding:36px; } }
+.ab h3{ font-size:clamp(26px, 2.8vw, 36px); }
+.ab p{ font-size:18px; }
+.ab-main{ background:#fff; border:1px solid var(--border-subtle); }
+@media (min-width:1024px){ .ab-main{ grid-column:span 7; grid-row:span 2; } }
+.ab-main p{ color:var(--text-secondary); max-width:58ch; font-size:19px; }
+.ab-main p strong{ color:var(--text-primary); }
+.branches{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block-start:auto; padding-block-start:12px; }
+.branches b{ font-size:15px; margin-inline-end:6px; }
+.branches span{ padding:8px 16px; border-radius:var(--radius-full); background:var(--bg-canvas); font-weight:700; font-size:15px; }
+.ab-photo{ padding:0; min-height:260px; }
+@media (min-width:1024px){ .ab-photo{ grid-column:span 5; } }
+.ab-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ab-vision{ background:var(--bg-inverse); color:var(--text-inverse); }
+.ab-mission{ background:var(--brand-primary); color:#fff; }
+@media (min-width:1024px){ .ab-vision,.ab-mission{ grid-column:span 6; } .ab-photo{ grid-row:span 1; } }
+.ab-vision p,.ab-mission p{ color:rgba(255,255,255,.88); }
+.ab-vision .ico{ width:44px; height:44px; color:var(--accent-on-dark); }
+.ab-mission .ico{ width:44px; height:44px; color:#fff; }
+
+/* ===== Trust badge ===== */
+.trust{ display:inline-flex; align-items:center; gap:12px; margin-block-start:28px; padding:10px 18px 10px 12px; border-radius:var(--radius-full); background:var(--bg-canvas); font-size:15px; font-weight:700; color:var(--text-primary); text-align:start; }
+.trust i{ width:34px; height:34px; border-radius:50%; background:var(--brand-primary); color:#fff; display:grid; place-items:center; flex:none; }
+.trust svg{ width:18px; height:18px; }
+
+/* ===== Service groups ===== */
+.svc-list{ list-style:none; margin:auto 0 0; padding:12px 0 0; display:grid; gap:0; }
+.svc-list li{ display:flex; align-items:center; gap:12px; padding-block:12px; border-block-start:1px solid currentColor; border-color:var(--border-subtle); font-weight:700; font-size:17px; }
+.t-black .svc-list li, .t-brand .svc-list li{ border-color:rgba(255,255,255,.18); }
+.svc-list li::before{ content:""; width:8px; height:8px; flex:none; transform:rotate(45deg); background:var(--brand-primary); }
+.t-black .svc-list li::before{ background:var(--accent-on-dark); }
+.t-brand .svc-list li::before{ background:#fff; }
+.t-photo .svc-list li{ border-color:rgba(255,255,255,.25); }
+.t-photo .svc-list li::before{ background:#fff; }
+.t-brand .mark{ width:220px; height:220px; }
+
+/* ===== Company types & licenses ===== */
+.types{ display:grid; gap:16px; margin-block-start:16px; }
+@media (min-width:1024px){ .types{ margin-block-start:20px; } }
+@media (min-width:1024px){ .types{ grid-template-columns:7fr 5fr; gap:20px; } }
+.type-card{ background:#fff; border-radius:var(--radius-2xl); padding:28px; border:1px solid var(--border-subtle); }
+.type-card.dark{ background:var(--bg-inverse); color:var(--text-inverse); border:0; }
+.type-card h3{ font-size:20px; margin-block-end:16px; }
+.chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.chips span{ padding:10px 18px; border-radius:var(--radius-full); border:1px solid var(--border-strong); font-weight:700; font-size:16px; background:var(--bg-canvas); }
+.type-card.dark .chips span{ background:transparent; border-color:rgba(245,241,237,.28); color:var(--text-inverse); }
+
+/* ===== FAQ ===== */
+.faq-grid{ display:grid; gap:32px; }
+@media (min-width:1024px){ .faq-grid{ grid-template-columns:5fr 7fr; gap:64px; } }
+.faq-list{ display:grid; gap:10px; }
+.faq details{ background:#fff; border-radius:var(--radius-xl); border:1px solid var(--border-subtle); transition:border-color var(--dur-base) var(--ease-out); }
+.faq details[open]{ border-color:var(--border-strong); }
+.faq summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px; font-weight:700; font-size:18px; min-height:44px; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary:hover{ color:var(--brand-primary); }
+.faq .pm{ flex:none; width:34px; height:34px; border-radius:50%; background:var(--bg-canvas); display:grid; place-items:center; transition:transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+.faq .pm svg{ width:16px; height:16px; }
+.faq details[open] .pm{ transform:rotate(45deg); background:var(--brand-primary); color:#fff; }
+.faq details p{ padding:0 22px 22px; color:var(--text-secondary); max-width:60ch; }
+.faq-photo{ border-radius:var(--radius-2xl); overflow:hidden; margin-block-start:32px; aspect-ratio:4/3; }
+.faq-photo img{ width:100%; height:100%; object-fit:cover; }
+@media (max-width:1023px){ .faq-photo{ display:none; } }
+
+/* ===== CTA ===== */
+.cta-sec{ padding-block:24px 72px; }
+@media (min-width:1024px){ .cta-sec{ padding-block:40px 120px; } }
+.cta{ position:relative; overflow:hidden; isolation:isolate; background:var(--brand-primary); color:#fff; border-radius:var(--radius-3xl); padding:40px 20px; display:grid; gap:36px; }
+@media (min-width:768px){ .cta{ padding:56px 48px; } }
+@media (min-width:1024px){ .cta{ grid-template-columns:5fr 6fr; gap:56px; padding:72px; align-items:center; } }
+.cta h2{ font-size:clamp(40px, 6vw, 80px); line-height:1.08; margin-block-start:18px; }
+.cta .lead{ margin-block-start:18px; font-size:19px; color:rgba(255,255,255,.86); max-width:36ch; }
+.cta .bars{ position:absolute; z-index:-1; inset-block-start:0; inset-inline-start:-40px; width:260px; height:110px; display:flex; gap:10px; }
+.cta .bars i{ flex:1; transform:skewX(-28deg); }
+.cta .bars i:first-child{ background:var(--brand-secondary); flex:2; }
+.cta .bars i:last-child{ background:rgba(255,255,255,.9); }
+.contact-row{ display:flex; flex-wrap:wrap; gap:10px; margin-block-start:28px; }
+.contact-row a{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:var(--radius-full); border:1px solid rgba(255,255,255,.35); color:#fff; text-decoration:none; font-weight:600; font-size:15px; transition:background-color var(--dur-base) var(--ease-out); }
+.contact-row a:hover{ background:rgba(255,255,255,.12); }
+.contact-row svg{ width:18px; height:18px; }
+.form{ background:#fff; color:var(--text-primary); border-radius:var(--radius-2xl); padding:24px; display:grid; gap:16px; }
+@media (min-width:768px){ .form{ padding:32px; grid-template-columns:1fr 1fr; gap:18px; } .form .full{ grid-column:1/-1; } }
+.field{ display:grid; gap:6px; }
+.field label{ font-weight:700; font-size:14px; }
+.field label small{ font-weight:400; color:var(--text-muted); }
+.field input,.field select,.field textarea{ width:100%; min-height:50px; padding:12px 16px; background:#fff; color:var(--text-primary); border:1px solid var(--border-strong); border-radius:var(--radius-lg); font:400 16px/1.5 var(--font-sans); transition:border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+.field textarea{ min-height:96px; resize:vertical; }
+.field select{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6571' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:18px; background-position:left 14px center; padding-inline-start:40px; }
+.field ::placeholder{ color:var(--text-muted); opacity:1; }
+.field input:hover,.field select:hover,.field textarea:hover{ border-color:var(--text-secondary); }
+.field input:focus,.field select:focus,.field textarea:focus{ outline:none; border-color:var(--brand-primary); box-shadow:0 0 0 3px var(--brand-primary-subtle), 0 0 0 1px var(--brand-primary); }
+.field.invalid input,.field.invalid select{ border-color:var(--danger); }
+.field .err{ color:var(--danger); font-size:14px; }
+.field .err:empty{ display:none; }
+.submit-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+.submit-row .note-s{ font-size:14px; color:var(--text-muted); }
+.status{ font-size:14px; font-weight:700; color:var(--success); }
+
+/* ===== Footer ===== */
+.site-footer{ background:var(--bg-inverse); color:var(--text-inverse); }
+.site-footer .wrap{ padding-block:64px 32px; }
+.foot-top{ display:grid; gap:40px; }
+@media (min-width:768px){ .foot-top{ grid-template-columns:1.5fr 1fr 1fr 1fr; } }
+.foot-logo{ width:180px; }
+.foot-logo svg{ width:100%; height:auto; }
+.site-footer p{ color:rgba(245,241,237,.75); margin-block-start:16px; max-width:34ch; }
+.site-footer h3{ font-size:16px; font-weight:800; margin-block-end:14px; }
+.site-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.site-footer li{ color:rgba(245,241,237,.75); }
+.site-footer a{ color:var(--text-inverse); text-decoration:none; }
+.site-footer a:hover{ color:var(--text-inverse); text-decoration:underline; }
+.socials{ display:flex; gap:10px; margin-block-start:24px; }
+.socials a{ width:44px; height:44px; display:grid; place-items:center; border:1px solid rgba(245,241,237,.22); border-radius:50%; color:var(--text-inverse); transition:background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.socials a:hover{ background:rgba(245,241,237,.08); border-color:var(--text-inverse); text-decoration:none; }
+.socials svg{ width:20px; height:20px; }
+.foot-word{ margin-block-start:56px; font-family:var(--font-display-en); font-style:italic; font-weight:500; font-size:clamp(28px, 6vw, 80px); line-height:1.1; color:var(--text-inverse); direction:ltr; text-align:center; }
+.foot-word b{ color:var(--accent-on-dark); font-weight:600; }
+.legal{ margin-block-start:32px; padding-block-start:22px; border-block-start:1px solid rgba(245,241,237,.14); font-size:14px; color:rgba(245,241,237,.68); text-align:center; }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#content">تجاوز إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="STAR — السعودية لريادة الأعمال، الصفحة الرئيسية"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="128 262 766 392"><defs><mask id="lp" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path d="M403.86,448.33c0,2.71.34,5.54-.58,8.15l-26.68-7.05,27.26-1.1Z" fill="#000"/><path d="M564.6,483.13c14.76.18,29.42,0,44-.53l-14.33-34.96-41.07-.28,25.87-71.18,58.82,157.65c-22.96-19.49-47.18-35.64-73.29-50.7Z" fill="#000"/></mask></defs><g mask="url(#lp)"><path d="M191.38,577.35c.27,1.55.27,2.76-.28,3.82l-50.34-.02.05-40.6c.88-.52,2.01-.44,2.74-.01,5.78,23.02,25.08,34.96,47.84,36.8Z" fill="#1F1F1F"/><path d="M882.72,581.68l-42.67-.11c-13.38-.03-24.65-7.5-30.84-19.2-3.85-7.28-5.63-15.04-7.49-23.17l-7.21-31.43c-1.9-8.29-5.68-15.48-10.49-22.42-8.89-12.83-23.41-19.37-38.93-17.49-.9-1.23-1.49-2.57-1.56-4.36,19.81-12.71,35.37-31.61,42.6-54.37,12.47-39.25-4.46-84.9-46.18-93.07-.95-.19-.99-1.28-.71-1.79.4-.71,1.21-.58,2.12-.6,15.7-.4,30.76,2.22,44.23,9.98,19.3,11.12,31.56,30.12,33.06,52.44,1.2,30.6-8.44,64.25-33.71,82.92,14.48,2.23,25.65,10.51,32.58,22.81,4.69,8.32,7.24,17.17,10.2,26.31l8.93,27.6c5.99,18.51,25.01,40.74,46.18,42,.17,1.28.23,2.17-.12,3.94Z" fill="#1F1F1F"/><path d="M499.72,581.55l-19.02.13c-5.48.04-9.07-5.45-7.51-10.65l22.18-62.74,31.6,14.68-18.15,52.19c-1.7,3.37-4.93,6.36-9.1,6.39Z" fill="#8B1F3F"/><path d="M287.3,562.43c2.62-16.65-.93-31.46-11.22-44.15-7.48-9.23-16-16.87-25.54-24.11-23.88-18.14-50.53-32.12-75.14-49.75-8.76-6.28-16.48-13-23.31-21.24-10.77-13.32-15.54-29.44-13.78-46.6,1.77-17.28,7.39-34.09,18.5-47.86-5.93,20.43-1.63,40.3,12.59,55.26,14.3,15.56,35.62,27.44,54.12,38.62,24.82,15,53.03,33.23,69.01,57.34,6.92,10.58,10.71,22.13,10.68,34.9-.95,16.82-5.44,33.2-15.89,47.59Z" fill="#1F1F1F"/><path d="M403.86,448.33l-.44,1.48-16.75.77,15.95,4.22.66,1.69c.15.16.46.42.69.3l.08,83.54c0,13.74,3.24,26.16,15.44,32.66,5.54,2.95,11.52,4.08,17.91,4.56.4,1.39.46,2.49-.08,3.77l-106.32-.06c-.9-.52-.83-3.63.37-3.76,9.18-.94,18.43-3.33,24.5-10.61,4.94-5.93,7.68-13.96,7.68-22.25v-192.62c0-7.68-2.13-14.94-6.17-20.91-10.8-15.97-40.67-14.81-58.9-7.16-12.8,5.38-21.83,15.83-25.95,28.86-.29.93-3.22,1.22-3.22.5l-.12-39.59h228.68s-.02,39.48-.02,39.48c0,.53-1.87.7-2.25.26-1.75-2.03-5.29-23.53-29.92-31.4-13.09-4.18-27.03-4.88-40.24-1.27-15.22,4.16-21.32,17.79-21.35,33.35l-.22,94.2Z" fill="#1F1F1F"/><path d="M646.38,448.14l64.26-.42,9.76,24.52c1.47,3.69-1.47,10.58-6.04,10.63-18.79-.15-37.47.02-56.05.53l20.42,64.32,32.01,99.9c-30.49-35.83-63.96-66.82-101.83-93.84-48.92-34.9-98.38-58.99-154.38-80.18-16.96-6.42-33.52-12.05-50.56-16.81-.53.62-.75.51-.69-.3-1.5-1.4-1.51-7.33.58-8.15l83.89-.88c8.82-.13,17.58-.36,26.3-.71l62.71-165.06c.35-.93,1.1-1.15,1.49-1.29.57-.21,1.79-.17,2.23.97l64.69,165.1,1.21,1.69Z" fill="#8B1F3F"/><path d="M710.64,447.72l-64.26.42,64.26-.42Z" fill="#8B1F3F"/><path d="M714.36,482.87l-56.05.53c-.15-.3-.2-.76.52-.76l55.53.23Z" fill="#8B1F3F"/><path d="M514.05,446.74c-.21.56-.29.86-1.3.85l-24.99-.14c.31-.31.81-.57,1.53-.61l24.76-.09Z" fill="#8B1F3F"/><path d="M608.59,482.6c.09.21-.34.83-.91.83l-43.08-.3,44-.53Z" fill="#8B1F3F"/><rect x="552.89" y="449.05" width="39.82" height=".73" fill="#8B1F3F"/><rect x="645.31" y="449.05" width="39.09" height=".73" fill="#8B1F3F"/></g></svg></a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#about">من نحن</a>
+      <a href="#services">الخدمات</a>
+      <a href="#process">طريقة العمل</a>
+      <a href="#clients">عملاؤنا</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-primary" href="#booking">احجز استشارة</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><svg class="bars3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="التنقل على الجوال" hidden>
+    <a href="#about">من نحن</a><a href="#services">الخدمات</a><a href="#process">طريقة العمل</a><a href="#clients">عملاؤنا</a><a href="#faq">الأسئلة الشائعة</a>
+    <a class="btn btn-primary" href="#booking">احجز استشارة</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ===== Hero (white) ===== -->
+  <section class="hero bg-white" id="content" aria-labelledby="hero-title" tabindex="-1">
+    <div class="wrap">
+      <span class="pill reveal">تأسيس الشركات في المملكة</span>
+      <h1 id="hero-title" class="reveal" style="--d:80ms">أسّس شركتك في <em>السعودية</em></h1>
+      <p class="sub reveal" style="--d:160ms">من الفكرة إلى السجل التجاري، ونبقى معك بعدها.</p>
+      <div class="actions reveal" style="--d:240ms">
+        <a class="btn btn-primary" href="#booking">احجز استشارة مجانية <span class="arrow"><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-outline" href="#services">اكتشف خدماتنا</a>
+      </div>
+      <p class="trust reveal" style="--d:280ms"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i>الممثل القانوني للغرفة التجارية لأوروبا الشرقية</p>
+
+      <div class="hero-media reveal" style="--d:320ms">
+        <div class="hero-bars" aria-hidden="true"><i></i><i></i></div>
+        <div class="hero-frame">
+          <img id="hero-img" src="../img/star-fees.webp" alt="برج الفيصلية ومبانٍ حديثة في مدينة الرياض" fetchpriority="high" width="2000" height="1333">
+        </div>
+        <div class="badge-float badge-count"><b class="ltr">+500</b><span>شركة تم<br>تأسيسها</span></div>
+        <div class="badge-float badge-star" aria-hidden="true">
+          <svg viewBox="337.85 240.3 447.3 447.3">
+            <g class="star-fill" fill="#fff">
+              <path d="M499.72,581.55l-19.02.13c-5.48.04-9.07-5.45-7.51-10.65l22.18-62.74,31.6,14.68-18.15,52.19c-1.7,3.37-4.93,6.36-9.1,6.39Z"/>
+              <path d="M646.38,448.14l64.26-.42,9.76,24.52c1.47,3.69-1.47,10.58-6.04,10.63-18.79-.15-37.47.02-56.05.53l20.42,64.32,32.01,99.9c-30.49-35.83-63.96-66.82-101.83-93.84-48.92-34.9-98.38-58.99-154.38-80.18-16.96-6.42-33.52-12.05-50.56-16.81-.53.62-.75.51-.69-.3-1.5-1.4-1.51-7.33.58-8.15l83.89-.88c8.82-.13,17.58-.36,26.3-.71l62.71-165.06c.35-.93,1.1-1.15,1.49-1.29.57-.21,1.79-.17,2.23.97l64.69,165.1,1.21,1.69Z"/>
+            </g>
+            <g class="star-line"><path pathLength="1" d="M646.38,448.14l64.26-.42,9.76,24.52c1.47,3.69-1.47,10.58-6.04,10.63-18.79-.15-37.47.02-56.05.53l20.42,64.32,32.01,99.9c-30.49-35.83-63.96-66.82-101.83-93.84-48.92-34.9-98.38-58.99-154.380-80.18-16.96-6.42-33.52-12.05-50.56-16.81-.53.62-.75.51-.69-.3-1.5-1.4-1.51-7.33.58-8.15l83.89-.88c8.82-.13,17.58-.36,26.3-.71l62.71-165.06c.35-.93,1.1-1.15,1.49-1.29.57-.21,1.79-.17,2.23.97l64.69,165.1,1.21,1.69Z"/></g>
+          </svg>
+          خبرة +15 عامًا
+        </div>
+      </div>
+
+      <div class="strip">
+        <p>جهات مرتبطة بإجراءات تأسيس وتشغيل الأعمال</p>
+        <div class="marquee" aria-label="جهات مرتبطة بإجراءات تأسيس وتشغيل الأعمال">
+          <ul>
+            <li>وزارة التجارة</li><li>الهيئة العامة للاستثمار</li><li>هيئة الزكاة والضريبة والجمارك</li><li>الهيئة العامة للغذاء والدواء</li><li>وزارة الطاقة</li><li>مدن</li><li>الصادرات السعودية</li><li>صندوق التنمية الصناعية السعودي</li><li>وزارة العمل والتنمية الاجتماعية</li>
+            <li aria-hidden="true">وزارة التجارة</li><li aria-hidden="true">الهيئة العامة للاستثمار</li><li aria-hidden="true">هيئة الزكاة والضريبة والجمارك</li><li aria-hidden="true">الهيئة العامة للغذاء والدواء</li><li aria-hidden="true">وزارة الطاقة</li><li aria-hidden="true">مدن</li><li aria-hidden="true">الصادرات السعودية</li><li aria-hidden="true">صندوق التنمية الصناعية السعودي</li><li aria-hidden="true">وزارة العمل والتنمية الاجتماعية</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About + vision/mission (ivory) ===== -->
+  <section class="sec bg-ivory" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">من نحن</span>
+        <h2 id="about-title" class="h2 reveal" style="--d:80ms">شريكك من الفكرة للتأسيس</h2>
+      </div>
+      <div class="about-grid">
+        <article class="ab ab-main lift reveal">
+          <p>شركة سعودية رائدة في الاستشارات الإدارية والخدمات اللوجستية <strong>لروّاد الأعمال والمستثمرين المحليين والأجانب</strong>. نمتلك كوادر متخصصة وشبكة واسعة من شركاء النجاح والخبراء في مختلف القطاعات. كما تُعد الشركة الممثل القانوني للغرفة التجارية لأوروبا الشرقية، إلى جانب شراكات استراتيجية مع عدة شركات أوروبية في مجالات استثمارية متنوعة.</p>
+          <div class="branches"><b>فروعنا</b><span>السعودية</span><span>مصر</span><span>البحرين</span></div>
+        </article>
+        <div class="ab ab-photo reveal" style="--d:80ms"><img src="../img/star-paper.webp" alt="رجل أعمال يوقّع مستندًا على مكتب" loading="lazy" width="1000" height="667"></div>
+        <article class="ab ab-vision lift reveal" style="--d:120ms">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <h3>رؤيتنا</h3>
+          <p>أن نكون الشريك الإقليمي الرائد في تمكين روّاد الأعمال والمستثمرين من خلال تقديم حلول استشارية ولوجستية مبتكرة تُسهم في نمو الأعمال وتعزيز قدرتها على المنافسة محلياً ودولياً.</p>
+        </article>
+        <article class="ab ab-mission lift reveal" style="--d:200ms">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+          <h3>رسالتنا</h3>
+          <p>نسعى لدعم قطاعات الأعمال عبر تقديم استشارات إدارية متخصصة وخدمات لوجستية موثوقة، إلى جانب شراكات دولية استراتيجية، بما يضمن لعملائنا تحقيق كفاءة تشغيلية عالية، وحضور قوي في الأسواق، ونجاح مستدام.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services bento (white) ===== -->
+  <section class="sec bg-white" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">خدماتنا</span>
+        <h2 id="services-title" class="h2 reveal" style="--d:80ms">كل ما تحتاجه للبداية</h2>
+        <p class="sub reveal" style="--d:140ms">خدمات لوجستية واستشارية شاملة لرواد الأعمال والمستثمرين، مع حلول متكاملة للشركات المحلية والعالمية.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-photo lift reveal">
+          <img src="../img/star-after.webp" alt="رجال أعمال سعوديون بالشماغ في اجتماع" loading="lazy" width="1400" height="934">
+          <h3>التأسيس والتراخيص</h3>
+          <p>خدمات تأسيس وتسجيل الشركات الأجنبية، إضافة إلى خدمات مساندة تدعم نمو الأعمال واستفادة المستثمرين من الفرص الحالية.</p>
+          <ul class="svc-list"><li>تأسيس وتسجيل الشركات</li><li>إصدار التراخيص وتصنيف وتأهيل الشركات</li><li>الخدمات الحكومية والعلاقات العامة</li></ul>
+          <a class="more" href="#booking" data-service="التأسيس والتراخيص">اطلب الخدمة <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="tile t-black lift reveal" style="--d:80ms">
+          <h3>الاستشارات والدراسات</h3>
+          <div class="tags"><span>دراسات الجدوى الاقتصادية المعتمدة</span><span>الاستشارات الضريبية والقوائم المالية</span><span>التقييم والاستحواذ على الشركات</span><span>برامج حقوق الامتياز (الفرنشايز)</span></div>
+          <a class="more" href="#booking" data-service="الاستشارات والدراسات">اطلب الخدمة <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="tile t-brand lift reveal" style="--d:160ms">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+          <h3>الجودة والامتثال</h3>
+          <ul class="svc-list"><li>خدمات هيئة الغذاء والدواء (التسجيل – الترخيص)</li><li>إصدار شهادات الجودة العالمية (ISO)</li><li>خدمات الالتزام البيئي</li><li>الدراسات الطبية والاستشارات للمصانع والشركات</li></ul>
+          <a class="more" href="#booking" data-service="الجودة والامتثال">اطلب الخدمة <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="tile t-white lift reveal" style="--d:240ms">
+          <h3>التمويل والنمو</h3>
+          <ul class="svc-list"><li>قروض صندوق التنمية الصناعي</li><li>التطبيقات الإلكترونية والتسويق الرقمي</li></ul>
+          <div class="thumbs" aria-hidden="true">
+            <img src="../img/star-msg.webp" alt="" loading="lazy" width="56" height="56">
+            <img src="../img/star-maze.webp" alt="" loading="lazy" width="56" height="56">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </div>
+          <a class="more" href="#booking" data-service="التمويل والنمو">اطلب الخدمة <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <div class="types">
+        <div class="type-card reveal">
+          <h3>أنواع الأشكال القانونية للشركات في المملكة العربية السعودية</h3>
+          <div class="chips"><span>شركة ذات مسؤولية محدودة</span><span>شركة مسؤولية محدودة لشخص واحد</span><span>شركة مهنية تضامنية</span><span>شركة مساهمة</span><span>فرع شركة أجنبية</span></div>
+        </div>
+        <div class="type-card dark reveal" style="--d:100ms">
+          <h3>أنواع التراخيص الممنوحة للمستثمرين في المملكة العربية السعودية</h3>
+          <div class="chips"><span>ترخيص تجاري</span><span>ترخيص مهني</span><span>ترخيص خدمي</span><span>ترخيص صناعي</span></div>
+        </div>
+    </div>
+  </section>
+
+  <!-- ===== Numbers (black) ===== -->
+  <section class="sec bg-black numbers on-dark" aria-labelledby="numbers-title">
+    <div class="watermark" aria-hidden="true">STAR</div>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">بالأرقام</span>
+        <h2 id="numbers-title" class="h2 reveal" style="--d:80ms">أرقام تتحدث عنّا</h2>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b class="ltr"><sup>+</sup><span data-count="500">500</span></b><p>شركة تم تأسيسها في المملكة</p></div>
+        <div class="stat reveal" style="--d:100ms"><b class="ltr"><sup>+</sup><span data-count="15">15</span></b><p>عامًا من الخبرة في التأسيس</p></div>
+        <div class="stat reveal" style="--d:200ms"><b class="ltr"><span data-count="3">3</span></b><p>فروع: السعودية، البحرين، مصر</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why STAR: scroll story (white) ===== -->
+  <section class="sec bg-white" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">لماذا STAR</span>
+        <h2 id="why-title" class="h2 reveal" style="--d:80ms">شريك يختصر عليك الطريق</h2>
+      </div>
+      <div class="story">
+        <div class="story-stage" aria-hidden="true">
+          <img class="on" src="../img/star-hourglass.webp" alt="" loading="lazy" width="1200" height="800">
+          <img src="../img/star-faq.webp" alt="" loading="lazy" width="1200" height="800">
+          <img src="../img/star-shop.webp" alt="" loading="lazy" width="1200" height="800">
+        </div>
+        <div class="story-steps">
+          <div class="story-step on"><img src="../img/star-fees.webp" alt="مستشار يراجع مستندات مع عميل على مكتب" loading="lazy" width="900" height="563"><h3>خبرة <em>+15 عامًا</em> في المملكة.</h3><p>نعرف الإجراءات من الداخل، فنجنّبك الأخطاء المكلفة.</p></div>
+          <div class="story-step"><img src="../img/star-paper.webp" alt="توقيع مستند رسمي بالقلم" loading="lazy" width="900" height="563"><h3><em>سرعة</em> في الإنجاز.</h3><p>نضمن لك أسرع وقت ممكن لإتمام جميع الإجراءات.</p></div>
+          <div class="story-step"><img src="../img/star-after.webp" alt="رجلا أعمال يعملان معًا على حاسوب محمول" loading="lazy" width="900" height="563"><h3>دعم <em>لا ينقطع</em>.</h3><p>فريق متكامل معك في كل خطوة، وبعد التسليم.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process: straight track (ivory) ===== -->
+  <section class="sec bg-ivory process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">طريقة العمل</span>
+        <h2 id="process-title" class="h2 reveal" style="--d:80ms">أربع خطوات وتنطلق</h2>
+      </div>
+      <ol class="track">
+        <li class="step reveal"><span class="seg" aria-hidden="true"><b>1</b></span><div><h3>استشارة أولية</h3><p>نفهم نشاطك وأهدافك، مجانًا.</p></div></li>
+        <li class="step reveal" style="--d:100ms"><span class="seg" aria-hidden="true"><b>2</b></span><div><h3>الخطة والكيان</h3><p>الكيان الأنسب، والمستندات، والتكلفة بوضوح.</p></div></li>
+        <li class="step reveal" style="--d:200ms"><span class="seg" aria-hidden="true"><b>3</b></span><div><h3>التأسيس والتراخيص</h3><p>نستخرج السجل والتراخيص نيابة عنك.</p></div></li>
+        <li class="step reveal" style="--d:300ms"><span class="seg" aria-hidden="true"><b>4</b></span><div><h3>التشغيل والمتابعة</h3><p>منشأة جاهزة، ودعم بعد التأسيس.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Clients (white) — from company profile: سابقة أعمالنا ===== -->
+  <section class="sec bg-white" id="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill reveal">عملاؤنا</span>
+        <h2 id="clients-title" class="h2 reveal" style="--d:80ms">شركات وثقت في STAR</h2>
+      </div>
+      <ul class="clients"><li class="reveal" style="--d:0ms"><span class="nm" lang="en" translate="no">HYDRO SEAL ARABIA</span><span class="ix">01</span></li><li class="reveal" style="--d:60ms"><span class="nm" lang="en" translate="no">NANO TEX FACTORY</span><span class="ix">02</span></li><li class="reveal" style="--d:120ms"><span class="nm" lang="en" translate="no">QUELL ARABIA</span><span class="ix">03</span></li><li class="reveal" style="--d:0ms"><span class="nm" lang="en" translate="no">SAMA ROSE CENTER</span><span class="ix">04</span></li><li class="reveal" style="--d:60ms"><span class="nm" lang="en" translate="no">ARMACON INDUSTRY CO</span><span class="ix">05</span></li><li class="reveal" style="--d:120ms"><span class="nm" lang="en" translate="no">SIT CONTRACTING CO</span><span class="ix">06</span></li><li class="reveal" style="--d:0ms"><span class="nm" lang="en" translate="no">TARGET HVAC CO</span><span class="ix">07</span></li><li class="reveal" style="--d:60ms"><span class="nm" lang="en" translate="no">BADAMLI COMPANY</span><span class="ix">08</span></li><li class="reveal" style="--d:120ms"><span class="nm" lang="en" translate="no">NOVATION FISH FARMS</span><span class="ix">09</span></li><li class="reveal" style="--d:0ms"><span class="nm" lang="en" translate="no">3B UNITED GROUP</span><span class="ix">10</span></li><li class="reveal" style="--d:60ms"><span class="nm" lang="en" translate="no">ONE DWC ADVERTISING</span><span class="ix">11</span></li><li class="reveal" style="--d:120ms"><span class="nm" lang="en" translate="no">ROYAL MAJESTIC PHOENIX ENGINEERING SERVICE</span><span class="ix">12</span></li><li class="reveal" style="--d:0ms"><span class="nm" lang="en" translate="no">ATAKOMEL KHAIRFACTORY</span><span class="ix">13</span></li><li class="reveal" style="--d:60ms"><span class="nm" lang="en" translate="no">AZIZI DEVELOPMENTS</span><span class="ix">14</span></li></ul>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (ivory) ===== -->
+  <section class="sec bg-ivory faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="sec-head" style="margin:0">
+          <span class="pill reveal">الأسئلة الشائعة</span>
+          <h2 id="faq-title" class="h2 reveal" style="--d:80ms">أسئلة قبل البداية</h2>
+        </div>
+        <div class="faq-photo reveal" style="--d:160ms"><img src="../img/star-msg.webp" alt="مبانٍ حديثة ونخيل في مدينة سعودية" loading="lazy" width="1000" height="667"></div>
+      </div>
+      <div class="faq-list reveal" style="--d:120ms">
+        <details><summary>كم يستغرق تأسيس شركة؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>حسب النشاط والكيان وجاهزية المستندات. نعطيك جدولًا زمنيًا واضحًا بعد الاستشارة الأولى.</p></details>
+        <details><summary>هل يمكن للأجنبي تملّك شركة بالكامل؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>في كثير من الأنشطة نعم، عبر ترخيص الاستثمار. نراجع نشاطك ونوضح لك المتاح.</p></details>
+        <details><summary>هل أحتاج إلى السفر للمملكة؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>معظم الإجراءات تتم عن بُعد. وإن تطلبت مرحلة حضورك، نخبرك مسبقًا ونرتب لها.</p></details>
+        <details><summary>ما المستندات المطلوبة؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>تختلف حسب الشركاء ونوع الكيان. نرسل لك قائمة مخصصة بعد الاستشارة.</p></details>
+        <details><summary>هل الاستشارة الأولى مجانية؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>نعم. احجزها الآن مع خبرائنا.</p></details>
+        <details><summary>ماذا بعد استلام السجل التجاري؟<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>نكمل معك بخدمات ما بعد التأسيس: التجديدات والاشتراكات والتحديثات.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA + booking (burgundy block on white) ===== -->
+  <section class="cta-sec bg-white" id="booking" aria-labelledby="booking-title">
+    <div class="wrap">
+      <div class="cta on-brand reveal">
+        <div class="bars" aria-hidden="true"><i></i><i></i></div>
+        <div>
+          <span class="pill">استشارة مجانية</span>
+          <h2 id="booking-title">جاهز لبدء مشروعك؟</h2>
+          <p class="lead">أرسل بياناتك، ونرد عليك عبر واتساب.</p>
+          <div class="contact-row">
+            <a href="https://wa.me/201144999188" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>واتساب</a>
+            <a href="tel:+201144999188"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">+20 114 499 9188</span></a>
+            <a href="mailto:info@s-leadingbusiness.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>البريد</a>
+          </div>
+        </div>
+
+        <form class="form" id="booking-form" novalidate>
+          <div class="field">
+            <label for="f-name">الاسم الكامل</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <span class="err" id="e-name" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="f-phone">رقم الجوال</label>
+            <input id="f-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" placeholder="+966 5x xxx xxxx">
+            <span class="err" id="e-phone" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">البريد الإلكتروني <small>(اختياري)</small></label>
+            <input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" aria-describedby="e-email">
+            <span class="err" id="e-email" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="f-service">الخدمة</label>
+            <select id="f-service" name="service" required aria-describedby="e-service">
+              <option value="">اختر الخدمة</option>
+              <option>التأسيس والتراخيص</option>
+              <option>الاستشارات والدراسات</option>
+              <option>الجودة والامتثال</option>
+              <option>التمويل والنمو</option>
+              <option>لست متأكدًا بعد</option>
+            </select>
+            <span class="err" id="e-service" aria-live="polite"></span>
+          </div>
+          <div class="field full">
+            <label for="f-msg">عن مشروعك <small>(اختياري)</small></label>
+            <textarea id="f-msg" name="message" placeholder="مثال: شركة تجارة إلكترونية في الرياض"></textarea>
+          </div>
+          <div class="submit-row full">
+            <button class="btn btn-dark" type="submit">احجز استشارة</button>
+            <span class="note-s">يفتح واتساب برسالة جاهزة.</span>
+            <span class="status" id="f-status" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo" role="img" aria-label="STAR — Solutions To Achieve Resources"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="122 264.3 786.9 401.9"><defs><mask id="lw" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path d="M403.86,448.33c0,2.71.34,5.54-.58,8.15l-26.68-7.05,27.26-1.1Z" fill="#000"/><path d="M564.6,483.13c14.76.18,29.42,0,44-.53l-14.33-34.96-41.07-.28,25.87-71.18,58.82,157.65c-22.96-19.49-47.18-35.64-73.29-50.7Z" fill="#000"/><path d="M731.51,635.44c-.59-2.89-.63-6.91-.16-9.94,1.85-1.04,5.5-.31,6.76,1.05,1.47,1.59,1.71,4.45.64,6.53s-3.07,2.8-7.24,2.36Z" fill="#000"/><path d="M761.3,637.49l-8.07.05c.84-3.74,3.42-5.87,5.9-4.93,1.46.55,2.54,2.18,2.17,4.88Z" fill="#000"/><path d="M797.46,634.91c2.22,4.99,1.3,13.08-3.81,12.93-1.43-.04-3.04-.85-3.69-2.61-2.17-5.85-.64-12.86,3.68-12.86,1.49,0,3.05.8,3.83,2.54Z" fill="#000"/><path d="M872.32,637.54l-8.01.03c.25-1.44.67-2.45,1.44-3.52,1.1-1.51,2.9-1.91,4.32-1.34,1.55.62,2.63,1.98,2.25,4.84Z" fill="#000"/><polygon points="565.53 637.68 558.47 637.58 561.97 628.43 565.53 637.68" fill="#000"/><path d="M358.42,645.82c-.83,1.79-2.5,2.12-3.87,2.04-1.48-.08-2.93-.93-3.55-2.75-1.96-5.7-.84-12.38,3.57-12.67,4.6-.3,6.45,7.82,3.85,13.38Z" fill="#000"/><path d="M436.81,645.72c-.74,1.73-2.53,2.25-4.07,2.15-4.11-.26-5.41-6.66-3.78-12.24.58-1.97,2.08-3.13,3.79-3.22,5.04-.28,6.5,7.57,4.06,13.3Z" fill="#000"/><path d="M532.17,634.97c2.11,4.63,1.2,12.35-3.08,12.89-1.79.23-3.57-.63-4.44-2.58-2.2-4.96-.86-12.4,3.1-12.85,1.77-.2,3.56.65,4.42,2.54Z" fill="#000"/><path d="M639.42,637.47l-7.4.13c.11-2.25,1.17-4.09,2.94-4.89,1.66-.75,3.14,0,4.03.97.77.85,1.45,3.49.44,3.79Z" fill="#000"/><path d="M677.96,637.6l-7.96-.03c.17-2.29,1.25-3.91,3.03-4.83,1.24-.64,2.83-.26,3.6.5.84.85,1.63,1.89,1.33,4.35Z" fill="#000"/></mask></defs><g mask="url(#lw)"><path d="M191.38,577.35c.27,1.55.27,2.76-.28,3.82l-50.34-.02.05-40.6c.88-.52,2.01-.44,2.74-.01,5.78,23.02,25.08,34.96,47.84,36.8Z" fill="#FFFFFF"/><path d="M882.72,581.68l-42.67-.11c-13.38-.03-24.65-7.5-30.84-19.2-3.85-7.28-5.63-15.04-7.49-23.17l-7.21-31.43c-1.9-8.29-5.68-15.48-10.49-22.42-8.89-12.83-23.41-19.37-38.93-17.49-.9-1.23-1.49-2.57-1.56-4.36,19.81-12.71,35.37-31.61,42.6-54.37,12.47-39.25-4.46-84.9-46.18-93.07-.95-.19-.99-1.28-.71-1.79.4-.71,1.21-.58,2.12-.6,15.7-.4,30.76,2.22,44.23,9.98,19.3,11.12,31.56,30.12,33.06,52.44,1.2,30.6-8.44,64.25-33.71,82.92,14.48,2.23,25.65,10.51,32.58,22.81,4.69,8.32,7.24,17.17,10.2,26.31l8.93,27.6c5.99,18.51,25.01,40.74,46.18,42,.17,1.28.23,2.17-.12,3.94Z" fill="#FFFFFF"/><path d="M499.72,581.55l-19.02.13c-5.48.04-9.07-5.45-7.51-10.65l22.18-62.74,31.6,14.68-18.15,52.19c-1.7,3.37-4.93,6.36-9.1,6.39Z" fill="#FFFFFF"/><path d="M287.3,562.43c2.62-16.65-.93-31.46-11.22-44.15-7.48-9.23-16-16.87-25.54-24.11-23.88-18.14-50.53-32.12-75.14-49.75-8.76-6.28-16.48-13-23.31-21.24-10.77-13.32-15.54-29.44-13.78-46.6,1.77-17.28,7.39-34.09,18.5-47.86-5.93,20.43-1.63,40.3,12.59,55.26,14.3,15.56,35.62,27.44,54.12,38.62,24.82,15,53.03,33.23,69.01,57.34,6.92,10.58,10.71,22.13,10.68,34.9-.95,16.82-5.44,33.2-15.89,47.59Z" fill="#FFFFFF"/><path d="M403.86,448.33l-.44,1.48-16.75.77,15.95,4.22.66,1.69c.15.16.46.42.69.3l.08,83.54c0,13.74,3.24,26.16,15.44,32.66,5.54,2.95,11.52,4.08,17.91,4.56.4,1.39.46,2.49-.08,3.77l-106.32-.06c-.9-.52-.83-3.63.37-3.76,9.18-.94,18.43-3.33,24.5-10.61,4.94-5.93,7.68-13.96,7.68-22.25v-192.62c0-7.68-2.13-14.94-6.17-20.91-10.8-15.97-40.67-14.81-58.9-7.16-12.8,5.38-21.83,15.83-25.95,28.86-.29.93-3.22,1.22-3.22.5l-.12-39.59h228.68s-.02,39.48-.02,39.48c0,.53-1.87.7-2.25.26-1.75-2.03-5.29-23.53-29.92-31.4-13.09-4.18-27.03-4.88-40.24-1.27-15.22,4.16-21.32,17.79-21.35,33.35l-.22,94.2Z" fill="#FFFFFF"/><path d="M646.38,448.14l64.26-.42,9.76,24.52c1.47,3.69-1.47,10.58-6.04,10.63-18.79-.15-37.47.02-56.05.53l20.42,64.32,32.01,99.9c-30.49-35.83-63.96-66.82-101.83-93.84-48.92-34.9-98.38-58.99-154.38-80.18-16.96-6.42-33.52-12.05-50.56-16.81-.53.62-.75.51-.69-.3-1.5-1.4-1.51-7.33.58-8.15l83.89-.88c8.82-.13,17.58-.36,26.3-.71l62.71-165.06c.35-.93,1.1-1.15,1.49-1.29.57-.21,1.79-.17,2.23.97l64.69,165.1,1.21,1.69Z" fill="#FFFFFF"/><path d="M710.64,447.72l-64.26.42,64.26-.42Z" fill="#FFFFFF"/><path d="M714.36,482.87l-56.05.53c-.15-.3-.2-.76.52-.76l55.53.23Z" fill="#FFFFFF"/><path d="M514.05,446.74c-.21.56-.29.86-1.3.85l-24.99-.14c.31-.31.81-.57,1.53-.61l24.76-.09Z" fill="#FFFFFF"/><path d="M608.59,482.6c.09.21-.34.83-.91.83l-43.08-.3,44-.53Z" fill="#FFFFFF"/><rect x="552.89" y="449.05" width="39.82" height=".73" fill="#FFFFFF"/><rect x="645.31" y="449.05" width="39.09" height=".73" fill="#FFFFFF"/><path d="M822.2,645.54c.33.9,2.29,1.26,2.98,2.28l-5.62,1.43c-.56-.22-.99-1.58-1.09-2.12-1.72,2-3.54,2.45-5.83,2.37-2.01-.07-4.63-1.35-4.7-4.05l-.32-11.22c-1.08-.59-2.13-.55-3.04-2.1l6.59-1.35.33,14c.04,1.7,2.12,2.2,3.3,2.1s3.91-.3,3.89-2.07l-.13-10.65c-.72-.47-2.33-.55-2.66-1.68,2.13-1.04,4.24-1.34,6.29-1.5l.03,14.57Z" fill="#FFFFFF"/><path d="M778.95,648.51c-3.3,1.9-7.11,1.15-10.35-.12-.35-1.96-.82-3.74.71-5.64,1.26,4.05,4.65,5.96,8.09,4.5,1.06-.45,1.36-1.88,1.24-2.69-.15-.94-.82-1.73-2.04-2.11l-4.41-1.36c-2.48-.76-3.78-3.02-3.6-5.31s1.82-4.21,4.34-4.78,5.33-.31,7.63.8c.15,1.98.39,3.54-.32,5.49-1.72-1.68-1.68-3.32-2.93-3.95-1.43-.72-3.05-1.12-4.56-.29-.99.55-1.31,1.71-1.16,2.55s.8,1.7,1.89,2.04l4.38,1.36c2.2.68,3.53,2.28,3.83,4.12.32,1.97-.52,4.11-2.74,5.39Z" fill="#FFFFFF"/><path d="M887.95,649.41c-2.99.53-5.75-.06-8.24-1.02-.26-1.97-.81-3.7.69-5.68,1.2,4.08,4.62,5.89,8.05,4.54,1.13-.44,1.44-1.85,1.31-2.7-.15-.95-.84-1.68-2.09-2.11l-4.82-1.63c-2.21-.75-3.38-2.87-3.2-5.02.16-1.89,1.55-3.9,3.77-4.58,2.75-.84,5.72-.52,8.22.52.16,2.08.63,3.63-.59,5.7-1.17-2.64-1.63-4.1-3.66-4.66-1.68-.46-4.36-.28-4.66,2.13-.53,4.24,9.41,2.62,10.1,8.16.38,3.05-1.27,5.71-4.86,6.35Z" fill="#FFFFFF"/><path d="M848.41,634.76c-1.76,3.39-1.62,8.18,1.05,10.88s6.05,1.02,9.08-.9c-.37,3.95-5.09,5.16-8.13,4.77-3.63-.46-6.27-3.8-6.75-7.5s.79-6.87,3.23-9.02c4.53-4,10.86-1.96,11.15-.06.13.87-.51,1.76-1.18,2.12-1.67.89-3.18-2.18-5.5-2.19-.89,0-2.18.43-2.94,1.89Z" fill="#FFFFFF"/><path d="M833.83,647.13c.85.39,2.66.13,3.08,1.82h-9.69c.7-1.55,1.82-1.51,2.94-1.85l-.02-12.57c-1.09-.75-2.11-.92-3.03-2.21l5.72-1.37c.62.14,1.05,1.79,1.24,2.48,1.84-2.02,4.22-3.58,6.6-2.13,1.08.66.86,4.14-.58,5.02-1.05-1.97-2.27-3.05-3.93-2.5s-2.61,1.51-2.56,3.76l.23,9.54Z" fill="#FFFFFF"/><path d="M735.08,639.11c-.74-1.16-3.18-2.45-3.52-1.37-.93,2.97-.36,6.01-.45,9.28,1.19.43,2.53.19,3.3,1.92-3.68.25-6.96.74-10.7-.31.96-1.4,2.42-1.15,3.69-1.64v-21.18c-1.15-.77-2.79-.39-3.62-2.26l14.55.29c3.21.07,5.15,3.19,5.12,6.01-.04,3.02-1.97,5.55-5.73,6.86l5.05,7.47c1.49,2.2,2.93,3.17,5.95,4.28-2.79,1.27-4.61.55-7.26.6l-6.37-9.95Z" fill="#FFFFFF"/><path d="M753.61,639.32c-.68,2.54.54,5.54,2.36,6.78,4.44,3.01,8.48-1.98,9.23-.56.95,1.8-8.36,7.4-13.4,1.29-3.17-3.84-2.78-10.02.5-13.61,2.42-2.65,5.99-3.23,9.23-1.68,2.45,1.17,4.1,4.45,3.62,7.86l-11.54-.07Z" fill="#FFFFFF"/><path d="M802.45,640.11c-.06,5.54-4.05,9.63-8.86,9.57-5.32-.07-8.71-4.5-8.48-9.96.21-5.06,3.74-9.03,8.51-9.08,5.01-.06,8.89,3.88,8.83,9.47Z" fill="#FFFFFF"/><path d="M866.5,645.86c3.81,3.2,8.62-.87,8.98-.91,3.75-.38-4.67,7.82-11.18,3.37-3.13-2.14-3.96-5.81-3.59-9.5.3-3.01,2.25-6.42,5.74-7.66,2.66-.95,5.65-.39,7.49,1.31s2.58,4.55,1.97,6.99l-11.34-.06c-.54,2.36.29,5.09,1.93,6.46Z" fill="#FFFFFF"/><rect x="139.94" y="636.54" width="176.45" height="8.63" fill="#FFFFFF"/><path d="M608.07,635.85c-.01-1.97-2.38-2.57-3.68-2.51-1.09.05-3.71.47-3.69,2.05l.12,11.79c0,.39,1.71.56,2.09.61s.28,1.39-.15,1.37l-8.82-.42c.7-1.14,2.85-1.53,3.06-2.36l.11-19.12c0-.85-.02-1.76-.46-2.34-.39-.5-1.5-.57-2.74-1.46l6.56-1.96.24,11.32c2.45-1.75,4.16-2.35,6.59-2.04,1.53.19,4.12,1.37,4.17,3.7l.27,12.06c.76.72,2.18.75,2.89,2.35l-9.12.25c-.05-1.46,1.1-1.87,2.64-1.74l-.07-11.56Z" fill="#FFFFFF"/><path d="M342.67,644.58c-2.35,5.77-10.52,6.45-16.01,3.13-1.05-1.78-.91-5.4.35-7.03,1.3,2.74,1.95,4.98,3.88,5.96,2.34,1.19,5.14,1.51,7.37-.1,1.37-.99,1.67-2.61,1.41-4.15-.19-1.16-.81-2.69-2.42-3.3l-5.78-2.2c-2.77-1.05-4.55-3.13-4.8-5.76s.89-5.67,3.76-7.09c3.57-1.76,8.46-1.42,11.43.5-.18,2.68.63,4.29-.94,6.36-1.13-2.45-1.81-4.56-3.13-5.26-2.18-1.14-4.55-1.15-6.33.19-1.42,1.08-1.59,2.93-1.14,4.44,1.15,3.85,7.58,3.29,11.17,6.8,1.99,1.94,2.24,4.92,1.18,7.52Z" fill="#FFFFFF"/><path d="M393.51,645.38c.01,1.33,1.89,1.63,3.14,1.87-3.48,1.92-6.05,2.86-7.46.44-1.94,1.58-3.67,2.17-6.16,1.78-1.54-.24-4-1.51-4.06-3.9l-.27-11.36c-1.07-.58-2.14-.53-3.05-2.04l6.6-1.4.37,14.01c.05,1.77,2.1,2.22,3.32,2.14s3.87-.26,3.86-2.12l-.08-10.69c-.65-.51-2.62-.26-2.89-2.02l6.54-1.26.13,14.56Z" fill="#FFFFFF"/><path d="M458.4,635.84c0-2.07-2.42-2.69-3.73-2.57-1.1.1-3.68.64-3.67,2.3l.08,11.55c.97.29,2.58.46,2.25,2.11l-9.02-.36c.66-1.5,1.77-1.48,3-1.61v-12.95c-1.2-.55-2.13-.66-2.97-2.02l6.06-1.38c.33,4.82,2.58-1.63,8.3.1,1.45.44,3.26,2.23,3.29,4.48l.16,11.48c1.07.38,2.17.44,2.83,1.91l-9.24.3c-.05-1.5,1.08-1.93,2.68-1.78l-.03-11.56Z" fill="#FFFFFF"/><path d="M511.53,648.83l-11.32.3c.53-2.12,2.27-1.62,3.86-2.09l.17-21.45c-1.72-.62-3.83-.98-5.83.19-1.02.73-.69,3.4-2.8,4.31-.44-2.1-.35-4.14-.25-6.6l21.3-.04c.17,2.16.34,4.63-.24,6.84-2.1-.8-1.58-3.69-2.61-4.49-1.92-1.26-3.97-.74-5.91-.31l.06,20.74c0,1.13,2.34.85,3.58,2.59Z" fill="#FFFFFF"/><path d="M478.14,648.62c-3.47,1.49-7.27.98-10.3-.33-.13-2.01-.61-3.5.55-5.65,1.47,3.78,3.91,5.74,7.57,4.92,1.27-.28,2.07-1.32,2.12-2.43.17-3.45-5.81-2.6-9.04-5.56-1.29-1.18-1.53-3.29-.91-5.04,1.36-3.81,7.29-4.92,11.45-2.69.74,1.4.66,3.99-.5,5.41-1.11-2.31-1.59-3.68-3.15-4.35-1.7-.73-4.59-.47-4.99,1.78-.79,4.52,8.63,2.77,9.91,8.02.49,2.02-.2,4.84-2.72,5.93Z" fill="#FFFFFF"/><path d="M365.05,649.09c.62-1.97,1.94-1.62,3.21-2.06l.07-21.96-3.34-1.72,6.82-1.89.11,25.79c1.3.17,2.35.14,2.95,1.71l-9.83.13Z" fill="#FFFFFF"/><path d="M657.85,631.35l7.45.18c-2.41,1.71-3.18,2.73-4.09,4.78l-6.14,13.92-7.19-16.45c-.51-.7-2.24-.75-2.63-2.43h8.7c-.57,1.66-1.69,1.65-2.52,2.31l4.49,11.03,4.6-11c-.66-.62-1.81-.46-2.68-2.33Z" fill="#FFFFFF"/><path d="M404.35,645.69c.09,2.22,4.1,1.01,5.94,1.01-1.37,3.5-8.03,4.13-9.4.51l-.82-13.74c-.13-.38-1.98-.39-2.36-.31s-.22-1.48.19-1.51c3.92-.3,2.67-4.5,3.49-5.05.45-.3,1.74-.48,2.12-.15.93.82-.3,4.14.94,4.86,1.33.77,5.56-1.46,5.62,1.46-2.18.73-3.92.23-6.22.41l.5,12.51Z" fill="#FFFFFF"/><path d="M584.92,632.72c-3.44.47-4.72,5.35-3.61,9.97.56,2.35,2.41,3.73,4.26,4.21,2.51.65,4.11-1.02,6.96-2.21-1.04,4.03-5.59,5.41-8.77,4.78-3.82-.76-6.1-3.89-6.44-7.8-.3-3.49.77-6.74,3.04-8.56,5.15-4.14,11.4-2.22,11.52.4.03.56-.72,1.54-1.4,1.64-1.79.28-3.64-2.69-5.56-2.42Z" fill="#FFFFFF"/><path d="M616.7,649.2c-.26-1.68,1.34-1.76,2.41-1.92,1.1-3.36.33-7.57.57-11.19.13-2.03-1.33-2.75-3.36-3.14,2.06-1.72,4.2-1.63,6.8-2.16l-.02,16.21c1.08.43,2.41.26,3.07,1.96l-9.46.23Z" fill="#FFFFFF"/><path d="M412.62,649.1c.76-1.57,1.9-1.6,3.15-2.14l.09-12.43c-1.11-.76-2.13-.89-3.11-2.21l6.68-1.59-.16,16.26c1.07.46,2.42.28,3.17,1.95l-9.82.16Z" fill="#FFFFFF"/><circle cx="621.19" cy="624.93" r="2.34" fill="#FFFFFF"/><circle cx="417.48" cy="625" r="2.31" fill="#FFFFFF"/><path d="M565.87,640.19c-1.95-1.49-5.58-.44-7.99-.63l-2.85,7.49c1.21.41,2.48.21,3.28,1.88l-8.42.28c-.15-1.59,1.31-1.86,2.69-1.94l8.9-22.89.84-1.11c.27-.35,1.5-.5,1.76.2l7.65,20.78c.85,2.31,1.73,2.99,4.6,4.51-4.09.78-6.92.42-10.67.26.86-1.83,2.15-1.47,3.24-2.01-.99-1.99-1.01-5.27-3.02-6.8Z" fill="#FFFFFF"/><path d="M363.49,640.75c-.32,5.43-4.16,9.01-8.97,8.9s-8.23-4.02-8.31-9.16c-.09-5.43,3.12-9.67,8.31-9.79,5.28-.12,9.32,4.11,8.97,10.06Z" fill="#FFFFFF"/><path d="M441.79,640.1c-.06,5.86-3.98,9.66-9.09,9.55s-8.43-4.48-8.27-9.87c.15-5.07,3.58-8.83,8.29-9.09,5.18-.29,9.13,3.56,9.07,9.4Z" fill="#FFFFFF"/><path d="M537.07,639.37c.35,5.99-3.56,10.08-8.7,10.27-5.39.2-8.82-4.31-8.65-9.94.14-4.85,3.54-8.62,7.96-8.94,4.99-.36,9.06,2.91,9.4,8.61Z" fill="#FFFFFF"/><path d="M634.13,645.86c4.47,3.61,10.2-2.82,9.89.11-.16,1.54-9.2,6.79-13.94.56-3.14-4.13-2.42-10.85,1.52-14.08,2.52-2.07,6.02-2.26,8.58-.8s4.01,4.75,3.36,7.78h-11.36c-.57,2.27.25,5.07,1.94,6.44Z" fill="#FFFFFF"/><path d="M672.54,646.09c3.17,2.1,6.15.11,9.66-1.13-1.42,4.34-6.77,5.27-9.95,4.35-4.32-1.25-6.16-5.23-6.01-9.52.12-3.2,1.43-5.75,3.42-7.31,2.46-1.92,5.6-2.36,8.43-1.01,3.04,1.45,4.12,5.08,3.46,7.99h-11.39c-.58,2.1.17,5.16,2.37,6.62Z" fill="#FFFFFF"/></g></svg></div>
+        <p>استشارات إدارية وخدمات لوجستية لرواد الأعمال والمستثمرين.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=100063686052749" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="https://www.instagram.com/saudi.leadingbusiness" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a href="https://www.tiktok.com/@saudi.leading.business" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div><h3>الخدمات</h3><ul><li>التأسيس والتراخيص</li><li>الاستشارات والدراسات</li><li>الجودة والامتثال</li><li>التمويل والنمو</li></ul></div>
+      <div><h3>فروعنا</h3><ul><li>المملكة العربية السعودية</li><li>مملكة البحرين</li><li>مصر — هليوبوليس، القاهرة</li></ul></div>
+      <div><h3>تواصل معنا</h3><ul><li><a href="tel:+201144999188" class="ltr">+20 114 499 9188</a></li><li><a href="mailto:info@s-leadingbusiness.com" class="ltr">info@s-leadingbusiness.com</a></li><li><a href="#booking">احجز استشارة</a></li></ul></div>
+    </div>
+    <p class="foot-word" lang="en" aria-hidden="true"><b>S</b>olutions <b>T</b>o <b>A</b>chieve <b>R</b>esources</p>
+    <p class="legal">© <span id="year">2026</span> STAR — السعودية لريادة الأعمال. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.site-header');
+  const heroImg = document.getElementById('hero-img');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', scrollY > 8);
+    if (!reduce) { const p = Math.min(scrollY / 700, 1); heroImg.style.setProperty('--hs', (1.08 - p * 0.08).toFixed(4)); }
+  };
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = document.querySelector('.menu-btn'), mnav = document.getElementById('mnav');
+  const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); mnav.hidden = !open; };
+  menuBtn.addEventListener('click', () => setMenu(mnav.hidden));
+  mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mnav.hidden) { setMenu(false); menuBtn.focus(); } });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Count-up
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count; if (reduce) return;
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => { const k = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // Scroll story: swap sticky image with the active step
+  const steps = [...document.querySelectorAll('.story-step')], shots = [...document.querySelectorAll('.story-stage img')];
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const i = steps.indexOf(e.target);
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    shots.forEach((s, k) => s.classList.toggle('on', k === i));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => sio.observe(s));
+
+  // Booking form → WhatsApp
+  const form = document.getElementById('booking-form'), service = document.getElementById('f-service');
+  const setErr = (el, msg) => { el.closest('.field').classList.add('invalid'); el.setAttribute('aria-invalid', 'true'); document.getElementById(el.getAttribute('aria-describedby')).textContent = msg; };
+  const clearErr = el => { const f = el.closest('.field'); f.classList.remove('invalid'); el.removeAttribute('aria-invalid'); const e = f.querySelector('.err'); if (e) e.textContent = ''; };
+  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => { service.value = a.dataset.service; clearErr(service); }));
+  form.querySelectorAll('input,select').forEach(el => el.addEventListener('input', () => clearErr(el)));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)); let first = null;
+    const check = (id, ok, msg) => { const el = document.getElementById(id); if (!ok) { setErr(el, msg); first ??= el; } };
+    check('f-name', d.name.trim().length >= 2, 'اكتب اسمك حتى نعرف كيف نخاطبك.');
+    check('f-phone', d.phone.replace(/[^\d]/g, '').length >= 8, 'اكتب رقم جوال صحيح مع رمز الدولة، مثل ‎+966‎.');
+    check('f-email', !d.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email), 'صيغة البريد غير صحيحة، أو اترك الحقل فارغًا.');
+    check('f-service', !!d.service, 'اختر الخدمة، أو «لست متأكدًا بعد».');
+    if (first) { first.focus(); return; }
+    const lines = ['مرحبًا STAR، أرغب في حجز استشارة.', `الاسم: ${d.name.trim()}`, `الجوال: ${d.phone.trim()}`];
+    if (d.email) lines.push(`البريد: ${d.email.trim()}`);
+    lines.push(`الخدمة: ${d.service}`);
+    if (d.message.trim()) lines.push(`عن المشروع: ${d.message.trim()}`);
+    window.open('https://wa.me/201144999188?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    document.getElementById('f-status').textContent = 'تم تجهيز رسالتك في واتساب. أرسلها لنتواصل معك.';
+  });
+})();
+</script>
+</body>
+</html>
