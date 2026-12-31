@@ -10,7 +10,7 @@ ST.config({ ignoreMobileResize: true });
 
 /* Real listings from the database (live, 2026-12-24). Rentals have no price in the posts. */
 const KIND = { apartment: "شقة", villa: "فيلا", office: "إداري" };
-const FIN = { lux: "سوبر لوكس", none: "بدون تشطيب" };
+const FIN = { lux: "سوبر لوكس", none: "بدون تشطيب", semi: "نص تشطيب", full: "تشطيب كامل", furnished: "مفروش" };
 const L = [
   { c: "LR-0006", deal: "sale", kind: "apartment", t: "شقة 130م في فيلا بالحي الثالث", a: 130, p: 2850000, d: "الحي الثالث", city: "بني سويف الجديدة", fl: "الثالث", fin: "lux", img: "home/img/c-LR-0006-0.webp" },
   { c: "LR-0005", deal: "sale", kind: "apartment", t: "شقة 115م في الحي الثالث", a: 115, p: 1552500, d: "الحي الثالث", city: "بني سويف الجديدة", fl: "الثاني", r: 3, fin: "none" },
@@ -46,30 +46,23 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "
 const track = $("#track");
 function allCard() {
   const n = HOME.deals[deal] ?? HOME.total, top = $("#search").dataset.top;
-  return `<a class="card all-card" href="/${top}?deal=${deal}" data-hover><span class="all-n">${n}</span><span class="all-t">شوف كل العقارات ${deal === "sale" ? "للبيع" : "للإيجار"}</span><span class="all-s">بفلاتر بالمنطقة والنوع والسعر والغرف</span><span class="all-go" aria-hidden="true">←</span></a>`;
+  return `<a class="all-card" href="/${top}?deal=${deal}" data-hover><b>شوف كل العقارات ${deal === "sale" ? "للبيع" : "للإيجار"} (${n})</b><span>بفلاتر بالمنطقة والنوع والسعر والغرف</span></a>`;
 }
 function renderCards(list) {
-  track.innerHTML = list.length ? list.map((x) => {
-    const place = [x.d, x.city].filter(Boolean).join("، ");
-    const meta = [x.a && x.img && `${num(x.a)} م²`, x.r && `${x.r} غرف`, x.fl && (/دور|علوي|أرضي|بدروم|روف/.test(x.fl) ? x.fl : `الدور ${x.fl}`), x.fin && FIN[x.fin]].filter(Boolean);
+  track.innerHTML = list.map((x) => {
+    const facts = [x.a && x.img && `${num(x.a)} م²`, x.r && (x.r === 1 ? "غرفة واحدة" : x.r === 2 ? "غرفتين" : `${x.r} ${x.r > 10 ? "غرفة" : "غرف"}`), x.fin && FIN[x.fin]].filter(Boolean).join(" · ");
     const media = x.img
-      ? `<img src="${x.img}" alt="${esc(x.t)}" loading="lazy" width="900" height="1200"${x.pos ? ` style="object-position:${x.pos}"` : ""}><span class="shade"></span>`
-      : `<span class="plate">${KEY}<span class="num">${x.a ? num(x.a) : KIND[x.kind]}</span><span class="unit">${esc([x.a && "متر مربع", x.d || x.city].filter(Boolean).join(" · "))}</span></span>`;
+      ? `<img src="${x.img}" alt="${esc(x.t)}" loading="lazy" width="400" height="300"${x.pos ? ` style="object-position:${x.pos}"` : ""}>`
+      : `<span class="plate k-${x.kind}">${x.a ? `<span class="num">${num(x.a)}</span><span class="unit">متر مربع</span>` : `<span class="num word">${KIND[x.kind]}</span>`}</span>`;
     const open = SITE ? `href="/property/${x.c.toLowerCase()}"` : `href="#" data-sheet="${x.c}"`;
     return `<article class="card">
       <a class="c-link" ${open} aria-label="${esc(x.t)}"></a>
-      <div class="c-media">${media}<span class="chip ${x.deal}">${x.deal === "sale" ? "للبيع" : "للإيجار"}</span>
+      <div class="c-media">${media}</div>
       ${SITE ? `<button type="button" class="c-save" data-save="${x.c}" aria-pressed="${saved().includes(x.c)}" aria-label="احفظ ${x.c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>` : ""}
-      <span class="c-over"><span class="p">${x.p ? fmt(x.p) : "<small>السعر عند الطلب</small>"}</span></span></div>
-      <div class="c-body"><h3>${esc(x.t.replace(/ (للبيع|للإيجار)/, ""))}</h3><p class="c-meta"><span>${esc(place)}</span>${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</p><span class="c-foot"><span class="c-code" dir="ltr">${x.c}</span><a class="c-wa" href="${wa(`أهلا، عايز أعرف تفاصيل العقار ${x.c}`)}" target="_blank" rel="noopener" data-hover>اسأل عليه واتساب</a></span></div>
+      <div class="c-body"><p class="c-price">${x.p ? fmt(x.p) : "السعر عند الطلب"}${x.p && x.deal === "rent" ? "<small> / شهر</small>" : ""}</p><h3>${esc(x.t.replace(/ (للبيع|للإيجار)/, ""))}</h3><p class="c-facts">${esc(facts)}</p><p class="c-foot"><span>${esc(x.d || x.city)}</span><span dir="ltr">${x.c}</span></p></div>
     </article>`;
-  }).join("") + (HOME && list.length ? allCard() : "") : "";
+  }).join("") + (HOME && list.length ? allCard() : "");
   $("#empty").hidden = !!list.length;
-  $$(".card", track).forEach((c) => c.addEventListener("pointermove", (e) => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-    c.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-  }));
 }
 if (SITE) track.classList.add("loading"); else renderCards(L.filter((x) => x.deal === "sale")); // "بيع" starts pressed
 // inside the Next site the cards and counts come live from the database; the inline list stays as the standalone fallback
@@ -315,13 +308,13 @@ const setDeal = (d) => { deal = d; segs.forEach((x) => { x.classList.toggle("on"
 segs.forEach((b) => b.addEventListener("click", () => setDeal(b.dataset.deal)));
 const kmap = { "شقة": "apartment", "فيلا": "villa", "إداري": "office" };
 function runSearch(jump = true) {
-  // in the Next site the rail only follows the deal; the search box itself opens the full results page
+  // in the Next site the grid only follows the deal; the search box itself opens the full results page
   const area = HOME ? "كل المناطق" : $("#q-area").value, kind = HOME ? "أي نوع" : $("#q-kind").value, maxI = HOME ? 0 : $("#q-max").selectedIndex;
   const f = L.filter((x) => x.deal === deal && (area === "كل المناطق" || x.d === area || x.city === area) && (kind === "أي نوع" || x.kind === kmap[kind]) && (!maxI || !x.p || x.p <= maxI * 1e6));
   const what = [kind === "أي نوع" ? "عقار" : kind, deal === "sale" ? "للبيع" : "للإيجار", area !== "كل المناطق" && `في ${area}`, maxI && `بأقل من ${$("#q-max").value}`].filter(Boolean).join(" ");
   $("#emptyTxt").textContent = `مفيش ${what} دلوقتي.`;
   renderCards(f);
-  lightCards(); ST.refresh();
+  ST.refresh();
   if (jump) goTo($("#homes").getBoundingClientRect().top + window.scrollY);
 }
 $("#search").addEventListener("submit", (e) => { e.preventDefault(); if (HOME) siteSearch(); else runSearch(); });
@@ -386,39 +379,8 @@ if (!reduce) ST.create({ trigger: homes, start: "top 85%", end: "top 15%", scrub
   onUpdate: (s) => { const p = s.progress; homes.style.clipPath = p >= 1 ? "none" : `circle(${((0.18 + 0.82 * p * p) * 1.25 * Math.hypot(innerWidth, innerHeight)).toFixed(1)}px at 50% ${innerHeight}px)`; } });
 
 
-// homes: sideways on desktop, swipe on phones
-const wrap = $("#trackWrap"), pinBox = $("#homesPin"), progBar = $("#progBar");
-let homesST = null, homesTween = null, cardTweens = [];
-function lightCards() {
-  cardTweens.forEach((t) => t.scrollTrigger?.kill() || t.kill()); cardTweens = [];
-  if (!homesTween || reduce) return;
-  $$(".card", track).forEach((c) => {
-    const st = { trigger: c, containerAnimation: homesTween, start: "right 25%", end: "right 60%", scrub: true };
-    const img = $(".c-media img", c), n = $(".plate .num", c);
-    if (img) cardTweens.push(gsap.fromTo(img, { filter: "brightness(.35) saturate(.5) sepia(0)" }, { filter: "brightness(1) saturate(1.05) sepia(.12)", ease: "none", scrollTrigger: st }));
-    if (n) cardTweens.push(gsap.fromTo(n, { color: "rgba(116,26,53,.5)" }, { color: "#741a35", ease: "none", scrollTrigger: { ...st } }));
-  });
-}
-mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-  pinBox.classList.add("is-pinned");
-  const dist = () => Math.max(0, track.scrollWidth - wrap.clientWidth);
-  homesTween = gsap.to(track, { x: dist, ease: "none", scrollTrigger: { trigger: homes, start: "top top", end: () => "+=" + dist() * 0.7, pin: pinBox, scrub: 0.8, invalidateOnRefresh: true,
-    onUpdate: (s) => { gsap.set(progBar, { scaleX: s.progress }); wrap.classList.toggle("fade", s.progress > 0.01); } } });
-  homesST = homesTween.scrollTrigger;
-  lightCards();
-  return () => { pinBox.classList.remove("is-pinned"); homesST = homesTween = null; };
-});
-// header turns light on day sections (made after the homes pin so it measures the pinned length)
+// header turns light on day sections
 ST.create({ trigger: homes, start: "top 70px", endTrigger: ".seam", end: "top 60px", refreshPriority: -1, toggleClass: { targets: top, className: "on-light" } });
-const stepBy = (dir) => {
-  const cw = ($(".card", track)?.offsetWidth || 380) + 24;
-  if (homesST) { const s = homesST, d = Math.max(1, track.scrollWidth - wrap.clientWidth);
-    goTo(Math.min(s.end, Math.max(s.start, window.scrollY + (dir * cw * (s.end - s.start)) / d))); }
-  else wrap.scrollBy({ left: -dir * cw, behavior: reduce ? "auto" : "smooth" });
-};
-$("#next").addEventListener("click", () => stepBy(1));
-$("#prev").addEventListener("click", () => stepBy(-1));
-wrap.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") stepBy(1); if (e.key === "ArrowRight") stepBy(-1); });
 
 // section reveals
 if (!reduce) {

@@ -38,7 +38,7 @@
   function lamp() {
     const img = document.querySelector(".room-lit"), sw = document.querySelector("header [role=switch]"), on = img.classList.toggle("is-on"), [track, knob] = [sw.children[0], sw.children[0].children[0]];
     sw.setAttribute("aria-checked", on); sw.lastChild.textContent = on ? "طفّي النور" : "نوّر البيت";
-    ["bg-glow", "shadow-[0_0_24px_rgba(233,184,114,.7)]"].forEach((c) => track.classList.toggle(c, on)); track.classList.toggle("bg-ivory/15", !on); knob.classList.toggle("-translate-x-6", on);
+    ["bg-glow", "shadow-[0_0_24px_rgba(233,184,114,.7)]"].forEach((c) => track.classList.toggle(c, on)); track.classList.toggle("bg-ivory/15", !on); knob.classList.toggle("-translate-x-5", on);
   }
 
   const read = () => { try { return JSON.parse(localStorage.getItem("lr-saved") || "[]"); } catch { return []; } };
