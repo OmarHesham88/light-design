@@ -9,7 +9,7 @@ gsap.registerPlugin(ST);
 ST.config({ ignoreMobileResize: true });
 
 /* Real listings from the database (live, 2026-12-24). Rentals have no price in the posts. */
-const KIND = { apartment: "شقة", villa: "فيلا", office: "إداري" };
+const KIND = { apartment: "شقة", villa: "فيلا", duplex: "دوبلكس", roof: "روف", studio: "ستوديو", office: "مكتب إداري", shop: "محل", land: "أرض", building: "عمارة", chalet: "شاليه" };
 const FIN = { lux: "سوبر لوكس", none: "بدون تشطيب", semi: "نص تشطيب", full: "تشطيب كامل", furnished: "مفروش" };
 const L = [
   { c: "LR-0006", deal: "sale", kind: "apartment", t: "شقة 130م في فيلا بالحي الثالث", a: 130, p: 2850000, d: "الحي الثالث", city: "بني سويف الجديدة", fl: "الثالث", fin: "lux", img: "home/img/c-LR-0006-0.webp" },
@@ -44,24 +44,39 @@ const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
 const track = $("#track");
-function allCard() {
-  const n = HOME.deals[deal] ?? HOME.total, top = $("#search").dataset.top;
-  return `<a class="all-card" href="/${top}?deal=${deal}" data-hover><b>شوف كل العقارات ${deal === "sale" ? "للبيع" : "للإيجار"} (${n})</b><span>بفلاتر بالمنطقة والنوع والسعر والغرف</span></a>`;
+// line icons per kind, same as the inner pages
+const HOUSE = "M4 20V10l8-6 8 6v10h-5v-6H9v6z", TOWER = "M6 21V3h12v18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M4 21h16";
+const ICON = { villa: HOUSE, chalet: HOUSE, duplex: HOUSE, office: TOWER, building: TOWER, shop: "M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M10 20v-6h4v6", land: "M3 17l5-9 4 6 3-4 6 7zM3 20h18" };
+const icon = (k) => `<svg class="k-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k] || "M5 21V5h14v16M8 8h3M13 8h3M8 12h3M13 12h3M8 16h3M13 16h3M3 21h18"}"/></svg>`;
+// the site's homepage: how the stock spreads over places, kinds and prices, then one row of listings from each
+function renderHome() {
+  const s = HOME.shelves[deal], max = (list) => Math.max(1, ...list.map((x) => x.n)), by = Object.fromEntries(L.map((x) => [x.c, x]));
+  const all = (t) => `<a class="more" href="/${deal}?by=${t}">الكل</a>`;
+  $("#shares").hidden = !s.n;
+  $("#shares").innerHTML = `
+    <section><h3>المكان ${all("place")}</h3><ul class="by-place">${s.places.map((x) => `<li><a href="${x.href}"><span>${esc(x.title)}</span><i style="--w:${x.n / max(s.places)}"></i><b>${x.n}</b></a></li>`).join("")}</ul></section>
+    <section><h3>النوع ${all("kind")}</h3><ul class="by-kind">${s.kinds.map((x) => `<li><a href="${x.href}">${icon(x.k)}<span>${esc(x.title)}</span><b>${x.n}</b></a></li>`).join("")}</ul></section>
+    <section><h3>السعر ${all("price")}</h3><ul class="by-price">${s.prices.map((x) => `<li><a href="${x.href}"><b>${x.n}</b><i style="--h:${x.n / max(s.prices)}"></i><span>${esc(x.title)}</span></a></li>`).join("")}</ul></section>`;
+  track.className = "shelves";
+  track.innerHTML = s.groups.map((g) => `<section class="shelf"><header><h3>${esc(g.title)}</h3><a class="more" href="${g.href}">شوف الكل (${g.n})</a></header><div class="track">${g.rows.map((c) => cardHtml(by[c])).join("")}</div></section>`).join("")
+    + (s.n ? `<a class="btn gold all-go" href="/${deal}" data-hover>شوف كل العقارات ${deal === "sale" ? "للبيع" : "للإيجار"} (${s.n})</a>` : "");
+  $("#empty").hidden = !!s.n;
 }
-function renderCards(list) {
-  track.innerHTML = list.map((x) => {
-    const facts = [x.a && x.img && `${num(x.a)} م²`, x.r && (x.r === 1 ? "غرفة واحدة" : x.r === 2 ? "غرفتين" : `${x.r} ${x.r > 10 ? "غرفة" : "غرف"}`), x.fin && FIN[x.fin]].filter(Boolean).join(" · ");
+function cardHtml(x) {
+    const facts = [x.a && `${num(x.a)} م²`, x.r && (x.r === 1 ? "غرفة واحدة" : x.r === 2 ? "غرفتين" : `${x.r} ${x.r > 10 ? "غرفة" : "غرف"}`), x.fin && FIN[x.fin]].filter(Boolean).join(" · ");
     const media = x.img
       ? `<img src="${x.img}" alt="${esc(x.t)}" loading="lazy" width="400" height="300"${x.pos ? ` style="object-position:${x.pos}"` : ""}>`
-      : `<span class="plate k-${x.kind}">${x.a ? `<span class="num">${num(x.a)}</span><span class="unit">متر مربع</span>` : `<span class="num word">${KIND[x.kind]}</span>`}</span>`;
+      : `<span class="plate">${icon(x.kind)}<span>${KIND[x.kind]}</span></span>`;
     const open = SITE ? `href="/property/${x.c.toLowerCase()}"` : `href="#" data-sheet="${x.c}"`;
     return `<article class="card">
       <a class="c-link" ${open} aria-label="${esc(x.t)}"></a>
       <div class="c-media">${media}</div>
       ${SITE ? `<button type="button" class="c-save" data-save="${x.c}" aria-pressed="${saved().includes(x.c)}" aria-label="احفظ ${x.c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>` : ""}
-      <div class="c-body"><p class="c-price">${x.p ? fmt(x.p) : "السعر عند الطلب"}${x.p && x.deal === "rent" ? "<small> / شهر</small>" : ""}</p><h3>${esc(x.t.replace(/ (للبيع|للإيجار)/, ""))}</h3><p class="c-facts">${esc(facts)}</p><p class="c-foot"><span>${esc(x.d || x.city)}</span><span dir="ltr">${x.c}</span></p></div>
+      <div class="c-body"><p class="c-price">${x.p ? fmt(x.p) : "السعر عند الطلب"}${x.p && x.deal === "rent" ? "<small> / شهر</small>" : ""}</p><h3>${esc(x.t.replace(/ (للبيع|للإيجار)/, ""))}</h3><p class="c-facts">${esc(facts)}</p><p class="c-foot"><span>${x.d && !x.t.includes(x.d) ? esc(x.d) : ""}</span><span dir="ltr">${x.c}</span></p></div>
     </article>`;
-  }).join("") + (HOME && list.length ? allCard() : "");
+}
+function renderCards(list) {
+  track.innerHTML = list.map(cardHtml).join("");
   $("#empty").hidden = !!list.length;
 }
 if (SITE) track.classList.add("loading"); else renderCards(L.filter((x) => x.deal === "sale")); // "بيع" starts pressed
@@ -75,10 +90,6 @@ if (SITE) fetch("home-listings.json").then((r) => (r.ok ? r.json() : Promise.rej
   sel.insertAdjacentHTML("beforeend", data.cities.map((c) => `<optgroup label="${esc(c.name)}"><option value="/${c.slug}">كل ${esc(c.name)} (${c.n})</option>${c.districts.map((d) => `<option value="/${c.slug}/${d.slug}">${esc(d.name)} (${d.n})</option>`).join("")}</optgroup>`).join(""));
   const kind = $("#q-kind"); kind.length = 1;
   kind.insertAdjacentHTML("beforeend", data.kinds.map((k) => `<option value="${k.k}">${esc(k.name)} (${k.n})</option>`).join(""));
-  const b = $("#browse");
-  b.innerHTML = data.cities.map((c) => `<a href="/${c.slug}" data-hover>${esc(c.name)} <b>${c.n}</b></a>`).join("")
-    + `<a href="/${top}?deal=sale" data-hover>للبيع <b>${data.deals.sale}</b></a><a href="/${top}?deal=rent" data-hover>للإيجار <b>${data.deals.rent}</b></a><a href="/map" data-hover>على الخريطة</a>`;
-  b.hidden = false;
   $("#search").dataset.top = top;
   track.classList.remove("loading"); runSearch(false);
 }).catch(() => { track.classList.remove("loading"); runSearch(false); });
@@ -308,8 +319,9 @@ const setDeal = (d) => { deal = d; segs.forEach((x) => { x.classList.toggle("on"
 segs.forEach((b) => b.addEventListener("click", () => setDeal(b.dataset.deal)));
 const kmap = { "شقة": "apartment", "فيلا": "villa", "إداري": "office" };
 function runSearch(jump = true) {
-  // in the Next site the grid only follows the deal; the search box itself opens the full results page
-  const area = HOME ? "كل المناطق" : $("#q-area").value, kind = HOME ? "أي نوع" : $("#q-kind").value, maxI = HOME ? 0 : $("#q-max").selectedIndex;
+  // in the Next site the page only follows the deal; the search box itself opens the full results page
+  if (HOME) { renderHome(); ST.refresh(); return; }
+  const area = $("#q-area").value, kind = $("#q-kind").value, maxI = $("#q-max").selectedIndex;
   const f = L.filter((x) => x.deal === deal && (area === "كل المناطق" || x.d === area || x.city === area) && (kind === "أي نوع" || x.kind === kmap[kind]) && (!maxI || !x.p || x.p <= maxI * 1e6));
   const what = [kind === "أي نوع" ? "عقار" : kind, deal === "sale" ? "للبيع" : "للإيجار", area !== "كل المناطق" && `في ${area}`, maxI && `بأقل من ${$("#q-max").value}`].filter(Boolean).join(" ");
   $("#emptyTxt").textContent = `مفيش ${what} دلوقتي.`;

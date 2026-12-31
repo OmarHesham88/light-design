@@ -15,7 +15,7 @@
   const FULL = "دي نسخة عرض، والخطوة دي بتشتغل في النسخة الكاملة";
   // opens a page; when that exact filter isn't in the copy, drops the last filters until one is
   window.demoGo = (u) => {
-    const x = new URL(u, "http://x"), drop = ["page", "sort", "max", "min", "fin", "rooms", "kind"]; let cut = false;
+    const x = new URL(u, "http://x"), drop = ["page", "by", "sort", "max", "min", "fin", "rooms", "kind"]; let cut = false;
     if (x.pathname === "/go") { x.pathname = "/property/lr-" + (x.searchParams.get("code") || "").replace(/\D/g, "").padStart(4, "0"); x.search = ""; }
     while (!FILES.has(fileFor(x.href))) { const k = drop.find((d) => x.searchParams.get(d)); if (!k) return say(x.pathname.startsWith("/property/") ? "مفيش عقار بالكود ده في نسخة العرض" : FULL); x.searchParams.delete(k); cut = true; }
     if (cut) sessionStorage.setItem("demo-note", "نسخة العرض فيها لحد فلترين مع بعض");
@@ -28,12 +28,16 @@
     if (document.documentElement.dataset.site) return; // the homepage runs its own script
     const b = e.target.closest("button"); if (!b || b.hasAttribute("popovertarget")) return;
     if (b.closest(".room-stage") || (b.getAttribute("role") === "switch" && document.querySelector(".room-lit"))) return lamp();
+    if (b.dataset.viewPick) { localStorage.setItem("lr-view", b.dataset.viewPick); return view(); }
     const code = (b.getAttribute("aria-label") || "").match(/^(?:احفظ|شيل) (LR-\d+)/)?.[1]; if (code) return save(code);
     const shot = (b.getAttribute("aria-label") || "").match(/^صورة (\d+)$/); if (shot) return photo(b, +shot[1] - 1);
     if (b.closest(".leaflet-container")) return;
     e.preventDefault(); say(FULL);
   }, true);
   if (!document.documentElement.dataset.site) addEventListener("submit", (e) => { e.preventDefault(); const c = e.target.elements.code; c ? demoGo("/go?code=" + encodeURIComponent(c.value)) : say(FULL); }, true);
+
+  function view() { const v = localStorage.getItem("lr-view") || "m"; document.documentElement.setAttribute("data-view", v); $$("[data-view-pick]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.viewPick === v)); }
+  view();
 
   function lamp() {
     const img = document.querySelector(".room-lit"), sw = document.querySelector("header [role=switch]"), on = img.classList.toggle("is-on"), [track, knob] = [sw.children[0], sw.children[0].children[0]];

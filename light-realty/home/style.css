@@ -335,19 +335,13 @@ h2 em{white-space:nowrap}
 .empty-actions{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:12px}
 #sheetTitle:focus{outline:none}
 .sh-plate svg{inset-inline-end:auto;inset-inline-start:24px}
-/* site mode: browse links and the "see all" card */
-.browse{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s4)}
-.browse[hidden]{display:none}
-.browse a{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:var(--pill);border:1px solid rgba(33,27,29,.14);background:rgba(255,255,255,.6);font-size:14px;color:var(--ink);transition:border-color .25s,background .25s}
-.browse a:hover{border-color:var(--plum);background:#fff}
-.browse b{font:500 12px/1 var(--f-lat);color:var(--muted)}
 
 /* LIGHT rules v1 (from Apple HIG, adapted): no light weight under 72px, Arabic text never under 13px, one radius family, crisp hairline edges */
 h2,.big,.step h3,.empty-card #emptyTxt,.sheet h3{font-weight:400}
 h2{font-weight:400;letter-spacing:-.005em}
 .big{font-weight:400}
 @media (max-width:640px){.h1{font-weight:400}}
-.fld span,.scroll-hint,.kpis small,.rows em,.sample,.browse b{font-size:13px}
+.fld span,.scroll-hint,.kpis small,.rows em,.sample{font-size:13px}
 .empty-card,.dash{border:1px solid rgba(33,27,29,.06)}
 .dash{border-color:rgba(247,241,234,.1)}
 .s-img{border:1px solid rgba(33,27,29,.06)}
@@ -383,43 +377,55 @@ html:not([data-site="next"]) .next-only{display:none!important}
 .foot-code button:hover{border-color:var(--gold-hot);color:var(--gold-hot)}
 
 /* listings: a dense marketplace grid (Omar, 2027-01-01: "زي امازون او دوبلز"), same card as the inner pages */
-.homes-in{position:relative;max-width:1840px;margin-inline:auto;padding:var(--s7) 20px var(--s6)}
+.homes-in{position:relative;max-width:1840px;margin-inline:auto;padding:100px 20px var(--s6)}
 .homes-head{display:flex;flex-wrap:wrap;align-items:end;gap:12px 32px;margin-bottom:20px}
 .homes-head .eyebrow,.homes-head .muted{display:none}
-.homes-head .browse{margin:0;margin-inline-start:auto}
-.track{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 6px),184px),1fr))}
+.homes-head h2{font-size:clamp(32px,3.4vw,48px)}
+.track{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1599px){.track{grid-template-columns:repeat(5,minmax(0,1fr))}.shelf .card:nth-child(n+6){display:none}}
+@media (max-width:1199px){.track{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .card:nth-child(n+5){display:none}}
+@media (max-width:900px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shelf header{display:flex;align-items:baseline;gap:12px;margin:32px 0 10px}
+.shelf h3{font:500 26px/1.4 var(--f-disp)}
+.more{margin-inline-start:auto;padding-block:10px;font:600 14px var(--f-body);color:var(--plum)}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.all-go{display:flex;width:fit-content;margin:40px auto 0}
+/* how the stock spreads: places as bars, kinds as tiles, prices as columns; every one opens its own list */
+.shares{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}
+.shares[hidden]{display:none}
+.shares>section{border-radius:20px;padding:14px 20px 18px;background:linear-gradient(200deg,rgba(255,250,242,.9),rgba(255,244,228,.78)),url(img/stone.webp) center/cover;border:1px solid rgba(33,27,29,.08)}
+.shares h3{display:flex;align-items:baseline;font:500 20px/1.4 var(--f-disp)}
+.shares ul{list-style:none;margin:6px 0 0;padding:0}
+.shares b{font:600 13px var(--f-lat);color:var(--plum)}
+.by-place a{display:grid;grid-template-columns:104px 1fr 28px;align-items:center;gap:12px;min-height:34px;font-size:14px}
+.by-place i{height:10px;border-radius:5px;background:linear-gradient(to left,var(--gold),#f6dcae) right/calc(var(--w)*100%) 100% no-repeat,rgba(33,27,29,.07);transition:filter .25s}
+.by-place b{text-align:end}
+.by-kind{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.by-kind a{display:grid;justify-items:center;gap:2px;padding:14px 4px 12px;border-radius:14px;background:rgba(255,255,255,.75);font-size:14px;transition:background .25s}
+.k-ico{width:28px;height:28px;fill:none;stroke:var(--plum);stroke-width:1.2;stroke-linejoin:round}
+.by-price{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.by-price a{display:grid;grid-template-rows:20px 128px auto;justify-items:center;gap:6px;font-size:13px;text-align:center}
+.by-price i{align-self:end;width:100%;height:max(8px,calc(var(--h)*128px));border-radius:10px 10px 4px 4px;background:linear-gradient(var(--plum),#a63a5b);transition:filter .25s}
+.shares a:hover{color:var(--plum)}.shares a:hover i{filter:brightness(1.12)}.by-kind a:hover{background:#fff}
+@media (max-width:900px){.shares{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.shares>section{flex:0 0 86%;scroll-snap-align:center;padding:12px 16px 16px}.by-place a{min-height:44px}.by-price a{grid-template-rows:20px 90px auto}.by-price i{height:max(8px,calc(var(--h)*90px))}}
 .track:empty{display:none}
 .track.loading{display:block;min-height:1200px}
+.plate{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--plum);font-size:14px;font-weight:600;background:linear-gradient(200deg,rgba(255,244,226,.5),rgba(255,232,200,.42)),url(img/stone.webp) center/cover #e2d3bf}
+.plate .k-ico{width:44px;height:44px;stroke-width:1}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fff;border:1px solid rgba(33,27,29,.1);transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:rgba(116,26,53,.4);box-shadow:0 18px 40px -20px rgba(74,15,33,.5)}
 .c-media{position:relative;aspect-ratio:4/3;overflow:hidden}
 .c-media img{width:100%;height:100%;object-fit:cover;transform-origin:50% 0;transform:scale(1.11);transition:transform .7s var(--ease)}
 .card:hover .c-media img{transform:scale(1.17)}
-.plate{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--plum);background:url(img/stone.webp) center/cover #e2d3bf}
-.plate:not(.k-villa,.k-chalet,.k-duplex,.k-office,.k-building,.k-land,.k-shop){background-image:linear-gradient(200deg,rgba(255,244,226,.62),rgba(255,232,200,.55)),url(img/stone.webp)}
-.plate .num{font:400 40px/1 var(--f-disp)}
-.plate .word{font-size:26px}
-.plate .unit{font:400 13px/1 var(--f-body)}
-.k-villa,.k-chalet,.k-duplex{color:var(--gold-hot,#ffd9a0);background-color:#8c2443;background-blend-mode:multiply}
-.k-office,.k-building{color:var(--ivory);background-color:#3a4260;background-blend-mode:multiply}
-.k-land{color:var(--ivory);background-color:#96703f;background-blend-mode:multiply}
-.k-shop{color:var(--night);background-color:#f3bd6c;background-blend-mode:multiply}
 .c-save{top:4px;inset-inline-end:4px;transform:scale(.82)}
 .c-body{flex:1;display:flex;flex-direction:column;padding:8px 12px 12px}
-.c-price{font:700 17px/28px var(--f-body);color:var(--plum)}
+.c-price{font:700 19px/30px var(--f-body);color:var(--plum)}
 .c-price small{font-size:inherit}
-.c-body h3{font:600 14px/24px var(--f-body);color:var(--ink)}
+.c-body h3{font:600 15px/26px var(--f-body);color:var(--ink)}
 .c-body h3,.c-facts{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-facts{font-size:13px;line-height:24px;color:var(--muted)}
 .c-foot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:20px;color:var(--muted)}
-.all-card{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;min-height:72px;padding:12px 24px;border-radius:16px;background:var(--night);color:var(--ivory);transition:background .3s}
-.all-card b{font:500 20px/1.4 var(--f-disp);color:var(--gold-hot,#ffd9a0)}
-.all-card span{font-size:14px;color:rgba(247,241,234,.75)}
-.all-card:hover{background:var(--plum)}
 @media (max-width:900px){
-  .homes-in{padding:var(--s6) 12px}
-  .homes-head .browse{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 24px);margin-inline:-12px;padding-inline:12px}
-  .homes-head .browse a{flex:none;height:44px}
-  .card:nth-child(n+17){display:none} /* phones: 8 rows, then the button to all of them */
+  .homes-in{padding:88px 12px var(--s6)}
   .c-media{aspect-ratio:3/2}
 }
