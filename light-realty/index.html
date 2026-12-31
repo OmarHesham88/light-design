@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar-EG" data-site="next" dir="rtl">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIGHT REALTY · عقارات بني سويف</title>
+<meta name="description" content="عقارات للبيع والإيجار في بني سويف وبني سويف الجديدة. كل عقار بنراجعه قبل ما يتعرض، والمعاينة مع مندوب من عندنا.">
+<meta property="og:title" content="LIGHT REALTY · Light the way home.">
+<meta property="og:description" content="عقارات بني سويف، بنراجعها قبل ما تتعرض، ومعاينة مع مندوب.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 64%22%3E%3Cpath fill=%22%23e9b872%22 d=%22M20 1.5 L36.5 18 Q38 19.5 36.5 21 L25 32.5 V56 L20 61 H15 V48 H19 V44 H15 V32.5 L3.5 21 Q2 19.5 3.5 18 Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&text=Light%20the%20way%20home.&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home/style.css">
+<link rel="preload" as="image" type="image/avif" href="home/img/hero-night.avif" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="home/img/hero-mask.avif" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="home/img/hero-lit.avif" fetchpriority="high">
+<meta name="robots" content="noindex"><link rel="stylesheet" href="a/demo.css"><meta property="og:image" content="https://omarhesham88.github.io/light-design/light-realty/og.jpg"></head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="lmark" viewBox="0 0 40 64"><path class="kpath" d="M20 1.5 L36.5 18 Q38 19.5 36.5 21 L25 32.5 V56 L20 61 H15 V48 H19 V44 H15 V32.5 L3.5 21 Q2 19.5 3.5 18 Z"/><path class="kstar" d="M20 9 Q21.4 18.1 30.5 19.5 Q21.4 20.9 20 30 Q18.6 20.9 9.5 19.5 Q18.6 18.1 20 9Z"/></svg>
+  <div class="lline"><i id="lbar"></i></div>
+  <p class="lcount" id="lcount">0</p>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="LIGHT REALTY">
+    <svg viewBox="0 0 40 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20 1.5 L36.5 18 Q38 19.5 36.5 21 L25 32.5 V56 L20 61 H15 V48 H19 V44 H15 V32.5 L3.5 21 Q2 19.5 3.5 18 Z"/><path fill="#e9b872" d="M20 9 Q21.4 18.1 30.5 19.5 Q21.4 20.9 20 30 Q18.6 20.9 9.5 19.5 Q18.6 18.1 20 9Z"/></svg>
+    <span dir="ltr"><b>LIGHT</b><small>REALTY</small></span>
+  </a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <a href="#homes" data-deal="sale" data-hover>للبيع</a>
+    <a href="#homes" data-deal="rent" data-hover>للإيجار</a>
+    <a href="#how" data-hover>إزاي بنشتغل</a>
+    <a href="#partners" data-hover>للمكاتب</a>
+    <a href="#owners" class="nav-cta" data-hover>اعرض عقارك</a>
+  </nav>
+  <a class="saved next-only" href="saved.html" aria-label="العقارات المحفوظة" data-hover><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="savedN" hidden></b></a>
+  <a class="pill-cta" href="#owners" data-hover>اعرض عقارك <span class="arr">↖</span></a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot"></span>بني سويف · عقارات بنراجعها قبل ما تتعرض، ومعاينة مع مندوب</p>
+    <h1 class="h1" id="h1">
+      <span class="ln"><span class="w">نوّر</span> <span class="w">طريقك</span></span>
+      <span class="ln"><span class="glow-pill"><span class="w">لبيتك</span></span></span>
+    </h1>
+    <p class="tag" dir="ltr" lang="en">Light the way home.</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="#homes" data-hover>شوف العقارات</a>
+      <button class="switch" id="switch" type="button" role="switch" aria-checked="false" data-hover><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span id="switchTxt">نوّر البيت</span></button>
+    </div>
+  </div>
+
+  <form class="search glass" id="search" role="search" aria-label="دوّر على عقار">
+    <div class="seg" role="group" aria-label="نوع العرض">
+      <button type="button" class="on" data-deal="sale" aria-pressed="true">بيع</button>
+      <button type="button" data-deal="rent" aria-pressed="false">إيجار</button>
+    </div>
+    <label class="fld"><span>المنطقة</span>
+      <select id="q-area"><option>كل المناطق</option></select>
+    </label>
+    <label class="fld"><span>النوع</span>
+      <select id="q-kind"><option>أي نوع</option><option>شقة</option><option>فيلا</option><option>إداري</option></select>
+    </label>
+    <label class="fld"><span>السعر لحد</span>
+      <select id="q-max"><option>أي سعر</option><option>مليون</option><option>2 مليون</option><option>3 مليون</option><option>4 مليون</option></select>
+    </label>
+    <button class="go" type="submit" aria-label="دوّر" data-hover><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </form>
+
+  <p class="scroll-hint" aria-hidden="true"><span></span>انزل والبيت هيتنوّر</p>
+</section>
+
+<section class="marquee" aria-label="المناطق">
+  <div class="mq"><div class="mq-track" id="mq"></div></div>
+</section>
+
+<section class="statement" id="statement">
+  <p class="big" id="big">كل عقار عندنا بنراجعه قبل ما يتعرض. إنت بتختار، ومندوبنا بيروح معاك المعاينة، والعمولة متفق عليها من الأول وبتتدفع لما الصفقة تتم.</p>
+</section>
+
+<section class="homes" id="homes">
+  <div class="homes-pin" id="homesPin">
+    <div class="homes-head">
+      <p class="eyebrow">متاح دلوقتي</p>
+      <h2>عقارات <em>تحت الضوء</em></h2>
+      <p class="muted">من شركات بنشتغل معاها، وبعد ما راجعناها.</p>
+      <nav class="browse" id="browse" hidden aria-label="تصفح العقارات"></nav>
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="اللي قبله" data-hover>→</button>
+        <button type="button" id="next" aria-label="اللي بعده" data-hover>←</button>
+      </div>
+    </div>
+    <div class="track-wrap" id="trackWrap" tabindex="0" aria-label="العقارات، استخدم الأسهم للتنقل"><div class="track" id="track"></div></div>
+    <div class="empty" id="empty" hidden><div class="empty-card"><span class="plate-key" aria-hidden="true"></span><p id="emptyTxt">مفيش عقار بالمواصفات دي دلوقتي.</p><p class="empty-sub">قولنا بتدوّر على إيه، وأول ما يجيلنا عقار مناسب هنكلمك.</p><div class="empty-actions"><a class="btn gold" id="emptyAsk" href="https://wa.me/201034267264?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%88%D9%91%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B9%D9%82%D8%A7%D8%B1" target="_blank" rel="noopener" data-hover>قولنا بتدوّر على إيه</a><button type="button" class="btn ghost" id="emptyReset" data-hover>شوف كل العقارات</button></div></div></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>3 خطوات <em>والمفتاح في إيدك</em></h2>
+  <div class="steps" id="steps">
+    <svg class="path" id="path" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M1200 80 L1000 80 C900 80 900 170 800 170 C700 170 700 80 600 80 C500 80 500 10 400 10 C300 10 300 80 200 80 L0 80" vector-effect="non-scaling-stroke"/><path id="pathLine" d="M1200 80 L1000 80 C900 80 900 170 800 170 C700 170 700 80 600 80 C500 80 500 10 400 10 C300 10 300 80 200 80 L0 80" vector-effect="non-scaling-stroke"/></svg><i class="spark" id="spark" aria-hidden="true"></i>
+    <article class="step"><span class="n">1</span><h3>اختار</h3><p>فلتر بالمنطقة والسعر والنوع. وكل عقار بنراجعه قبل ما يظهر.</p><span class="s-img"><img src="home/img/step-1.webp" alt="مدخل عمارة مودرن بحجر ترافرتين ولوبي منوّر" width="1000" height="750" loading="lazy"></span></article>
+    <article class="step"><span class="n">2</span><h3>عاين</h3><p>احجز ميعاد، ومندوب LIGHT يروح معاك المعاينة ويرد على كل سؤال.</p><span class="s-img"><img src="home/img/step-2.webp" alt="صالة شقة جديدة بشبابيك من الأرض للسقف وإضاءة دافية" width="1000" height="750" loading="lazy"></span></article>
+    <article class="step"><span class="n">3</span><h3>اتفق</h3><p>العمولة متفق عليها من الأول، وبتتدفع بس لما الصفقة تتم.</p><span class="s-img"><img src="home/img/step-3b.webp" alt="شقة دور أرضي منوّرة بشبابيك من الأرض للسقف وتراس على حمام السباحة" width="1000" height="750" loading="lazy"></span></article>
+  </div>
+</section>
+<div class="seam" aria-hidden="true"></div>
+
+<section class="owners" id="owners">
+  <div class="owners-img"><img id="ownImg" src="home/img/owners-terrace.webp" alt="تراس عمارة مودرن بحجر ترافرتين جنب حمام سباحة، والشبابيك منوّرة بالليل" width="2048" height="1157"></div>
+  <div class="owners-txt">
+    <p class="eyebrow">للملاك</p>
+    <h2>عندك عقار؟ <span class="ln">نوّره قدام المشتري الصح.</span></h2>
+    <p>بنعرضه بصور وإعلان يليق بيه، ونوصّله للناس اللي بتدوّر فعلًا، ومندوبنا بيتابع كل معاينة لحد ما يتقفل.</p>
+    <a class="btn gold" id="ownersCta" href="https://wa.me/201034267264?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B9%D9%82%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D8%B6%D9%87" target="_blank" rel="noopener" data-hover>كلمنا واتساب</a>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="p-txt">
+    <p class="eyebrow">للمكاتب والشركات</p>
+    <h2>جروبات الواتساب،<br>في نظام واحد.</h2>
+    <ul class="feats">
+      <li><b>لزق البوستات</b><span>تلزق بوستات الجروب كلها مرة واحدة، والنظام يقسمها عقارات لوحده.</span></li>
+      <li><b>متابعة كل طلب</b><span>تشوف مين طلب معاينة، وإمتى، ووصلت لفين.</span></li>
+      <li><b>حسابات كل صفقة</b><span>نصيبك بيتحسب لوحده: المستحق والمدفوع.</span></li>
+      <li><b>فريقك كله</b><span>حساب لكل موظف، وكلهم على نفس العقارات.</span></li>
+    </ul>
+    <a class="btn gold" id="partnersCta" href="https://wa.me/201034267264?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%B4%D8%B1%D9%8A%D9%83%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A" target="_blank" rel="noopener" data-hover>عايز حساب لشركتك؟</a>
+  </div>
+  <div class="dash glass-light" id="dash" aria-label="شكل تجريبي لصفحة الشريك">
+    <div class="d-top"><b>أهلًا، شركتك</b><span>مثال: عمولة 1.5%، نصيبك 50%</span></div>
+    <div class="kpis">
+      <div><small>منشورة</small><b data-count="12">0</b></div>
+      <div><small>طلبات شغالة</small><b data-count="5">0</b></div>
+      <div><small>معاينات الأسبوع</small><b data-count="3">0</b></div>
+      <div class="hl"><small>مستحق لك (ج.م)</small><b data-count="11250">0</b></div>
+    </div>
+    <div class="rows">
+      <p><span>عقار 1 · شقة 100م</span><em class="won">اتقفلت</em></p>
+      <p><span>عقار 2 · شقة 80م</span><em>معاينة الثلاثاء</em></p>
+      <p><span>عقار 3 · فيلا 276م</span><em>طلب جديد</em></p>
+    </div>
+    <p class="sample">أرقام تجريبية للعرض</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="foot-tag" dir="ltr" lang="en">Light the way home.</p>
+  <p class="foot-word" dir="ltr" lang="en" id="footWord">LIGHT REALTY</p>
+  <div class="foot-row">
+    <span>بني سويف · مصر · <a href="https://wa.me/201034267264" target="_blank" rel="noopener" dir="ltr" data-hover>010 3426 7264</a></span>
+    <span><a href="#homes" data-hover>العقارات</a> · <a href="#owners" data-hover>اعرض عقارك</a> · <a href="#partners" data-hover>للمكاتب</a></span>
+    <span>الصور في أول الصفحة توضيحية.</span>
+  </div>
+  <nav class="foot-links next-only" aria-label="روابط الموقع">
+    <div><b>دوّر</b><a href="sale.html">عقارات للبيع</a><a href="rent.html">عقارات للإيجار</a><a href="beni-suef.html">بني سويف</a><a href="new-beni-suef.html">بني سويف الجديدة</a><a href="map.html">الخريطة</a><a href="saved.html">المحفوظة</a></div>
+    <div><b>للملاك</b><a href="list-your-property.html">اعرض عقارك</a><a href="track.html">تابع عقارك</a><a href="request.html">اطلب عقار بمواصفاتك</a><a href="finishing.html">تشطيب شقتك</a></div>
+    <div><b>LIGHT REALTY</b><a href="about.html">مين إحنا وتواصل</a><a href="how-it-works.html">إزاي بنشتغل</a><a href="partners.html">للمكاتب والشركات</a><a href="privacy.html">بياناتك عندنا</a>
+      <form class="foot-code" action="/go" method="get" role="search"><label for="footCode">عندك كود عقار؟</label><span><input id="footCode" name="code" inputmode="numeric" placeholder="LR-0006" dir="ltr" autocomplete="off"><button type="submit">افتح</button></span></form></div>
+  </nav>
+</footer>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><button type="button" class="sh-close" aria-label="اقفل">×</button><div id="sheetBody"></div></dialog>
+
+<script src="home/lib/gsap.min.js"></script>
+<script src="home/lib/ScrollTrigger.min.js"></script>
+<script src="home/lib/lenis.min.js"></script>
+<script type="module" src="home/main.js"></script>
+<div id="demo-tag">نسخة عرض، والعقارات تجريبية</div><script src="a/files.js"></script><script src="a/demo.js"></script></body>
+</html>
