@@ -138,7 +138,10 @@ section{padding:96px 0}
 .tier.rec{box-shadow:inset 0 0 0 2px var(--ink),var(--sh)}
 .tier .badge{position:absolute;top:-13px;inset-inline-start:22px;background:var(--y);color:#111;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tier h4{margin:0;font-size:18px}
-.deck{position:relative;height:118px;margin:4px 0 2px;display:flex;justify-content:center;align-items:center}.deck img{position:absolute;width:74px;aspect-ratio:4/5;object-fit:cover;border-radius:9px;box-shadow:0 10px 24px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);transform:translateX(calc(var(--j)*-26px)) rotate(calc(var(--j)*5deg)) translateY(calc(var(--j)*var(--j)*1.6px));transition:transform .35s}.tier:hover .deck img{transform:translateX(calc(var(--j)*-34px)) rotate(calc(var(--j)*7deg)) translateY(calc(var(--j)*var(--j)*2px - 6px))}.deck b{position:absolute;inset-inline-end:6px;bottom:2px;background:var(--y);color:#111;font-size:12px;padding:3px 8px;border-radius:999px}
+.deck{margin:8px 0 22px;position:relative}.deck button{all:unset;position:relative;display:block;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .4s cubic-bezier(.2,.8,.2,1)}.deck button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.deck button:hover,.deck button:focus-visible{box-shadow:0 0 0 2px var(--y)}.deck button:hover img{transform:scale(1.06)}.deck b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;font:700 17px 'IBM Plex Sans Arabic',system-ui}
+[data-dk=a] .deck{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:190px}[data-dk=a] .deck button:first-child{grid-row:span 2}[data-dk=a] .deck button:nth-child(n+6){display:none}
+[data-dk=b] .deck{width:128px;margin-inline:auto;padding:24px 7px 18px;border-radius:24px;align-content:start;height:196px;box-sizing:border-box;background:#0b0b0c;box-shadow:0 0 0 2px #2c2c2e,0 18px 40px -14px #000;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}[data-dk=b] .deck::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:6px;margin-left:-20px;border-radius:9px;background:#2c2c2e}[data-dk=b] .deck button{aspect-ratio:1;border-radius:3px}[data-dk=b] .deck button:nth-child(n+10){display:none}
+[data-dk=c] .deck{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}[data-dk=c] .deck .tr{display:flex;gap:8px;width:max-content;animation:dkm 26s linear infinite}[data-dk=c] .deck:hover .tr{animation-play-state:paused}[data-dk=c] .deck button{width:96px;aspect-ratio:4/5;flex:none}[data-dk=c] .deck button:nth-child(even){translate:0 14px}[data-dk=c] .deck{height:150px;direction:ltr}@keyframes dkm{to{transform:translateX(50%)}}@media(prefers-reduced-motion:reduce){[data-dk=c] .deck .tr{animation:none}}
 .tier .pr{font:clamp(30px,3vw,38px)/1 "Russo One",sans-serif;font-variant-numeric:tabular-nums}
 .tier .pr small{font:600 14px "IBM Plex Sans Arabic";color:var(--mut)}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;flex:1}
@@ -504,8 +507,12 @@ const L=x=>Array.isArray(x)?x[lang==='ar'?0:1]:x,t=k=>L(T[k==='egp'&&REG!=='eg'?
 /* each tier shows what it delivers: a fan of real designs, one card per piece (up to 7, then +N) */
 const POOL={social:['light','setup','estate'],manage:['setup','light','estate','store'],brand:['logos','street'],books:['books','mcq'],web:['web'],photos:['store'],d3:['interior'],office:['mcq']};
 const deck=(s,i,items)=>{const lib=typeof LIB!=='undefined'?LIB:[],pool=[...(s.smp||[]),...(POOL[s.id]||[]).flatMap(id=>(lib.find(p=>p.id===id)||{f:[]}).f.filter(f=>!/-m$|cover|banner/.test(f[0])).map(f=>f[0]))].filter((x,j,a)=>a.indexOf(x)===j);if(!pool.length)return '';
- const nums=(L(items[0]||'')+'').match(/\d+/g),n=nums?nums.reduce((a,b)=>a+ +b,0):(i+1)*2,k=Math.min(n,7),sh=(i*3)%pool.length;
- return `<div class="deck" aria-hidden="true">${Array.from({length:k},(_,j)=>`<img src="img/t/${pool[(sh+j)%pool.length]}.webp" alt="" loading="lazy" style="--j:${j-(k-1)/2}">`).join('')}${n>7?`<b>+${n-7}</b>`:''}</div>`};
+ const nums=(L(items[0]||'')+'').match(/\d+/g),n=nums?nums.reduce((a,b)=>a+ +b,0):(i+1)*2,k=Math.min(n,8),sh=(i*3)%pool.length;
+ const ids=Array.from({length:k},(_,j)=>pool[(sh+j)%pool.length]);DECK[s.id+i]=ids;
+ const V=(document.documentElement.dataset.dk=localStorage.getItem('ld-dk')||'a'),show=V==='a'?5:V==='b'?9:k,btn=(f,j,more)=>`<button type="button" data-dk="${s.id+i}" data-j="${j%k}" aria-label="${lang==='ar'?'افتح التصميم':'Open design'} ${j%k+1}"><img src="img/t/${f}.webp" alt="" loading="lazy">${more?`<b>+${more}</b>`:''}</button>`;
+ const list=Array.from({length:Math.min(show,Math.max(n,1))},(_,j)=>ids[j%k]);
+ if(V==='c')return `<div class="deck"><div class="tr">${[...ids,...ids].map((f,j)=>btn(f,j)).join('')}</div></div>`;
+ return `<div class="deck">${list.map((f,j)=>btn(f,j,j===list.length-1&&n>list.length?n-list.length+1:0)).join('')}</div>`};const DECK={};
 /* price region: Egypt pays in EGP; Gulf and international see USD, each with its own level.
    shortcut: fixed RATE and factors, update them when the pound moves or Omar changes his USD prices */
 const SET=(window.SITE&&SITE.settings)||{},RATE=+SET.rate||50,KUSD=SET.kusd||{arab:1.5,gulf:2};/* shortcut: assumed rate and multipliers, Omar to confirm */
@@ -730,6 +737,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-addb]');if(b){addLine({k:'b',i:+b.dataset.addb});return}
  const j=e.target.closest('[data-jump]');if(j){$('svc-'+j.dataset.jump).scrollIntoView({behavior:still?'auto':'smooth'});return}
  const s=e.target.closest('[data-smp]');if(s)openLb(SV[s.dataset.smp].smp,+s.dataset.j);
+ const dk=e.target.closest('[data-dk]');if(dk)openLb(DECK[dk.dataset.dk],+dk.dataset.j);
 });
 
 /* ---------- render: order page ---------- */
@@ -823,6 +831,6 @@ render();
 <script>{const SET=(window.SITE&&SITE.settings)||{};document.querySelectorAll('a[href^="https://wa.me/201034267264"]').forEach(a=>{if(SET.wa)a.href=a.href.replace("201034267264",SET.wa)});if(SET.wa&&document.getElementById('waNum'))document.getElementById('waNum').textContent='+'+SET.wa.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/,'$1 $2 $3 $4');document.querySelectorAll('a[href*="behance.net"]').forEach(a=>{if(SET.behance)a.href=SET.behance})}</script>
 <script>/* phone: start each swipeable tier row on its recommended tier */
 {const c=()=>setTimeout(()=>{if(innerWidth>720)return;document.querySelectorAll('.tiers').forEach(p=>{const r=p.querySelector('.rec');if(!r||p.dataset.c)return;p.dataset.c=1;p.scrollLeft+=r.getBoundingClientRect().left-p.getBoundingClientRect().left-(p.clientWidth-r.clientWidth)/2})},60);addEventListener('load',c);addEventListener('hashchange',c);new MutationObserver(c).observe(document.body,{childList:true,subtree:true})}</script>
-<script src="edit.js"></script>
+<script src="live-edit.js"></script>
 </body>
 </html>

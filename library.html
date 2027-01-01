@@ -156,7 +156,7 @@ addEventListener('keydown',e=>{const s=document.querySelector('.stage');if(!s||e
  if(e.key==='ArrowLeft')s.querySelector(rtl?'.n':'.p').click();if(e.key==='ArrowRight')s.querySelector(rtl?'.p':'.n').click();if(e.key==='Escape')location.replace('#/p/'+cur)});
 render();
 </script>
-<script src="edit.js"></script>
+<script src="live-edit.js"></script>
 <script>{const w=document.getElementById('waf'),S=(window.SITE&&SITE.settings)||{},n=S.wa||'201034267264';const up=()=>{const m=location.hash.match(/^#\/p\/([^/]+)/),p=m&&LIB.find(x=>x.id===m[1]),en=(localStorage.getItem('ld-lang')||'ar')==='en';w.href='https://wa.me/'+n+(p?'?text='+encodeURIComponent(en?'Hello, I would like a design like: '+p.n[1]:'السلام عليكم، أريد تصميمًا مثل: '+p.n[0]):'')};up();addEventListener('hashchange',up)}</script>
 </body>
 </html>

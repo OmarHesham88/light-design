@@ -25,9 +25,9 @@ var SITE={
     "Consistent designs for your page, as a package or per design."
    ],
    "smp": [
-    "star-shop",
-    "ot-chatgpt",
-    "re-glee"
+    "re-villas",
+    "sx-03",
+    "re-boulevard"
    ],
    "ret": 1,
    "tiers": [

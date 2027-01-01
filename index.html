@@ -233,6 +233,7 @@ const HC=[['re-villas',-40,-12,-150,26,-4,240,'#4a90e2'],['star-suitcase',39,-14
 /* phone: a smaller frame of cards around the title instead of the wide desktop field */
 if(matchMedia('(max-width:700px)').matches)HC.splice(0,HC.length,['re-villas',-27,-33,-60,14,-5,128,'#4a90e2'],['star-suitcase',27,-35,-30,-14,4,128,'#c2335f'],['soly',0,-41,-420,0,0,118,'#5b9dd9'],
  ['sc-travel',-28,34,-40,14,4,128,'#c2335f'],['creeks',28,36,-20,-14,-4,128,'#6ca7d7'],['ad-pplx',0,42,-380,0,2,118,'#b0864d']);
+{const sv=window.SITE&&SITE.settings[matchMedia('(max-width:700px)').matches?'heroM':'hero'];if(Array.isArray(sv)&&sv.length)HC.splice(0,HC.length,...sv)}/* hand-placed cards from edit mode */
 $('world').innerHTML=HC.map(([f,x,y,z,ry,rz,w,g],i)=>`<div class="hc${z<-1000?' far':''}${Math.abs(x)<36&&z>-400?' mid':''}${Math.abs(y)<38&&Math.abs(x)<55?' near':''}" style="--x:${x};--y:${y};--z:${z};--ry:${ry};--rz:${rz};--w:${w}px;--g:${g}88;--d:${6+i%4}s;--dl:-${i*.7}s" data-f="${f}" role="link" tabindex="-1"><i><img src="${T(f)}" alt="" decoding="async"></i></div>`).join('');
 /* tap a flying card: it comes forward, then opens its project in the library */
 $('hero').addEventListener('click',e=>{/* 3D layers don't hit-test reliably, so find the nearest card under the pointer ourselves */const c=[...document.querySelectorAll('#world .hc')].filter(h=>{const r=h.querySelector('img').getBoundingClientRect();return getComputedStyle(h).display!=='none'&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}).sort((x,y)=>y.style.getPropertyValue('--z')-x.style.getPropertyValue('--z'))[0];if(!c||c.classList.contains('pick'))return;const pr=LIB.find(p=>p.f.some(x=>x[0]===c.dataset.f));if(!pr)return;c.classList.add('pick');setTimeout(()=>location.href='library.html#/p/'+pr.id+'/'+pr.f.findIndex(x=>x[0]===c.dataset.f),520)});
@@ -338,6 +339,6 @@ $('row').innerHTML=ARCH.map(([f])=>`<div class="ar"><div class="fr"><img src="${
 </script>
 <script>/* motion speed from the admin: scales every CSS animation */
 (()=>{const s=+SET.speed||1;if(s===1)return;const f=()=>document.getAnimations().forEach(a=>{if(a.playbackRate!==s)a.playbackRate=s});f();setInterval(f,1500)})();</script>
-<script src="edit.js"></script>
+<script src="live-edit.js"></script>
 </body>
 </html>
