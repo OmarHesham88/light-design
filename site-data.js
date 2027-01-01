@@ -36,10 +36,10 @@ var SITE={
       "أساسي",
       "Basic"
      ],
-     1200,
+     1100,
      [
       [
-       "4 تصميمات بوست",
+       "4 منشورات",
        "4 post designs"
       ]
      ],
@@ -54,11 +54,11 @@ var SITE={
      2200,
      [
       [
-       "8 بوست + 2 ستوري",
+       "8 منشورات + 2 ستوري",
        "8 posts + 2 stories"
       ],
       [
-       "كتابة الكلام",
+       "كتابة النصوص",
        "Copywriting"
       ]
      ],
@@ -73,7 +73,7 @@ var SITE={
      3800,
      [
       [
-       "15 بوست + 4 ستوري",
+       "15 منشورًا + 4 ستوري",
        "15 posts + 4 stories"
       ],
       [
@@ -81,7 +81,7 @@ var SITE={
        "Page cover"
       ],
       [
-       "كتابة الكلام وخطة نشر للشهر",
+       "كتابة النصوص وخطة نشر للشهر",
        "Copy and a monthly posting plan"
       ]
      ],
@@ -122,7 +122,7 @@ var SITE={
     "Full page management"
    ],
    "d": [
-    "بنستلم صفحتك شهريًا: التصميمات والريلز والكلام والنشر على إنستجرام وفيسبوك وتيك توك.",
+    "أتولى صفحتك شهريًا: التصميمات والريلز والنصوص والنشر على إنستجرام وفيسبوك وتيك توك.",
     "We run your page every month: designs, reels, copy and posting on Instagram, Facebook and TikTok."
    ],
    "smp": [
@@ -139,7 +139,7 @@ var SITE={
      6500,
      [
       [
-       "15 تصميم + 2 ريل",
+       "15 تصميمًا + 2 ريل",
        "15 designs + 2 reels"
       ],
       [
@@ -147,7 +147,7 @@ var SITE={
        "Posting on 2 platforms"
       ],
       [
-       "كتابة الكلام",
+       "كتابة النصوص",
        "Copywriting"
       ]
      ],
@@ -162,7 +162,7 @@ var SITE={
      10000,
      [
       [
-       "25 تصميم + 4 ريلز",
+       "25 تصميمًا + 4 ريلز",
        "25 designs + 4 reels"
       ],
       [
@@ -170,7 +170,7 @@ var SITE={
        "Posting on Instagram, Facebook and TikTok"
       ],
       [
-       "كتابة الكلام وخطة نشر للشهر",
+       "كتابة النصوص وخطة نشر للشهر",
        "Copy and a monthly posting plan"
       ],
       [
@@ -189,7 +189,7 @@ var SITE={
      15000,
      [
       [
-       "30 تصميم + 8 ريلز + 10 ستوري",
+       "30 تصميمًا + 8 ريلز + 10 ستوري",
        "30 designs + 8 reels + 10 stories"
       ],
       [
@@ -197,7 +197,7 @@ var SITE={
        "Posting on 3 platforms"
       ],
       [
-       "كتابة الكلام وخطة نشر",
+       "كتابة النصوص وخطة نشر",
        "Copy and a posting plan"
       ],
       [
@@ -214,11 +214,11 @@ var SITE={
   {
    "id": "brand",
    "n": [
-    "لوجو وهوية بصرية",
+    "شعار وهوية بصرية",
     "Logo & identity"
    ],
    "d": [
-    "علامة تتعرف بسرعة، ونظام بيشتغل على كل حاجة.",
+    "علامة تُعرف بسرعة، ونظام يعمل في كل مكان.",
     "A mark that reads fast and a system that works everywhere."
    ],
    "smp": [
@@ -229,13 +229,13 @@ var SITE={
    "tiers": [
     [
      [
-      "لوجو",
+      "شعار",
       "Logo"
      ],
      1700,
      [
       [
-       "لوجو (اقتراحين)",
+       "شعار (اقتراحان)",
        "Logo (two concepts)"
       ],
       [
@@ -262,7 +262,7 @@ var SITE={
      3900,
      [
       [
-       "اللوجو + ألوان وخطوط",
+       "الشعار + الألوان والخطوط",
        "Logo + colors and type"
       ],
       [
@@ -293,7 +293,7 @@ var SITE={
        "Core identity + brand guide"
       ],
       [
-       "3 تطبيقات (شنطة، تيشيرت، لافتة)",
+       "3 تطبيقات (حقيبة، تيشيرت، لافتة)",
        "3 applications (bag, shirt, sign)"
       ],
       [
@@ -317,7 +317,7 @@ var SITE={
     "Book covers & layout"
    ],
    "d": [
-    "غلاف يلفت النظر، وتنسيق داخلي مريح في القراية.",
+    "غلاف يلفت النظر، وتنسيق داخلي مريح في القراءة.",
     "A cover that stands out and a readable interior."
    ],
    "smp": [
@@ -349,7 +349,7 @@ var SITE={
      1000,
      [
       [
-       "أمامي + ضهر + كعب",
+       "أمامي + ظهر + كعب",
        "Front + back + spine"
       ],
       [
@@ -372,7 +372,7 @@ var SITE={
        "The full cover"
       ],
       [
-       "تنسيق داخلي لحد 100 صفحة",
+       "تنسيق داخلي حتى 100 صفحة",
        "Interior layout up to 100 pages"
       ]
      ],
@@ -445,7 +445,7 @@ var SITE={
      11000,
      [
       [
-       "لحد 5 صفحات",
+       "حتى 5 صفحات",
        "Up to 5 pages"
       ],
       [
@@ -468,7 +468,7 @@ var SITE={
      18000,
      [
       [
-       "لحد 10 صفحات",
+       "حتى 10 صفحات",
        "Up to 10 pages"
       ],
       [
@@ -486,7 +486,7 @@ var SITE={
    ],
    "unit": [
     [
-     "صفحة زيادة",
+     "صفحة إضافية",
      "extra page"
     ],
     [
@@ -539,13 +539,13 @@ var SITE={
     ],
     [
      [
-      "30 منتج",
+      "30 منتجًا",
       "30 products"
      ],
      1800,
      [
       [
-       "نفس الأساسي",
+       "كل ما في الباقة الأولى",
        "Everything in Basic"
       ],
       [
@@ -564,7 +564,7 @@ var SITE={
      4500,
      [
       [
-       "نفس الاحترافي",
+       "كل ما في الباقة الثانية",
        "Everything in Pro"
       ],
       [
@@ -609,7 +609,7 @@ var SITE={
     "Video & editing"
    ],
    "d": [
-    "ريلز قصيرة بإيقاع سريع وكلام على الشاشة.",
+    "ريلز قصيرة بإيقاع سريع ونص على الشاشة.",
     "Short reels with pace and on-screen text."
    ],
    "smp": [
@@ -626,11 +626,11 @@ var SITE={
      450,
      [
       [
-       "مونتاج لحد دقيقة",
+       "مونتاج حتى دقيقة",
        "Edit up to 1 minute"
       ],
       [
-       "كلام على الشاشة",
+       "نص على الشاشة",
        "On-screen text"
       ]
      ],
@@ -645,7 +645,7 @@ var SITE={
      1600,
      [
       [
-       "نفس الأساسي",
+       "كل ما في الباقة الأولى",
        "Everything in Basic"
       ],
       [
@@ -664,7 +664,7 @@ var SITE={
      3500,
      [
       [
-       "نفس الاحترافي",
+       "كل ما في الباقة الثانية",
        "Everything in Pro"
       ],
       [
@@ -701,9 +701,9 @@ var SITE={
     "Still Blender scenes and interior design per m²."
    ],
    "smp": [
-    "ai-cloud",
-    "gemini",
-    "accessx"
+    "in-01",
+    "in-04",
+    "in-05"
    ],
    "tiers": [
     [
@@ -747,20 +747,20 @@ var SITE={
     "Documents & Office"
    ],
    "d": [
-    "سي في، تقارير وأبحاث منسقة، وشيتات Excel بمعادلات وداشبورد.",
+    "سير ذاتية، وتقارير وأبحاث منسقة، وجداول Excel بمعادلات ولوحة بيانات.",
     "CVs, formatted reports and research, and Excel sheets with formulas and dashboards."
    ],
    "smp": [],
    "tiers": [
     [
      [
-      "مستند أو سي في",
+      "مستند أو سيرة ذاتية",
       "Document or CV"
      ],
      300,
      [
       [
-       "سي في أو مستند لحد 5 صفحات",
+       "سيرة ذاتية أو مستند حتى 5 صفحات",
        "A CV or a document up to 5 pages"
       ],
       [
@@ -779,7 +779,7 @@ var SITE={
      900,
      [
       [
-       "تنسيق لحد 30 صفحة",
+       "تنسيق حتى 30 صفحة",
        "Formatting up to 30 pages"
       ],
       [
@@ -848,7 +848,7 @@ var SITE={
     "Brand start"
    ],
    "d": [
-    "لوجو + غلاف صفحات + سوشيال احترافي (8 بوست + 2 ستوري)",
+    "شعار + أغلفة صفحات + سوشيال احترافي (8 منشورات + 2 ستوري)",
     "Logo + page covers + Pro social (8 posts + 2 stories)"
    ],
    "list": 3900,
@@ -863,8 +863,8 @@ var SITE={
     "صفحة هبوط + 30 صورة منتج + سوشيال أساسي",
     "Landing page + 30 product photos + Basic social"
    ],
-   "list": 8500,
-   "p": 7200
+   "list": 8400,
+   "p": 7100
   },
   {
    "n": [
@@ -910,7 +910,7 @@ var SITE={
   [
    "revx",
    [
-    "تعديل زيادة عن الباقة",
+    "تعديل إضافي على الباقة",
     "Extra revision"
    ],
    "n",
@@ -919,7 +919,7 @@ var SITE={
   [
    "size",
    [
-    "مقاس أو نسخة تانية",
+    "مقاس أو نسخة إضافية",
     "Extra size or version"
    ],
    "n",
@@ -928,7 +928,7 @@ var SITE={
   [
    "copy",
    [
-    "كتابة الكلام لتصميم لوحده",
+    "كتابة النصوص لتصميم واحد",
     "Copy for a single design"
    ],
    "n",

@@ -71,7 +71,7 @@ a{color:var(--y)}
  </ol>
  <div class="row"><div><label for="own">اسم حسابك في GitHub</label><input id="own" dir="ltr" autocomplete="off"></div><div><label for="rep">اسم المستودع</label><input id="rep" dir="ltr" value="light-design" autocomplete="off"></div></div>
  <div style="margin-top:12px"><label for="tok">المفتاح (Token)</label><input id="tok" dir="ltr" type="password" autocomplete="off" placeholder="github_pat_..."></div>
- <p class="hint">المفتاح بيتحفظ على الجهاز ده بس، ومحدش بيشوفه. لو الجهاز مش بتاعك، دوس «خروج» لما تخلص.</p>
+ <p class="hint">المفتاح بيتحفظ على الجهاز ده بس. أي حد يفتح المتصفح ده يقدر ينشر، فلو الجهاز مش بتاعك دوس «خروج» لما تخلص. خلّي صلاحية المفتاح 90 يوم وعلى المستودع ده بس.</p>
  <button class="pri" id="go">دخول</button> <span id="lerr" style="color:var(--red)"></span>
 </section>
 
@@ -179,11 +179,12 @@ function openP(i,keep){cur=i;const p=LIB[i],E=$('pedit');E.classList.remove('hid
   <div style="flex:0;min-width:200px"><label><input type="checkbox" data-k="home" ${home?'checked':''}> يظهر في الصفحة الرئيسية</label><label><input type="checkbox" data-k="hide" ${p.hide?'checked':''}> مخفي من الموقع كله</label></div></div>
  <h3 style="margin-top:22px">الصور (${p.f.length})</h3><p class="hint">اسحب الصورة عشان تغيّر مكانها. ★ = غلاف الفولدر (بيظهر في المكتبة وفي نص المروحة في الرئيسية). أول 5 صور هما اللي في المروحة.</p>
  <div class="files" id="files">${p.f.map((x,j)=>`<div class="fi${x[0]===p.cover?' cov':''}" data-j="${j}"><span class="no">${String(j+1).padStart(2,'0')}${x[0]===p.cover?' ★ غلاف':''}</span><img src="${imgURL(x[0])}" alt="" loading="lazy">
-  <div class="bar"><button data-cov="${j}" title="خليها الغلاف">★</button><button data-rep="${j}" title="بدّل الصورة">بدّل</button><button data-mv="${j}" title="انقلها لمشروع تاني">نقل</button><button class="dan" data-rm="${j}" title="امسح">✕</button></div></div>`).join('')}</div>
+  <div class="bar"><button data-up="${j}" title="قدّمها">↑</button><button data-dn2="${j}" title="أخّرها">↓</button><button data-cov="${j}" title="خليها الغلاف">★</button><button data-rep="${j}" title="بدّل الصورة">بدّل</button><button data-mv="${j}" title="انقلها لمشروع تاني">نقل</button><button class="dan" data-rm="${j}" title="امسح">✕</button></div></div>`).join('')}</div>
  <div class="drop" id="drop" style="margin-top:12px">اسحب صور هنا أو دوس عشان تختار (تقدر تختار كذا صورة مرة واحدة)</div>`;
  const set=(k,v)=>{({n0:()=>p.n[0]=v,n1:()=>p.n[1]=v,tg0:()=>p.tg[0]=v,tg1:()=>p.tg[1]=v,d0:()=>p.d[0]=v,d1:()=>p.d[1]=v,ac:()=>p.ac=v,tools:()=>p.tools=v,home:()=>p.home=v,hide:()=>p.hide=v||undefined})[k]();mark()};
  E.querySelectorAll('[data-k]').forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',()=>{set(el.dataset.k,el.type==='checkbox'?el.checked:el.value);if(/n0|home|hide/.test(el.dataset.k))refreshList()}));
  const F=$('files');sortable(F,'.fi',(a,b)=>{move(p.f,a,b);mark();openP(i,1)});
+ F.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const j=+b.dataset.up;if(j>0){move(p.f,j,j-1);mark();openP(i,1)}});F.querySelectorAll('[data-dn2]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dn2;if(j<p.f.length-1){move(p.f,j,j+1);mark();openP(i,1)}});
  F.querySelectorAll('[data-cov]').forEach(b=>b.onclick=()=>{p.cover=p.f[+b.dataset.cov][0];mark();openP(i,1);refreshList()});
  F.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const j=+b.dataset.rm,n=p.f[j][0];if(!confirm('تمسح الصورة دي من المشروع؟'))return;p.f.splice(j,1);if(p.cover===n)p.cover=p.f[0]?.[0];dropOld(n);mark();openP(i,1);refreshList()});
  F.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{pick1(async f=>{const j=+b.dataset.rep,old=p.f[j][0];toast('بيجهّز الصورة…');const x=await addImage(f,old);p.f[j]=x;if(p.cover===old)p.cover=x[0];dropOld(old);syncSiteImg(old,x[0]);mark();openP(i,1);refreshList()})});
@@ -206,8 +207,12 @@ const num=(v,cb)=>`<input type="number" min="0" step="any" dir="ltr" value="${v}
 let CBS=[];const cb=f=>(CBS.push(f),CBS.length-1);
 function drawPrices(){CBS=[];const S=SITE.services,P=$('prices');
  P.innerHTML=`<div class="card"><h2>الأسعار</h2><p class="hint">كل الأسعار بالجنيه المصري. أسعار الدولار للعرب والخليج بتتحسب لوحدها من الإعدادات. اكتب السعر الجديد وبعدين «احفظ وانشر».</p></div>`+
- S.map(s=>`<div class="card"><h3>${esc(s.n[0])}</h3><table><tr><th>الباقة</th><th>السعر</th><th>أيام التسليم</th><th>عدد التعديلات</th></tr>
- ${s.tiers.map(t=>`<tr><td><input value="${esc(t[0][0])}" data-cb="${cb(v=>t[0][0]=v)}"></td><td>${num(t[1],cb(v=>t[1]=+v))}</td><td>${num(t[3],cb(v=>t[3]=+v))}</td><td>${num(t[4],cb(v=>t[4]=+v))}</td></tr>`).join('')}</table>
+ S.map(s=>`<div class="card"><h3>${esc(s.n[0])}</h3>
+ <div class="row"><div><label>وصف الخدمة بالعربي</label><input value="${esc(s.d[0])}" data-cb="${cb(v=>s.d[0]=v)}"></div><div><label>وصف الخدمة بالإنجليزي</label><input dir="ltr" value="${esc(s.d[1])}" data-cb="${cb(v=>s.d[1]=v)}"></div></div>
+ <div><label>صور أمثلة الخدمة (أسماء الصور مفصولة بفاصلة)</label><input dir="ltr" value="${esc((s.smp||[]).join(', '))}" data-cb="${cb(v=>s.smp=v.split(',').map(x=>x.trim()).filter(Boolean))}"></div>
+ <table style="margin-top:10px"><tr><th>الباقة</th><th>بالإنجليزي</th><th>السعر</th><th>أيام التسليم</th><th>عدد التعديلات</th></tr>
+ ${s.tiers.map(t=>`<tr><td><input value="${esc(t[0][0])}" data-cb="${cb(v=>t[0][0]=v)}"></td><td><input dir="ltr" value="${esc(t[0][1])}" data-cb="${cb(v=>t[0][1]=v)}"></td><td>${num(t[1],cb(v=>t[1]=+v))}</td><td>${num(t[3],cb(v=>t[3]=+v))}</td><td>${num(t[4],cb(v=>t[4]=+v))}</td></tr>
+ <tr><td colspan="5"><label>اللي في الباقة: سطر لكل بند، والإنجليزي بعد علامة |</label><textarea rows="${Math.max(2,t[2].length)}" data-cb="${cb(v=>t[2]=v.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const [a,b]=x.split('|').map(y=>y.trim());return [a,b||a]}))}">${esc(t[2].map(x=>x[0]+' | '+x[1]).join('\n'))}</textarea></td></tr>`).join('')}</table>
  ${s.unit?`<p class="hint" style="margin-top:12px">بالقطعة (سعر ${esc(s.unit[0][0])} الواحد حسب الكمية)</p><table><tr><th>من كمية</th><th>سعر الواحد</th></tr>${s.unit[1].map(b=>`<tr><td>${num(b[0],cb(v=>b[0]=+v))}</td><td>${num(b[1],cb(v=>b[1]=+v))}</td></tr>`).join('')}</table>`:''}</div>`).join('')+
  `<div class="card"><h3>الباقات الجاهزة</h3><table><tr><th>الاسم</th><th>السعر قبل الخصم</th><th>السعر</th></tr>${SITE.bundles.map(b=>`<tr><td><input value="${esc(b.n[0])}" data-cb="${cb(v=>b.n[0]=v)}"></td><td>${num(b.list,cb(v=>b.list=+v))}</td><td>${num(b.p,cb(v=>b.p=+v))}</td></tr>`).join('')}</table></div>
  <div class="card"><h3>الإضافات</h3><table><tr><th>الإضافة</th><th>القيمة</th></tr>${SITE.addons.map(a=>`<tr><td>${esc(a[1][0])}</td><td>${a[2]==='pct'?`<div class="row" style="align-items:center"><input type="number" min="0" step="1" dir="ltr" value="${Math.round(a[3]*100)}" data-cb="${cb(v=>a[3]=+v/100)}"><span style="flex:0">%</span></div>`:num(a[3],cb(v=>a[3]=+v))}</td></tr>`).join('')}</table></div>`;

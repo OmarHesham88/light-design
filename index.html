@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LIGHT DESIGN · نور الدين هشام</title>
+<meta name="description" content="LIGHT DESIGN، نور الدين هشام: سوشيال ميديا، هويات بصرية، إعلانات عقارية، أغلفة كتب ومواقع. شاهد الأعمال والأسعار واطلب على واتساب.">
+<meta property="og:title" content="LIGHT DESIGN · نور الدين هشام">
+<meta property="og:description" content="تصميم يبيع، وهوية لا تُنسى. الأعمال والأسعار والطلب على واتساب.">
+<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffd21f;--bg:#050507;--ink:#f5f5f7;--mut:#a1a1a6}
@@ -29,11 +33,11 @@ a{color:inherit}
 .hc{--W:calc(var(--w)*var(--s,1));position:absolute;left:50%;top:50%;width:var(--W);margin:calc(var(--W)*-.625) 0 0 calc(var(--W)*-.5);transform-style:preserve-3d;
  transform:translate3d(calc(var(--x)*1vw),calc(var(--y)*1vh),calc(var(--z)*1px)) rotateY(calc(var(--ry)*1deg)) rotateZ(calc(var(--rz)*1deg))}
 .hc i{display:block;border-radius:clamp(10px,1.4vw,20px);overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 60px -10px var(--g,rgba(255,210,31,.35)),0 0 0 1px rgba(255,255,255,.14);animation:bob var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-.hc img{display:block;width:100%;height:auto}
+.hc img{display:block;width:100%;height:auto}.hc{cursor:pointer}.hc i{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.hc:hover i{box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 2px var(--y,#ffd21f),0 0 60px -6px var(--g)}.hc.pick{z-index:40}.hc.pick i{transform:translateZ(360px) scale(1.2);animation:none}
 .hc i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 32%);pointer-events:none}
 .hc i{position:relative}
 @keyframes bob{from{transform:translateY(-14px) rotateX(4deg)}to{transform:translateY(14px) rotateX(-4deg)}}
-.htxt{position:absolute;inset:0;background:radial-gradient(34% 26% at 50% 50%,rgba(5,5,7,.78),transparent 75%);display:grid;place-items:center;align-content:center;text-align:center;z-index:5;pointer-events:none;padding:0 20px}
+.htxt{position:absolute;inset:0;background:radial-gradient(42% 32% at 50% 52%,rgba(5,5,7,.9),rgba(5,5,7,.55) 55%,transparent 80%);display:grid;place-items:center;align-content:center;text-align:center;z-index:5;pointer-events:none;padding:0 20px}
 .htxt .tag{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;font-weight:600;margin-bottom:22px}
 .htxt .tag b{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 12px #30d158}
 .htxt h1{margin:0;font:clamp(62px,11vw,176px)/.9 "Russo One",sans-serif;letter-spacing:-.01em;direction:ltr;text-shadow:0 10px 60px rgba(0,0,0,.6)}
@@ -147,7 +151,7 @@ html[lang=en] .bt h2{font:clamp(40px,4.4vw,70px)/1.02 "Russo One",sans-serif;let
 .foot{padding:26px;text-align:center;color:#6e6e73;font-size:13px;border-top:1px solid #1c1c1e}
 
 @media(max-width:860px){
- .nav .hide{display:none}.nav{gap:14px}
+ .nav .hide{display:none}.nav{gap:6px}.nav>a:not(.go):not(:first-child){padding:11px 8px}.nav .lng{min-height:40px}
  .board{grid-template-columns:1fr;padding:96px 22px 160px;gap:12px;align-content:start}
  .fan{height:46vh;order:-1}.fan figure{width:42vw}.fan.wide figure{width:66vw}
  .board.in .fan figure{transform:translate(-50%,-50%) translateX(calc(var(--k)*-17vw)) translateZ(calc(var(--a)*-90px)) rotateY(calc(var(--k)*14deg))}
@@ -160,11 +164,24 @@ html[lang=en] .bt h2{font:clamp(40px,4.4vw,70px)/1.02 "Russo One",sans-serif;let
  .cyl{width:60vw;margin-top:14vh}.ar{width:44vw;margin:calc(44vw*-.73) 0 0 -22vw}
  .hero .hc.far,.hero .hc.mid,.hero .hc.near{display:none}.band{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.07)}.cyl figure,.ar{-webkit-box-reflect:unset}.cap{bottom:16vh}#boards .board:nth-child(even){grid-template-columns:1fr}#boards .board:nth-child(even) .ghost{inset-inline-end:auto;inset-inline-start:-2vw}.hc{--s:.52}.htxt{background:radial-gradient(75% 30% at 50% 50%,rgba(5,5,7,.9),transparent 80%)}
 }
+@media(max-width:700px){
+ .hero{height:118vh}.hero .hc.far,.hero .hc.mid,.hero .hc.near{display:block}.hc{--s:1}
+ .htxt{background:radial-gradient(80% 22% at 50% 50%,rgba(5,5,7,.92),transparent 85%)}
+ .htxt p span[data-t="hS"]{font-size:13px}
+ .ring{height:190vh}.cyl{width:50vw}
+ .board{min-height:0;padding:56px 20px 132px}
+ .fan{height:min(92vw,420px)}.fan figure{width:34vw}.fan.wide figure{width:50vw}
+ .board.in .fan figure{transform:translate(-50%,-50%) translateX(calc(var(--k)*-12.5vw)) translateY(calc(var(--a)*1.4vh)) translateZ(calc(var(--a)*-70px)) rotateY(calc(var(--k)*12deg))}
+ .board.in .fan.wide figure{transform:translate(-50%,-50%) translateX(calc(var(--k)*-8vw)) translateY(calc(var(--a)*1.2vh)) translateZ(calc(var(--a)*-70px)) rotateY(calc(var(--k)*12deg))}
+ .arch{height:230vh}
+}
 @media(prefers-reduced-motion:reduce){.hc i,.band .track,.end img,.cue::after{animation:none}.fan figure{transition:none}}
+.waf{position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#ffd21f;color:#111;box-shadow:0 10px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1);transition:transform .2s}.waf:hover{transform:scale(1.06)}body.intro .waf{display:none}
 </style>
 </head>
 <body class="intro">
-<nav class="nav"><a href="index.html" aria-label="LIGHT DESIGN"><img src="img/logo-w.png" alt="LIGHT DESIGN"></a><span class="sp"></span><a href="site.html#/work" data-t="nWork">الأعمال</a><a href="library.html" data-t="nLib">المكتبة</a><a class="hide" href="site.html#/services" data-t="nServ">الخدمات والأسعار</a><button type="button" id="lng" class="lng">EN</button><a class="go" href="site.html#/order" data-t="nOrder">اطلب</a></nav>
+<a class="waf" id="waf" href="https://wa.me/201034267264" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3z"/></svg></a>
+<nav class="nav"><a href="index.html" aria-label="LIGHT DESIGN"><img src="img/logo-w.png" alt="LIGHT DESIGN"></a><span class="sp"></span><a href="site.html#/work" data-t="nWork">الأعمال</a><a class="hide" href="library.html" data-t="nLib">المكتبة</a><a href="site.html#/services" data-t="nServ">الأسعار</a><button type="button" id="lng" class="lng">EN</button><a class="go" href="site.html#/order" data-t="nOrder">اطلب</a></nav>
 
 <div id="intro" aria-hidden="true"><div class="veil" id="veil"></div><div class="halo" id="halo"></div>
 <div class="gl" id="gl"><svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg">
@@ -188,7 +205,7 @@ html[lang=en] .bt h2{font:clamp(40px,4.4vw,70px)/1.02 "Russo One",sans-serif;let
    <h1>LIGHT <b>DESIGN</b></h1><div class="arn">لايت ديزاين</div>
    <p><span data-t="hP" style="display:inline;font-size:1em;color:inherit;font-weight:inherit">تصميم يبيع، وهوية لا تُنسى.</span><span data-t="hS">سوشيال ميديا · هويات بصرية · إعلانات عقارية · مواقع</span></p>
   </div>
-  <div class="cue">مرّر للأسفل</div>
+  <div class="cue" data-t="cue">مرّر للأسفل</div>
  </div>
 </section>
 
@@ -198,7 +215,7 @@ html[lang=en] .bt h2{font:clamp(40px,4.4vw,70px)/1.02 "Russo One",sans-serif;let
 
 <section class="arch" id="arch" aria-label="مختارات"><div class="st"><h2 data-t="archH">المختارات</h2><div class="sub" data-t="archS">أفضل ما صممت، في قاعة واحدة</div><div class="row" id="row"></div><div class="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div></div></section>
 
-<section class="end"><div><img src="img/logo-w.png" alt=""><h2 data-h="endH">عندك فكرة؟ <b>لنجعلها تلمع.</b></h2><p data-t="endP">اختر الخدمة، واعرف السعر فورًا، وأرسل طلبك على واتساب.</p><a class="cta" href="site.html#/order" data-t="endC">اطلب مشروعك</a><a class="cta ghostb" href="library.html" data-t="endL">تصفّح المكتبة</a><a class="cta ghostb" id="pdf" href="pdf/LIGHT-DESIGN-Portfolio-AR.pdf" download data-t="endPdf">نزّل البورتفوليو PDF</a></div></section>
+<section class="end"><div><img src="img/logo-w.png" alt=""><h2 data-h="endH">عندك فكرة؟ <b>خلّينا ننوّرها.</b></h2><p data-t="endP">اختر الخدمة، واعرف السعر فورًا، وأرسل طلبك على واتساب.</p><a class="cta" href="site.html#/order" data-t="endC">اطلب مشروعك</a><a class="cta ghostb" href="library.html" data-t="endL">تصفّح المكتبة</a><a class="cta ghostb" id="pdf" href="pdf/LIGHT-DESIGN-Portfolio-AR.pdf" download data-t="endPdf">نزّل البورتفوليو PDF · 10 ميجا</a></div></section>
 <div class="foot" data-t="foot">LIGHT DESIGN · نور الدين هشام</div>
 
 <script src="lib-data.js"></script><script src="site-data.js"></script>
@@ -210,10 +227,15 @@ const fanOf=(p,n=5)=>{const c=p.f.find(x=>x[0]===p.cover)||p.f[0],r=p.f.filter(x
 
 /* HERO: [image, x vw, y vh, z px, rotateY, rotateZ, width px, glow] */
 const HC=[['re-villas',-40,-12,-150,26,-4,240,'#4a90e2'],['star-suitcase',39,-14,-100,-24,3,240,'#c2335f'],['ad-pplx',-30,34,40,16,5,180,'#b0864d'],['sc-travel',31,33,60,-18,-4,190,'#c2335f'],
- ['chapters',-52,24,-500,30,3,230,'#72695b'],['hema-flat',51,14,-480,-30,-3,220,'#ff4a3d'],['re-boulevard',-16,-38,-700,10,-2,200,'#4780a9'],['scarpe-scene1',17,-40,-650,-10,3,190,'#d9a46a'],
- ['ad-gpt5',-10,46,-900,6,-3,190,'#607dcf'],['creeks',62,-32,-1100,-30,2,260,'#6ca7d7'],['star-maze',-64,-34,-1150,32,-2,250,'#c2335f'],['soly',0,-44,-1600,0,0,280,'#5b9dd9'],
+ ['chapters',-52,24,-500,30,3,230,'#72695b'],['hema-flat',51,14,-480,-30,-3,220,'#ff4a3d'],['re-boulevard',-30,-40,-700,10,-2,200,'#4780a9'],['scarpe-scene1',17,-40,-650,-10,3,190,'#d9a46a'],
+ ['ad-gpt5',-30,50,-900,6,-3,190,'#607dcf'],['creeks',62,-32,-1100,-30,2,260,'#6ca7d7'],['star-maze',-64,-34,-1150,32,-2,250,'#c2335f'],['soly',0,-44,-1600,0,0,280,'#5b9dd9'],
  ['cl-mock8',44,44,-1300,-20,4,220,'#73a6bb'],['star-hourglass',-44,46,-1350,22,-4,220,'#936c5d'],['re-alamein',-36,-4,-1900,18,0,240,'#0251a3'],['sc-11',36,0,-1950,-18,0,240,'#c2335f'],['re-glee',-20,20,-2300,10,2,260,'#828e58'],['star-cafe',22,-22,-2400,-10,-2,250,'#a27263'],['scarpe-banner',0,30,-2600,0,0,420,'#c3a26f'],['re-sawary',-8,-30,-2500,4,0,240,'#062543']];
-$('world').innerHTML=HC.map(([f,x,y,z,ry,rz,w,g],i)=>`<div class="hc${z<-1000?' far':''}${Math.abs(x)<36&&z>-400?' mid':''}${Math.abs(y)<38&&Math.abs(x)<55?' near':''}" style="--x:${x};--y:${y};--z:${z};--ry:${ry};--rz:${rz};--w:${w}px;--g:${g}88;--d:${6+i%4}s;--dl:-${i*.7}s"><i><img src="${T(f)}" alt="" decoding="async"></i></div>`).join('');
+/* phone: a smaller frame of cards around the title instead of the wide desktop field */
+if(matchMedia('(max-width:700px)').matches)HC.splice(0,HC.length,['re-villas',-27,-33,-60,14,-5,128,'#4a90e2'],['star-suitcase',27,-35,-30,-14,4,128,'#c2335f'],['soly',0,-41,-420,0,0,118,'#5b9dd9'],
+ ['sc-travel',-28,34,-40,14,4,128,'#c2335f'],['creeks',28,36,-20,-14,-4,128,'#6ca7d7'],['ad-pplx',0,42,-380,0,2,118,'#b0864d']);
+$('world').innerHTML=HC.map(([f,x,y,z,ry,rz,w,g],i)=>`<div class="hc${z<-1000?' far':''}${Math.abs(x)<36&&z>-400?' mid':''}${Math.abs(y)<38&&Math.abs(x)<55?' near':''}" style="--x:${x};--y:${y};--z:${z};--ry:${ry};--rz:${rz};--w:${w}px;--g:${g}88;--d:${6+i%4}s;--dl:-${i*.7}s" data-f="${f}" role="link" tabindex="-1"><i><img src="${T(f)}" alt="" decoding="async"></i></div>`).join('');
+/* tap a flying card: it comes forward, then opens its project in the library */
+$('hero').addEventListener('click',e=>{/* 3D layers don't hit-test reliably, so find the nearest card under the pointer ourselves */const c=[...document.querySelectorAll('#world .hc')].filter(h=>{const r=h.querySelector('img').getBoundingClientRect();return getComputedStyle(h).display!=='none'&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom}).sort((x,y)=>y.style.getPropertyValue('--z')-x.style.getPropertyValue('--z'))[0];if(!c||c.classList.contains('pick'))return;const pr=LIB.find(p=>p.f.some(x=>x[0]===c.dataset.f));if(!pr)return;c.classList.add('pick');setTimeout(()=>location.href='library.html#/p/'+pr.id+'/'+pr.f.findIndex(x=>x[0]===c.dataset.f),520)});
 (()=>{const h=$('hero'),w=$('world'),tx=$('htxt');let mx=0,my=0,cx=0,cy=0;
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  (function tick(){const b=h.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
@@ -238,7 +260,7 @@ $('cyl').innerHTML=RING.map(f=>`<figure><img src="${T(f)}" alt="" loading="lazy"
 
 /* boards: one full-screen board per project, in his brand colours */
 const BOARDS=[
- ['estate',[['إعلانات عقارية','تُقنع وتبيع'],['Real-estate ads','that sell']],['عقار','Estate'],'re-villas re-boulevard creeks chapters soly'],
+ ['estate',[['إعلانات عقارية','واضحة في لحظة'],['Real-estate ads','clear at a glance']],['عقار','Estate'],'re-villas re-boulevard creeks chapters soly'],
  ['setup',[['شركة جديدة','بخطوات واضحة'],['A new company,','step by step']],['تأسيس','Setup'],'sx-03 sn-01 sx-04 sn-06 sx-01'],
  ['light',[['كل فكرة','محتاجة نور'],['Every idea','needs light']],['نور','Light'],'ld-04 ld-01 ld-02 ld-08 ld-09'],
  ['store',[['من صورة منتج','إلى حملة كاملة'],['From a product shot','to a full campaign']],['منتج','Product'],'scarpe-retouch scarpe-scene1 scarpe-scene2 shoe-4 bag'],
@@ -250,29 +272,29 @@ const BOARDS=[
  ['street',[['علامة ملابس','بهوية كاملة'],['A clothing label','with a full identity']],['ستريت','Street'],'cl-logo cl-mock5 cl-mock8'],
 ];
 let LG='ar';try{LG=localStorage.getItem('ld-lang')==='en'?'en':'ar'}catch(e){}const LI=LG==='en'?1:0;
-const TX={nWork:['الأعمال','Work'],nLib:['المكتبة','Library'],nServ:['الخدمات والأسعار','Services & pricing'],nOrder:['اطلب','Order'],skip:['تخطَّ المقدمة','Skip intro'],avail:['متاح لمشروعات جديدة','Available for new projects'],
+const TX={nWork:['الأعمال','Work'],nLib:['المكتبة','Library'],nServ:['الأسعار','Prices'],cue:['مرّر للأسفل','Scroll'],nOrder:['اطلب','Order'],skip:['تخطَّ المقدمة','Skip intro'],avail:['متاح لمشروعات جديدة','Available for new projects'],
  hP:['تصميم يبيع، وهوية لا تُنسى.','Design that sells. Brands people remember.'],hS:['سوشيال ميديا · هويات بصرية · إعلانات عقارية · مواقع','Social media · Brand identity · Real-estate ads · Websites'],
  hint:['اسحب أو مرّر ليدور المعرض','Drag or scroll to turn the gallery'],archH:['المختارات','Selected work'],archS:['أفضل ما صممت، في قاعة واحدة','My best pieces, in one hall'],
  endP:['اختر الخدمة، واعرف السعر فورًا، وأرسل طلبك على واتساب.','Pick a service, see the price right away, and send your order on WhatsApp.'],endC:['اطلب مشروعك','Start a project'],endL:['تصفّح المكتبة','Browse the library'],
- foot:['LIGHT DESIGN · نور الدين هشام','LIGHT DESIGN · Nour El-Din Hisham'],open:['افتح المشروع ←','Open project →'],endPdf:['نزّل البورتفوليو PDF','Download portfolio PDF']};
-const TH={ringH:['أعمال <b>تلفت النظر</b>','Work that <b>stops the scroll</b>'],endH:['عندك فكرة؟ <b>لنجعلها تلمع.</b>','Got an idea? <b>Let’s make it shine.</b>']};
+ foot:['LIGHT DESIGN · نور الدين هشام','LIGHT DESIGN · Nour El-Din Hisham'],open:['افتح المشروع ←','Open project →'],endPdf:['نزّل البورتفوليو PDF · 10 ميجا','Download portfolio PDF · 10 MB']};
+const TH={ringH:['أعمال <b>تلفت النظر</b>','Work that <b>stops the scroll</b>'],endH:['عندك فكرة؟ <b>خلّينا ننوّرها.</b>','Got an idea? <b>Let’s light it up.</b>']};
 if(LI){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='LIGHT DESIGN · Nour El-Din Hisham';$('arn')&&0;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=TX[el.dataset.t][1]);document.querySelectorAll('[data-h]').forEach(el=>el.innerHTML=TH[el.dataset.h][1]);
  const a=document.querySelector('.htxt .arn');if(a)a.remove()}
 {const pd=$('pdf'),u=LI?SET.pdfEn:SET.pdfAr;if(SET.pdfAr===''&&SET.pdfEn==='')pd.remove();else if(u)pd.href=u}
-$('lng').textContent=LI?'ع':'EN';$('lng').setAttribute('aria-label',LI?'العربية':'English');
+if(SET.wa)$('waf').href='https://wa.me/'+SET.wa;$('lng').textContent=LI?'ع':'EN';$('lng').setAttribute('aria-label',LI?'العربية':'English');
 $('lng').addEventListener('click',()=>{try{localStorage.setItem('ld-lang',LI?'ar':'en');sessionStorage.setItem('ld-noint','1')}catch(e){};location.reload()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* boards follow the library order; p.home (set in admin) shows or hides a project here, new projects get a plain board */
 const BO=LIB.filter(p=>!p.hide&&p.f.length&&(p.home??BOARDS.some(b=>b[0]===p.id))).map(p=>BOARDS.find(b=>b[0]===p.id)||[p.id,[[p.tg[0],''],[p.tg[1],'']],[p.n[0].split(' ').pop(),p.n[1].split(' ').pop()],'',0]);
 $('boards').innerHTML=BO.map(([id,h,ghost,fan,wide],bi)=>{const p=P(id);h=h[LI];ghost=ghost[LI];const fs=fanOf(p),mid=(fs.length-1)/2,pal={};
  p.f.forEach(x=>x[4].forEach(([c,v])=>pal[c]=(pal[c]||0)+v));const sw=Object.entries(pal).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter((c,i,a)=>a.findIndex(d=>Math.abs(parseInt(d.slice(1),16)-parseInt(c.slice(1),16))<0x0a0a0a)===i).slice(0,5);
- const strip=p.f.map(x=>`<img src="${T(x[0])}" alt="" loading="lazy" decoding="async">`).join('');
- return `<section class="board" style="--ac:${p.ac}" aria-labelledby="b${bi}"><div class="ghost" aria-hidden="true">${ghost}</div><div class="num">${String(bi+1).padStart(2,'0')} / ${String(BO.length).padStart(2,'0')}</div>
- <div class="bt"><span class="eye">${esc(p.n[LI])}</span><h2 id="b${bi}"><span>${h[0]}</span><span>${h[1]}</span></h2><p>${esc(p.d[LI])}</p>
+ const strip=p.f.slice(0,8).map(x=>`<img src="${T(x[0])}" alt="" loading="lazy" decoding="async">`).join('');
+ return `<section class="board" style="--ac:${/^#[0-9a-f]{3,8}$/i.test(p.ac)?p.ac:'#ffd21f'}" aria-labelledby="b${bi}"><div class="ghost" aria-hidden="true">${esc(ghost)}</div><div class="num">${String(bi+1).padStart(2,'0')} / ${String(BO.length).padStart(2,'0')}</div>
+ <div class="bt"><span class="eye">${esc(p.n[LI])}</span><h2 id="b${bi}"><span>${esc(h[0])}</span><span>${esc(h[1])}</span></h2><p>${esc(p.d[LI])}</p>
  <div class="pills"><span>${esc(p.role[LI])}</span><span>${esc(p.tools)}</span><span>${esc(p.ch[LI])}</span></div>
  <div class="sw" aria-hidden="true">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
- <a class="cta" href="library.html#/p/${id}">${TX.open[LI]}</a>${p.live?p.live.map(([u,l])=>`<a class="cta ghostb" href="${u}" target="_blank" rel="noopener">${esc(l[LI])} ↗</a>`).join(''):''}</div>
+ <a class="cta" href="library.html#/p/${id}">${TX.open[LI]}</a>${p.live?p.live.map(([u,l])=>`<a class="cta ghostb" href="${esc(/^(https:|live\/)/.test(u)?u:'#')}" target="_blank" rel="noopener">${esc(l[LI])} ↗</a>`).join(''):''}</div>
  <div class="fan${wide?' wide':''}" aria-hidden="true">${fs.map((f,j)=>`<figure style="--k:${j-mid};--a:${Math.abs(j-mid)};z-index:${10-Math.abs(j-mid)}"><img src="${T(f)}" alt="" loading="lazy" decoding="async"></figure>`).join('')}</div>
  <div class="band" aria-hidden="true"><div class="track" style="--t:${p.f.length*5}s">${strip}${strip}</div></div></section>`}).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
@@ -292,7 +314,7 @@ $('row').innerHTML=ARCH.map(([f])=>`<div class="ar"><div class="fr"><img src="${
 /* intro: glasses appear, the lens lights up, the camera dives through it into the hero */
 (()=>{const I=$('intro'),V=$('veil'),G=$('gl'),H=$('halo'),W=$('iword'),lens=$('lens2'),wld=$('world'),B=document.body;let done=false;
  const end=()=>{if(done)return;done=true;I.remove();B.classList.remove('intro');B.classList.add('ready');document.documentElement.style.overflow='';wld.style.scale=''};
- let ni=SET.intro===false;try{ni=ni||sessionStorage.getItem('ld-noint')==='1';sessionStorage.removeItem('ld-noint')}catch(e){}if(ni){end();return}
+ let ni=SET.intro===false;try{ni=ni||sessionStorage.getItem('ld-noint')==='1'||sessionStorage.getItem('ld-seen')==='1';sessionStorage.removeItem('ld-noint');sessionStorage.setItem('ld-seen','1')}catch(e){}if(ni){end();return}/* once per visit: coming back from the library doesn't replay it */
  /* plays on every load; Windows 'animation effects off' sets reduced motion, so we don't skip on it */
  document.documentElement.style.overflow='hidden';scrollTo(0,0);
  I.addEventListener('click',end);['wheel','touchstart'].forEach(ev=>addEventListener(ev,end,{once:true,passive:true}));addEventListener('keydown',e=>{if(e.key==='Escape'||e.key===' '||e.key==='Enter')end()},{once:true});
