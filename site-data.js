@@ -831,11 +831,7 @@ var SITE={
     "ريلز قصيرة بإيقاع سريع ونص على الشاشة.",
     "Short reels with pace and on-screen text."
    ],
-   "smp": [
-    "cap-pro",
-    "ai-five",
-    "techrise"
-   ],
+   "smp": [],
    "tiers": [
     [
      [
