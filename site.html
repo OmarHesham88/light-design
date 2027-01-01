@@ -138,10 +138,10 @@ section{padding:96px 0}
 .tier.rec{box-shadow:inset 0 0 0 2px var(--ink),var(--sh)}
 .tier .badge{position:absolute;top:-13px;inset-inline-start:22px;background:var(--y);color:#111;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tier h4{margin:0;font-size:18px}
-.deck{margin:8px 0 22px;position:relative}.deck button{all:unset;position:relative;display:block;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .25s,transform .4s cubic-bezier(.2,.8,.2,1)}.deck button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.deck button:hover,.deck button:focus-visible{box-shadow:0 0 0 2px var(--y)}.deck button:hover img{transform:scale(1.06)}.deck b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;font:700 17px 'IBM Plex Sans Arabic',system-ui}
-[data-dk=a] .deck{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:190px}[data-dk=a] .deck button:first-child{grid-row:span 2}[data-dk=a] .deck button:nth-child(n+6){display:none}
-[data-dk=b] .deck{width:128px;margin-inline:auto;padding:24px 7px 18px;border-radius:24px;align-content:start;height:196px;box-sizing:border-box;background:#0b0b0c;box-shadow:0 0 0 2px #2c2c2e,0 18px 40px -14px #000;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}[data-dk=b] .deck::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:6px;margin-left:-20px;border-radius:9px;background:#2c2c2e}[data-dk=b] .deck button{aspect-ratio:1;border-radius:3px}[data-dk=b] .deck button:nth-child(n+10){display:none}
-[data-dk=c] .deck{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}[data-dk=c] .deck .tr{display:flex;gap:8px;width:max-content;animation:dkm 26s linear infinite}[data-dk=c] .deck:hover .tr{animation-play-state:paused}[data-dk=c] .deck button{width:96px;aspect-ratio:4/5;flex:none}[data-dk=c] .deck button:nth-child(even){translate:0 14px}[data-dk=c] .deck{height:150px;direction:ltr}@keyframes dkm{to{transform:translateX(50%)}}@media(prefers-reduced-motion:reduce){[data-dk=c] .deck .tr{animation:none}}
+.size{margin:10px 0 20px;display:grid;align-content:start;gap:10px}.size .g{display:flex;flex-wrap:wrap;gap:var(--gp,5px)}.size .g i{width:var(--c,20px);aspect-ratio:1;border-radius:calc(var(--c,20px)*.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.size .g i.k0{background:var(--y);box-shadow:none}.size .g i.k1{box-shadow:inset 0 0 0 2px var(--y)}.size .g i.k2{background:#f5f5f7;box-shadow:none;position:relative}.size .g i.k2::after{content:"";position:absolute;inset:32% 30% 32% 38%;background:#111;clip-path:polygon(0 0,100% 50%,0 100%)}
+.size .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}.size .lg span{display:inline-flex;align-items:center;gap:6px}.size .lg b{color:var(--fg,#fff);font-size:15px}.size .lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.size .ch{display:flex;flex-wrap:wrap;gap:6px}.size .ch span{font-size:13px;padding:5px 10px;border-radius:999px;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25);opacity:.55}.size .ch span.on{color:#111;background:var(--y);box-shadow:none;text-decoration:none;opacity:1;font-weight:600}
+html[data-theme=light] .size .g i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}html[data-theme=light] .size .g i.k2{background:#1d1d1f}html[data-theme=light] .size .g i.k2::after{background:#fff}html[data-theme=light] .size .ch span{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);text-decoration-color:rgba(0,0,0,.25)}
 .tier .pr{font:clamp(30px,3vw,38px)/1 "Russo One",sans-serif;font-variant-numeric:tabular-nums}
 .tier .pr small{font:600 14px "IBM Plex Sans Arabic";color:var(--mut)}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;flex:1}
@@ -504,15 +504,11 @@ const T={
 T.aAll=T.aAll;
 let lang='ar';try{lang=localStorage.getItem('ld-lang')||'ar'}catch(e){}
 const L=x=>Array.isArray(x)?x[lang==='ar'?0:1]:x,t=k=>L(T[k==='egp'&&REG!=='eg'?'usd':k]),$=i=>document.getElementById(i),fmt=n=>money(n);
-/* each tier shows what it delivers: a fan of real designs, one card per piece (up to 7, then +N) */
-const POOL={social:['light','setup','estate'],manage:['setup','light','estate','store'],brand:['logos','street'],books:['books','mcq'],web:['web'],photos:['store'],d3:['interior'],office:['mcq']};
-const deck=(s,i,items)=>{const lib=typeof LIB!=='undefined'?LIB:[],pool=[...(s.smp||[]),...(POOL[s.id]||[]).flatMap(id=>(lib.find(p=>p.id===id)||{f:[]}).f.filter(f=>!/-m$|cover|banner/.test(f[0])).map(f=>f[0]))].filter((x,j,a)=>a.indexOf(x)===j);if(!pool.length)return '';
- const nums=(L(items[0]||'')+'').match(/\d+/g),n=nums?nums.reduce((a,b)=>a+ +b,0):(i+1)*2,k=Math.min(n,8),sh=(i*3)%pool.length;
- const ids=Array.from({length:k},(_,j)=>pool[(sh+j)%pool.length]);DECK[s.id+i]=ids;
- const V=(document.documentElement.dataset.dk=localStorage.getItem('ld-dk')||'a'),show=V==='a'?5:V==='b'?9:k,btn=(f,j,more)=>`<button type="button" data-dk="${s.id+i}" data-j="${j%k}" aria-label="${lang==='ar'?'افتح التصميم':'Open design'} ${j%k+1}"><img src="img/t/${f}.webp" alt="" loading="lazy">${more?`<b>+${more}</b>`:''}</button>`;
- const list=Array.from({length:Math.min(show,Math.max(n,1))},(_,j)=>ids[j%k]);
- if(V==='c')return `<div class="deck"><div class="tr">${[...ids,...ids].map((f,j)=>btn(f,j)).join('')}</div></div>`;
- return `<div class="deck">${list.map((f,j)=>btn(f,j,j===list.length-1&&n>list.length?n-list.length+1:0)).join('')}</div>`};const DECK={};
+/* each tier shows how big it is next to the others: the same grid size across a service, lit for what this tier gives (s.size.k + t), or the service's pieces, lit for what it includes (s.size.ch + t) */
+const sizeH=(s,i)=>{const z=s.size,row=z&&z.t&&z.t[i];if(!row)return '';
+ if(z.ch)return `<div class="size"><div class="ch">${z.ch.map((c,j)=>`<span class="${row[j]?'on':''}">${esc(L(c))}</span>`).join('')}</div></div>`;
+ const max=Math.max(...z.t.map(r=>r.reduce((a,b)=>a+b,0))),c=max<=12?26:max<=24?20:max<=50?14:9,cells=[];row.forEach((n,k)=>{for(let j=0;j<n;j++)cells.push(k)});
+ return `<div class="size"><div class="g" style="--c:${c}px;--gp:${c<12?3:5}px">${Array.from({length:max},(_,j)=>`<i class="${j<cells.length?'k'+cells[j]:''}"></i>`).join('')}</div><div class="lg">${z.k.map((k,j)=>row[j]?`<span><i class="k${j}" style="${j===0?'background:var(--y)':j===1?'box-shadow:inset 0 0 0 2px var(--y)':'background:#f5f5f7'}"></i><b>${row[j]}</b> ${esc(lang==='ar'?(n=>n>=3&&n<=10?k[1]:n>=11&&n<=99&&!/[ةي]$/.test(k[0])?k[0]+'ًا':k[0])(row[j]):k[2])}</span>`:'').join('')}</div></div>`};
 /* price region: Egypt pays in EGP; Gulf and international see USD, each with its own level.
    shortcut: fixed RATE and factors, update them when the pound moves or Omar changes his USD prices */
 const SET=(window.SITE&&SITE.settings)||{},RATE=+SET.rate||50,KUSD=SET.kusd||{arab:1.5,gulf:2};/* shortcut: assumed rate and multipliers, Omar to confirm */
@@ -719,7 +715,7 @@ const drawServices=()=>{
   return `<article class="svc" id="svc-${s.id}">
   <div class="svc-top"><div><span class="eyebrow">${L(s.n)}</span><h3 style="margin-top:8px">${L(s.d)}</h3></div>
   ${s.smp.length?`<div class="samples${s.wide?' wide':''}">${s.smp.map((f,j)=>`<button data-smp="${s.id}" data-j="${j}"><img src="img/t/${f}.webp" alt="${cap(f)}" loading="lazy"></button>`).join('')}</div>`:''}</div>
-  <div class="tiers" ${s.tiers.length<3?'style="grid-template-columns:minmax(0,1fr)"':''}>${s.tiers.map(([nm,p,items,days,rev],i)=>`<div class="tier${i===rec?' rec':''}">${i===rec?`<span class="badge">${t('rec')}</span>`:''}<h4>${L(nm)}</h4>${deck(s,i,items)}<div class="pr">${priceH(p)}</div><ul>${items.map(x=>`<li>${L(x)}</li>`).join('')}</ul><div class="meta"><span>${pl(days,'d')}</span><span>${pl(rev,'r')}</span></div><button class="btn ${i===rec?'y':'ghost'}" data-addt="${s.id}" data-i="${i}">${t('add')}</button></div>`).join('')}</div>
+  <div class="tiers" ${s.tiers.length<3?'style="grid-template-columns:minmax(0,1fr)"':''}>${s.tiers.map(([nm,p,items,days,rev],i)=>`<div class="tier${i===rec?' rec':''}">${i===rec?`<span class="badge">${t('rec')}</span>`:''}<h4>${L(nm)}</h4>${sizeH(s,i)}<div class="pr">${priceH(p)}</div><ul>${items.map(x=>`<li>${L(x)}</li>`).join('')}</ul><div class="meta"><span>${pl(days,'d')}</span><span>${pl(rev,'r')}</span></div><button class="btn ${i===rec?'y':'ghost'}" data-addt="${s.id}" data-i="${i}">${t('add')}</button></div>`).join('')}</div>
   ${s.unit?`<div class="unit"><span>${t('perUnit')}: <b>${fmt(s.unit[1][0][1])}</b> ${t('egp')} / ${L(s.unit[0])}</span>${s.unit[1].slice(1).some((b,j)=>fmt(b[1])!==fmt(s.unit[1][j][1]))?`<span class="steps">${s.unit[1].slice(1).filter((b,j)=>fmt(b[1])!==fmt(s.unit[1][j][1])).map(([m,p])=>`<span>${lang==='ar'?`من ${m}: ${fmt(p)}`:`${m}+: ${fmt(p)}`}</span>`).join('')}</span>`:''}<button class="btn ghost" data-addu="${s.id}" style="min-height:40px">${t('add')}</button></div>`:''}
  </article>`}).join('')+`<article class="svc"><div class="box"><h3>${lang==='ar'?'أعمال أخرى':'Other work'}</h3><p>${lang==='ar'?`بوتات تليجرام وأتمتة: تبدأ من ${fmt(1500)} ${t('egp')}. أدوات ومواقع صغيرة حسب الطلب، والسعر النهائي بعد معرفة حجم العمل.`:`Telegram bots and automation: from ${fmt(1500)} ${t('egp')}. Small custom tools on request. Final price after we see the scope.`}</p><a class="btn ghost" href="https://wa.me/201034267264" target="_blank" rel="noopener" style="width:max-content">WhatsApp</a></div></article>`;
  const ar=lang==='ar';
@@ -737,7 +733,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-addb]');if(b){addLine({k:'b',i:+b.dataset.addb});return}
  const j=e.target.closest('[data-jump]');if(j){$('svc-'+j.dataset.jump).scrollIntoView({behavior:still?'auto':'smooth'});return}
  const s=e.target.closest('[data-smp]');if(s)openLb(SV[s.dataset.smp].smp,+s.dataset.j);
- const dk=e.target.closest('[data-dk]');if(dk)openLb(DECK[dk.dataset.dk],+dk.dataset.j);
+
 });
 
 /* ---------- render: order page ---------- */
