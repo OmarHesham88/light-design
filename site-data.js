@@ -150,8 +150,8 @@ var SITE={
     "Full page management"
    ],
    "d": [
-    "أتولى صفحتك شهريًا: التصميمات والريلز والنصوص والنشر. التصميمات على فيسبوك وإنستجرام، والريلز على تيك توك كمان.",
-    "We run your page every month: designs, reels, copy and posting. Designs go on Facebook and Instagram; reels also go on TikTok."
+    "نمسك صفحتك عنك بالكامل، وأنت مرتاح: التصميمات والريلز والنصوص والنشر كل شهر. التصميمات على فيسبوك وإنستجرام، والريلز على تيك توك كمان.",
+    "We take your page off your hands: designs, reels, copy and posting every month. Designs go on Facebook and Instagram; reels also go on TikTok."
    ],
    "smp": [
     "ld-manage-1",
