@@ -120,8 +120,7 @@ button{cursor:pointer;background:none;border:0}
 @media (max-width:640px){
   .hero{min-height:600px;clip-path:inset(8px round 20px)}
   .fld{flex:1 1 40%}
-  .fld:nth-of-type(3){display:none}
-  .hero-inner{bottom:200px;inset-inline:var(--margin)}
+  .hero-inner{bottom:250px;inset-inline:var(--margin)}
   .hero{--ov:1}
   .hero::after{background:linear-gradient(0deg,rgba(7,5,10,.78) 0%,rgba(7,5,10,.7) 36%,rgba(7,5,10,.2) 62%,transparent 76%)}
   .h1{font-size:clamp(48px,14vw,64px)}
@@ -270,7 +269,7 @@ h2 em{font-style:normal;font-weight:500;color:var(--plum)}
 .menu[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
 .menu[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 @media (max-width:900px){
-  .menu{display:flex}
+  .top .menu{display:flex;order:5;margin-inline-start:0}.top .lightbtn{margin-inline-start:auto}
   .nav.open{display:flex;flex-direction:column;position:absolute;top:60px;inset-inline:0;padding:8px;border-radius:var(--r3)}
   .nav.open a{height:48px;font-size:16px}
 }
@@ -359,7 +358,7 @@ html:not([data-site="next"]) .next-only{display:none!important}
 .foot-links b{font-size:14px;color:var(--ivory)}
 .foot-links a{font-size:14px;color:rgba(247,241,234,.72);min-height:24px}
 .foot-links a:hover{color:var(--gold-hot)}
-@media (max-width:767px){.foot-links{grid-template-columns:1fr 1fr}.top .saved{display:none}}
+@media (max-width:767px){.foot-links{grid-template-columns:1fr 1fr}.top .saved:has(b[hidden]){display:none}}
 @media (min-width:768px){html[data-site="next"] .top{justify-content:flex-start}html[data-site="next"] .top .nav{margin-inline:auto}}
 /* round 15: blur band behind the floating header (same as inner pages); one gold per hero: search circle is ivory */
 .top::before{content:"";position:absolute;inset-inline:calc(-1 * var(--margin));top:-24px;height:112px;z-index:-1;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -411,7 +410,7 @@ html:not([data-site="next"]) .next-only{display:none!important}
 .track:empty{display:none}
 .track.loading{display:block;min-height:1200px}
 .plate{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--plum);font-size:14px;font-weight:600;background:linear-gradient(200deg,rgba(255,244,226,.5),rgba(255,232,200,.42)),url(img/stone.webp) center/cover #e2d3bf}
-.plate .k-ico{width:44px;height:44px;stroke-width:1}
+.plate .k-ico{width:36px;height:36px;stroke-width:1}.plate b{font-size:24px;line-height:1;font-weight:600}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fff;border:1px solid rgba(33,27,29,.1);transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:rgba(116,26,53,.4);box-shadow:0 18px 40px -20px rgba(74,15,33,.5)}
 .c-media{position:relative;aspect-ratio:4/3;overflow:hidden}

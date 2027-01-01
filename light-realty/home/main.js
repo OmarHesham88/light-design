@@ -33,11 +33,11 @@ let HOME = null; // the live feed, inside the Next site only
 const SITE = document.documentElement.dataset.site === "next"; // inside the Next site, cards open the real listing page
 if (SITE) {
   const go = (el, href) => { el.href = href; el.removeAttribute("target"); };
-  go($(".nav-cta"), "/list-your-property"); go($("#emptyAsk"), "/request"); $("#emptyAsk").removeAttribute("target");
+  go($(".nav-cta"), "/list-your-property"); go($(".pill-cta"), "/list-your-property"); go($("#emptyAsk"), "/request"); $("#emptyAsk").removeAttribute("target");
   $("#ownersCta").insertAdjacentHTML("beforebegin", '<a class="btn gold" href="/list-your-property" data-hover>اعرض عقارك</a> ');
   $("#ownersCta").className = "btn ghost";
-  $("#partnersCta").insertAdjacentHTML("beforebegin", '<a class="btn gold" href="/login" data-hover>دخول الشركاء</a> ');
-  $("#partnersCta").className = "btn ghost"; $("#partnersCta").textContent = "عايز حساب لشركتك؟";
+  $("#partnersCta").insertAdjacentHTML("beforebegin", '<a class="btn gold" href="/partners" data-hover>شوف نظام المكاتب</a> ');
+  go($("#partnersCta"), "/login"); $("#partnersCta").className = "btn ghost"; $("#partnersCta").textContent = "عندك حساب؟ ادخل";
   $('.nav a[href="#how"]').insertAdjacentHTML("afterend", '<a href="/map" data-hover>الخريطة</a>');
 }
 const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -62,17 +62,19 @@ function renderHome() {
     + (s.n ? `<a class="btn gold all-go" href="/${deal}" data-hover>شوف كل العقارات ${deal === "sale" ? "للبيع" : "للإيجار"} (${s.n})</a>` : "");
   $("#empty").hidden = !!s.n;
 }
+// the deal and the district have their own places on the card
+const short = (x) => { const s = x.t.replace(/ (للبيع|للإيجار)/, ""); return (x.d && s.replace(new RegExp(` (في|فى|ب)?\\s*${x.d}$`), "")) || s; };
 function cardHtml(x) {
     const facts = [x.a && `${num(x.a)} م²`, x.r && (x.r === 1 ? "غرفة واحدة" : x.r === 2 ? "غرفتين" : `${x.r} ${x.r > 10 ? "غرفة" : "غرف"}`), x.fin && FIN[x.fin]].filter(Boolean).join(" · ");
     const media = x.img
       ? `<img src="${x.img}" alt="${esc(x.t)}" loading="lazy" width="400" height="300"${x.pos ? ` style="object-position:${x.pos}"` : ""}>`
-      : `<span class="plate">${icon(x.kind)}<span>${KIND[x.kind]}</span></span>`;
+      : `<span class="plate">${icon(x.kind)}${x.a ? `<b>${num(x.a)} م²</b>` : ""}<span>${KIND[x.kind]}</span></span>`;
     const open = SITE ? `href="/property/${x.c.toLowerCase()}"` : `href="#" data-sheet="${x.c}"`;
     return `<article class="card">
       <a class="c-link" ${open} aria-label="${esc(x.t)}"></a>
       <div class="c-media">${media}</div>
       ${SITE ? `<button type="button" class="c-save" data-save="${x.c}" aria-pressed="${saved().includes(x.c)}" aria-label="احفظ ${x.c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>` : ""}
-      <div class="c-body"><p class="c-price">${x.p ? fmt(x.p) : "السعر عند الطلب"}${x.p && x.deal === "rent" ? "<small> / شهر</small>" : ""}</p><h3>${esc(x.t.replace(/ (للبيع|للإيجار)/, ""))}</h3><p class="c-facts">${esc(facts)}</p><p class="c-foot"><span>${x.d && !x.t.includes(x.d) ? esc(x.d) : ""}</span><span dir="ltr">${x.c}</span></p></div>
+      <div class="c-body"><p class="c-price">${x.p ? fmt(x.p) : "السعر عند الطلب"}${x.p && x.deal === "rent" ? "<small> / شهر</small>" : ""}</p><h3>${esc(short(x))}</h3><p class="c-facts">${esc(facts)}</p><p class="c-foot"><span>${esc(x.d || x.city)}</span><span dir="ltr">${x.c}</span></p></div>
     </article>`;
 }
 function renderCards(list) {
@@ -81,22 +83,29 @@ function renderCards(list) {
 }
 if (SITE) track.classList.add("loading"); else renderCards(L.filter((x) => x.deal === "sale")); // "بيع" starts pressed
 // inside the Next site the cards and counts come live from the database; the inline list stays as the standalone fallback
+let fillSearch = null;
+const MAXES = { sale: [1e6, 2e6, 3e6, 4e6, 5e6], rent: [3000, 5000, 10000, 20000] };
 if (SITE) fetch("home-listings.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
   if (!data?.rows?.length) throw new Error("no rows");
   HOME = data; L.splice(0, L.length, ...data.rows);
-  const top = data.cities[0]?.slug || "beni-suef";
   // search box: every city and district with its live count; it opens the real results page
-  const sel = $("#q-area"); sel.length = 0;
-  sel.insertAdjacentHTML("beforeend", data.cities.map((c) => `<optgroup label="${esc(c.name)}"><option value="/${c.slug}">كل ${esc(c.name)} (${c.n})</option>${c.districts.map((d) => `<option value="/${c.slug}/${d.slug}">${esc(d.name)} (${d.n})</option>`).join("")}</optgroup>`).join(""));
-  const kind = $("#q-kind"); kind.length = 1;
-  kind.insertAdjacentHTML("beforeend", data.kinds.map((k) => `<option value="${k.k}">${esc(k.name)} (${k.n})</option>`).join(""));
-  $("#search").dataset.top = top;
+  fillSearch = () => {
+  const sel = $("#q-area"), was = sel.value, n = (x) => x.n[deal]; sel.length = 1; // "كل المناطق" stays first
+  sel.insertAdjacentHTML("beforeend", data.cities.filter(n).map((c) => `<optgroup label="${esc(c.name)}"><option value="/${c.slug}">كل ${esc(c.name)} (${n(c)})</option>${c.districts.filter(n).map((d) => `<option value="/${c.slug}/${d.slug}">${esc(d.name)} (${n(d)})</option>`).join("")}</optgroup>`).join(""));
+  const kind = $("#q-kind"), wasK = kind.value; kind.length = 1;
+  kind.insertAdjacentHTML("beforeend", data.kinds.filter(n).sort((a, b) => n(b) - n(a)).map((k) => `<option value="${k.k}">${esc(k.name)} (${n(k)})</option>`).join(""));
+  const max = $("#q-max"); max.length = 1;
+  max.insertAdjacentHTML("beforeend", MAXES[deal].map((m) => `<option value="${m}">${m >= 1e6 ? m / 1e6 + " مليون" : num(m)} ج.م</option>`).join(""));
+  sel.value = was; kind.value = wasK; // keep the choice when the other deal has it too
+  if (sel.selectedIndex < 0) sel.selectedIndex = 0; if (kind.selectedIndex < 0) kind.selectedIndex = 0;
+  };
+  fillSearch();
   track.classList.remove("loading"); runSearch(false);
 }).catch(() => { track.classList.remove("loading"); runSearch(false); });
 // in the Next site the search box goes to the full results page (with counts, filters and pages)
 function siteSearch() {
-  const path = $("#q-area").value || "/" + $("#search").dataset.top, k = $("#q-kind").value, mi = $("#q-max").selectedIndex;
-  const q = new URLSearchParams({ deal, ...(k && k !== "أي نوع" ? { kind: k } : {}), ...(mi && deal === "sale" ? { max: String(mi * 1e6) } : {}) });
+  const area = $("#q-area").value, path = area[0] === "/" ? area : `/${deal}`, k = $("#q-kind").value, m = $("#q-max");
+  const q = new URLSearchParams({ ...(path === `/${deal}` ? {} : { deal }), ...(k && k !== "أي نوع" ? { kind: k } : {}), ...(m.selectedIndex > 0 ? { max: m.value } : {}) });
   demoGo(`${path}?${q}`);
 }
 
@@ -339,7 +348,7 @@ function runSearch(jump = true) {
 $("#search").addEventListener("submit", (e) => { e.preventDefault(); if (HOME) siteSearch(); else runSearch(); });
 $("#emptyReset").addEventListener("click", () => { setDeal("sale"); $("#q-max").disabled = false; $("#q-area").selectedIndex = $("#q-kind").selectedIndex = $("#q-max").selectedIndex = 0; runSearch(false); });
 // rentals have no prices in the posts, so the price filter only applies to sales
-segs.forEach((b) => b.addEventListener("click", () => { const q = $("#q-max"); q.disabled = deal === "rent"; if (q.disabled) q.selectedIndex = 0; }));
+segs.forEach((b) => b.addEventListener("click", () => { if (fillSearch) return fillSearch(); const q = $("#q-max"); q.disabled = deal === "rent"; if (q.disabled) q.selectedIndex = 0; }));
 
 /* listing sheet (the standalone page has no listing pages to open) */
 const sheet = $("#sheet");

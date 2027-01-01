@@ -28,14 +28,15 @@
     if (document.documentElement.dataset.site) return; // the homepage runs its own script
     const b = e.target.closest("button"); if (!b || b.hasAttribute("popovertarget")) return;
     if (b.closest(".room-stage, [data-light-switch]")) return light(true);
-    if (b.closest("[data-live]")) return; // add.html runs the real form
+    if (b.closest("[data-live]")) return; // these run the real forms (add.mjs)
     if (b.dataset.viewPick) { localStorage.setItem("lr-view", b.dataset.viewPick); return view(); }
     const code = (b.getAttribute("aria-label") || "").match(/^(?:احفظ|شيل) (LR-\d+)/)?.[1]; if (code) return save(code);
     const shot = (b.getAttribute("aria-label") || "").match(/^صورة (\d+)$/); if (shot) return photo(b, +shot[1] - 1);
     if (b.closest(".lrm")) return;
+    if (b.dataset.step) { const r = b.parentElement.querySelector("[tabindex]"); return r.scrollBy({ left: -b.dataset.step * r.clientWidth, behavior: "smooth" }); }
     e.preventDefault(); say(FULL);
   }, true);
-  if (!document.documentElement.dataset.site) addEventListener("submit", (e) => { e.preventDefault(); const c = e.target.elements.code; c ? demoGo("/go?code=" + encodeURIComponent(c.value)) : say(FULL); }, true);
+  if (!document.documentElement.dataset.site) addEventListener("submit", (e) => { if (e.target.closest("[data-live]")) return; e.preventDefault(); const c = e.target.elements.code; c ? demoGo("/go?code=" + encodeURIComponent(c.value)) : say(FULL); }, true);
 
   function view() { const v = localStorage.getItem("lr-view") || "m"; document.documentElement.setAttribute("data-view", v); $$("[data-view-pick]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.viewPick === v)); }
   view();
@@ -60,6 +61,9 @@
     $$("button", row).forEach((x, n) => { x.setAttribute("aria-pressed", n === i); x.classList.toggle("ring-2", n === i); x.classList.toggle("ring-glow", n === i); x.classList.toggle("opacity-60", n !== i); });
     row.lastElementChild.textContent = `${i + 1} / ${row.children.length - 1}`;
   }
+
+  // the viewing days, counted from today (components/LeadForm.tsx, TimePick)
+  $$("[data-day]").forEach((n) => { if (n.dataset.day > 1) n.textContent = new Date(Date.now() + n.dataset.day * 864e5).toLocaleDateString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long" }).replace("،", ""); });
 
   // header pills turn light over light sections, as on the real site
   const header = document.querySelector("header.sticky");
