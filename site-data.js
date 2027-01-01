@@ -150,8 +150,8 @@ var SITE={
     "Full page management"
    ],
    "d": [
-    "أتولى صفحتك شهريًا: التصميمات والريلز والنصوص والنشر على إنستجرام وفيسبوك وتيك توك.",
-    "We run your page every month: designs, reels, copy and posting on Instagram, Facebook and TikTok."
+    "أتولى صفحتك شهريًا: التصميمات والريلز والنصوص والنشر. التصميمات على فيسبوك وإنستجرام، والريلز على تيك توك كمان.",
+    "We run your page every month: designs, reels, copy and posting. Designs go on Facebook and Instagram; reels also go on TikTok."
    ],
    "smp": [
     "ld-manage-1",
@@ -311,6 +311,187 @@ var SITE={
        1,
        1,
        1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "reels",
+   "n": [
+    "ريلز وتيك توك",
+    "Reels & TikTok"
+   ],
+   "d": [
+    "فيديو من غير تصميمات: نمنتج الريلز من تصويرك ومعاها كام ستوري، وننشرها لك كل شهر على تيك توك وإنستجرام وفيسبوك.",
+    "Video, no designs: we edit reels from your footage plus a few stories, and post them for you every month on TikTok, Instagram and Facebook."
+   ],
+   "smp": [],
+   "ret": 1,
+   "tiers": [
+    [
+     [
+      "أساسي",
+      "Basic"
+     ],
+     3800,
+     [
+      [
+       "8 ريلز + 4 ستوري في الشهر",
+       "8 reels + 4 stories a month"
+      ],
+      [
+       "مونتاج من تصويرك + نص على الشاشة",
+       "Editing from your footage + on-screen text"
+      ],
+      [
+       "النشر على تيك توك وإنستجرام",
+       "Posting on TikTok and Instagram"
+      ]
+     ],
+     30,
+     2
+    ],
+    [
+     [
+      "فضي",
+      "Silver"
+     ],
+     6000,
+     [
+      [
+       "12 ريل + 8 ستوري في الشهر",
+       "12 reels + 8 stories a month"
+      ],
+      [
+       "أفكار وسكريبت لكل ريل",
+       "Ideas and a script for each reel"
+      ],
+      [
+       "النشر على تيك توك وإنستجرام وفيسبوك",
+       "Posting on TikTok, Instagram and Facebook"
+      ],
+      [
+       "كتابة الوصف والهاشتاج",
+       "Captions and hashtags"
+      ]
+     ],
+     30,
+     3
+    ],
+    [
+     [
+      "ذهبي",
+      "Gold"
+     ],
+     9000,
+     [
+      [
+       "20 ريل + 15 ستوري في الشهر",
+       "20 reels + 15 stories a month"
+      ],
+      [
+       "أفكار وسكريبت + غلاف لكل ريل",
+       "Ideas, script and a cover for each reel"
+      ],
+      [
+       "النشر على 3 منصات في مواعيده",
+       "Scheduled posting on 3 platforms"
+      ],
+      [
+       "تقرير آخر الشهر",
+       "A month-end report"
+      ]
+     ],
+     30,
+     4
+    ]
+   ],
+   "size": {
+    "k": [
+     [
+      "ريل",
+      "ريلز",
+      "Reels"
+     ],
+     [
+      "ستوري",
+      "ستوري",
+      "Stories"
+     ]
+    ],
+    "t": [
+     [
+      8,
+      4
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      20,
+      15
+     ]
+    ],
+    "pub": {
+     "n": [
+      2,
+      3,
+      3
+     ],
+     "p": [
+      [
+       "tt",
+       "ig"
+      ],
+      [
+       "tt",
+       "ig",
+       "fb"
+      ],
+      [
+       "tt",
+       "ig",
+       "fb"
+      ]
+     ],
+     "x": [
+      [
+       "مونتاج",
+       "Editing"
+      ],
+      [
+       "أفكار وسكريبت",
+       "Ideas and script"
+      ],
+      [
+       "النشر في مواعيده",
+       "Scheduled posting"
+      ],
+      [
+       "تقرير آخر الشهر",
+       "Month-end report"
+      ]
+     ],
+     "t": [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       0
       ],
       [
        1,
