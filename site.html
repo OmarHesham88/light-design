@@ -136,6 +136,23 @@ section{padding:96px 0}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .tier{background:var(--card);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
 .tier.rec{box-shadow:inset 0 0 0 2px var(--ink),var(--sh)}
+.tier.mt1,.tier.mt2{isolation:isolate}
+.tier.mt1{background:radial-gradient(120% 55% at 50% 0%,rgba(230,235,245,.16),transparent 62%),linear-gradient(165deg,#2c2e33,#151618 60%,#1c1d20);box-shadow:inset 0 0 0 1.5px rgba(225,230,240,.45),inset 0 1px 0 rgba(255,255,255,.35),0 30px 60px -34px rgba(200,210,230,.35)}
+.tier.mt2{background:radial-gradient(120% 55% at 50% 0%,rgba(255,206,60,.26),transparent 62%),linear-gradient(165deg,#332a0e,#15120a 60%,#1e1909);box-shadow:inset 0 0 0 1.5px rgba(255,210,31,.75),inset 0 1px 0 rgba(255,240,180,.55),0 34px 70px -30px rgba(255,190,0,.5)}
+.tier.mt1::before,.tier.mt2::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:sheen 6s ease-in-out infinite}
+.tier.mt2::before{background-image:linear-gradient(115deg,transparent 40%,rgba(255,236,160,.22) 50%,transparent 60%);animation-duration:4.5s}
+.tier.mt1:hover::before,.tier.mt2:hover::before{animation-duration:1.6s}
+@keyframes sheen{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+.tier.mt1 h4,.tier.mt2 h4{font-size:26px;font-weight:800}
+.tier.mt1 h4{background:linear-gradient(180deg,#ffffff,#a9aeb6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier.mt2 h4{background:linear-gradient(180deg,#fff3b0,#f2b705 70%,#c98a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,200,0,.35))}
+.tier.mt1 h4 small,.tier.mt2 h4 small{-webkit-text-fill-color:var(--mut);filter:none}
+.tier.mt1 .pr{background:linear-gradient(180deg,#fff,#b8bdc5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier.mt2 .pr{background:linear-gradient(180deg,#fff3b0,#f2b705);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier.mt1 .pr small,.tier.mt2 .pr small{-webkit-text-fill-color:var(--mut)}
+.tier.mt2 li::before{filter:drop-shadow(0 0 6px rgba(255,210,31,.6))}
+@media(prefers-reduced-motion:reduce){.tier.mt1::before,.tier.mt2::before{animation:none}}
+html[data-theme=light] .tier.mt1{background:linear-gradient(165deg,#f7f8fa,#dfe2e7);box-shadow:inset 0 0 0 1.5px #b9bec6,0 30px 60px -34px rgba(0,0,0,.35)}html[data-theme=light] .tier.mt2{background:linear-gradient(165deg,#fff8dc,#f6e3a1);box-shadow:inset 0 0 0 1.5px #e0a800,0 34px 70px -30px rgba(224,164,0,.5)}html[data-theme=light] .tier.mt1 h4,html[data-theme=light] .tier.mt1 .pr{background-image:linear-gradient(180deg,#5d636b,#2c2f33)}html[data-theme=light] .tier.mt2 h4,html[data-theme=light] .tier.mt2 .pr{background-image:linear-gradient(180deg,#c98f00,#7a5500)}
 .tier .badge{position:absolute;top:-13px;inset-inline-start:22px;background:var(--y);color:#111;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tier h4{margin:0;font-size:18px}.tier h4 small{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-top:2px}
 .fold{position:relative;height:212px;margin:10px 0 20px;--fg2:#fff}.fold .bk{position:absolute;inset:18px 6% 0;border-radius:6px 18px 18px 18px;background:linear-gradient(160deg,#2a2a2e,#111113);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.fold .bk::before{content:"";position:absolute;top:-14px;inset-inline-start:0;width:38%;height:22px;border-radius:12px 12px 0 0;background:#2a2a2e}
@@ -723,7 +740,7 @@ const drawServices=()=>{
   return `<article class="svc" id="svc-${s.id}">
   <div class="svc-top"><div><span class="eyebrow">${L(s.n)}</span><h3 style="margin-top:8px">${L(s.d)}</h3></div>
   ${s.smp.length?`<div class="samples${s.wide?' wide':''}">${s.smp.map((f,j)=>`<button data-smp="${s.id}" data-j="${j}"><img src="img/t/${f}.webp" alt="${cap(f)}" loading="lazy"></button>`).join('')}</div>`:''}</div>
-  <div class="tiers" ${s.tiers.length<3?'style="grid-template-columns:minmax(0,1fr)"':''}>${s.tiers.map(([nm,p,items,days,rev],i)=>`<div class="tier${i===rec?' rec':''}">${i===rec?`<span class="badge">${t('rec')}</span>`:''}<h4>${s.tiers.length===3?`${L(TN[i])}${L(nm)!==L(TN[i])?`<small>${L(nm)}</small>`:''}`:L(nm)}</h4>${sizeH(s,i)}<div class="pr">${priceH(p)}</div><ul>${items.map(x=>`<li>${L(x)}</li>`).join('')}</ul><div class="meta"><span>${pl(days,'d')}</span><span>${pl(rev,'r')}</span></div><button class="btn ${i===rec?'y':'ghost'}" data-addt="${s.id}" data-i="${i}">${t('add')}</button></div>`).join('')}</div>
+  <div class="tiers" ${s.tiers.length<3?'style="grid-template-columns:minmax(0,1fr)"':''}>${s.tiers.map(([nm,p,items,days,rev],i)=>`<div class="tier${i===rec?' rec':''}${s.tiers.length===3&&i?' mt'+i:''}">${i===rec?`<span class="badge">${t('rec')}</span>`:''}<h4>${s.tiers.length===3?`${L(TN[i])}${L(nm)!==L(TN[i])?`<small>${L(nm)}</small>`:''}`:L(nm)}</h4>${sizeH(s,i)}<div class="pr">${priceH(p)}</div><ul>${items.map(x=>`<li>${L(x)}</li>`).join('')}</ul><div class="meta"><span>${pl(days,'d')}</span><span>${pl(rev,'r')}</span></div><button class="btn ${i===rec?'y':'ghost'}" data-addt="${s.id}" data-i="${i}">${t('add')}</button></div>`).join('')}</div>
   ${s.unit?`<div class="unit"><span>${t('perUnit')}: <b>${fmt(s.unit[1][0][1])}</b> ${t('egp')} / ${L(s.unit[0])}</span>${s.unit[1].slice(1).some((b,j)=>fmt(b[1])!==fmt(s.unit[1][j][1]))?`<span class="steps">${s.unit[1].slice(1).filter((b,j)=>fmt(b[1])!==fmt(s.unit[1][j][1])).map(([m,p])=>`<span>${lang==='ar'?`من ${m}: ${fmt(p)}`:`${m}+: ${fmt(p)}`}</span>`).join('')}</span>`:''}<button class="btn ghost" data-addu="${s.id}" style="min-height:40px">${t('add')}</button></div>`:''}
  </article>`}).join('')+`<article class="svc"><div class="box"><h3>${lang==='ar'?'أعمال أخرى':'Other work'}</h3><p>${lang==='ar'?`بوتات تليجرام وأتمتة: تبدأ من ${fmt(1500)} ${t('egp')}. أدوات ومواقع صغيرة حسب الطلب، والسعر النهائي بعد معرفة حجم العمل.`:`Telegram bots and automation: from ${fmt(1500)} ${t('egp')}. Small custom tools on request. Final price after we see the scope.`}</p><a class="btn ghost" href="https://wa.me/201034267264" target="_blank" rel="noopener" style="width:max-content">WhatsApp</a></div></article>`;
  const ar=lang==='ar';
