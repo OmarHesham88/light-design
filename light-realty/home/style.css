@@ -429,3 +429,24 @@ html:not([data-site="next"]) .next-only{display:none!important}
   .homes-in{padding:88px 12px var(--s6)}
   .c-media{aspect-ratio:3/2}
 }
+
+/* ---------- night theme: the light switch turns the day sections dark too (same key and palette as the inner pages) ---------- */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] :is(.homes,.how,.sheet){--ivory:#171013;--ink:#f3eae2;--muted:#b3a5a1;--plum:#f0bf94;border-color:#3a2b30}
+html[data-theme="dark"] .card,html[data-theme="dark"] .empty-card{background-color:#21171b;border-color:#3a2b30}
+html[data-theme="dark"] .empty-card{background:#21171b}
+html[data-theme="dark"] .shares>section{background:linear-gradient(200deg,rgba(40,26,30,.72),rgba(18,11,14,.86)),url(img/stone.webp) center/cover;border-color:#3a2b30}
+html[data-theme="dark"] .by-kind a{background:rgba(247,241,234,.07)}html[data-theme="dark"] .by-kind a:hover{background:rgba(247,241,234,.14)}
+html[data-theme="dark"] .by-place i{background:linear-gradient(to left,var(--gold),#f6dcae) right/calc(var(--w)*100%) 100% no-repeat,rgba(247,241,234,.12)}
+html[data-theme="dark"] :is(.plate,.sh-plate){background:linear-gradient(200deg,rgba(40,26,30,.62),rgba(18,11,14,.8)),url(img/stone.webp) center/cover #21171b}
+html[data-theme="dark"] .homes .c-save{background:rgba(23,16,19,.85)}
+html[data-theme="dark"] .empty .btn.ghost{background:transparent;border-color:rgba(247,241,234,.3)}
+html[data-theme="dark"] .path .ghost{stroke:rgba(247,241,234,.14)}
+html[data-theme="dark"] .s-img img{filter:brightness(.8)}
+html[data-theme="dark"] .top.on-light :is(.logo,.nav,.menu){background:rgba(16,9,12,.7);color:var(--ivory);border-color:rgba(247,241,234,.14)}
+html[data-theme="dark"] .top.on-light .nav a{color:rgba(247,241,234,.8)}html[data-theme="dark"] .top.on-light .menu span{background:var(--ivory)}
+html[data-theme="dark"] .top.on-light .pill-cta{background:var(--ivory);color:var(--night)}
+.lightbtn{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:var(--pill);color:var(--ivory);background:rgba(11,7,9,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(247,241,234,.12)}
+.lightbtn:hover{color:var(--gold-hot)}
+.lightbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lightbtn .moon,html[data-theme="dark"] .lightbtn .bulb{display:none}html[data-theme="dark"] .lightbtn .moon{display:block}

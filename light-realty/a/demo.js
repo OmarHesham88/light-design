@@ -1,4 +1,4 @@
-// Behaviour of the static show copy (GitHub Pages has no server): lamp, header, saves, gallery, maps. Everything else says so.
+// Behaviour of the static show copy (GitHub Pages has no server): light, header, saves, gallery, maps. Everything else says so.
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)], FILES = new Set(window.DEMO_FILES || []);
   const fileFor = (u) => {
@@ -15,7 +15,7 @@
   const FULL = "دي نسخة عرض، والخطوة دي بتشتغل في النسخة الكاملة";
   // opens a page; when that exact filter isn't in the copy, drops the last filters until one is
   window.demoGo = (u) => {
-    const x = new URL(u, "http://x"), drop = ["page", "by", "sort", "max", "min", "fin", "rooms", "kind"]; let cut = false;
+    const x = new URL(u, "http://x"), drop = ["page", "by", "sort", "max", "min", "fin", "rooms", "band", "kind", "deal"]; let cut = false;
     if (x.pathname === "/go") { x.pathname = "/property/lr-" + (x.searchParams.get("code") || "").replace(/\D/g, "").padStart(4, "0"); x.search = ""; }
     while (!FILES.has(fileFor(x.href))) { const k = drop.find((d) => x.searchParams.get(d)); if (!k) return say(x.pathname.startsWith("/property/") ? "مفيش عقار بالكود ده في نسخة العرض" : FULL); x.searchParams.delete(k); cut = true; }
     if (cut) sessionStorage.setItem("demo-note", "نسخة العرض فيها لحد فلترين مع بعض");
@@ -27,11 +27,12 @@
     const a = e.target.closest("a[href^='/']"); if (a) { e.preventDefault(); return demoGo(a.getAttribute("href")); }
     if (document.documentElement.dataset.site) return; // the homepage runs its own script
     const b = e.target.closest("button"); if (!b || b.hasAttribute("popovertarget")) return;
-    if (b.closest(".room-stage") || (b.getAttribute("role") === "switch" && document.querySelector(".room-lit"))) return lamp();
+    if (b.closest(".room-stage, [data-light-switch]")) return light(true);
+    if (b.closest("[data-live]")) return; // add.html runs the real form
     if (b.dataset.viewPick) { localStorage.setItem("lr-view", b.dataset.viewPick); return view(); }
     const code = (b.getAttribute("aria-label") || "").match(/^(?:احفظ|شيل) (LR-\d+)/)?.[1]; if (code) return save(code);
     const shot = (b.getAttribute("aria-label") || "").match(/^صورة (\d+)$/); if (shot) return photo(b, +shot[1] - 1);
-    if (b.closest(".leaflet-container")) return;
+    if (b.closest(".lrm")) return;
     e.preventDefault(); say(FULL);
   }, true);
   if (!document.documentElement.dataset.site) addEventListener("submit", (e) => { e.preventDefault(); const c = e.target.elements.code; c ? demoGo("/go?code=" + encodeURIComponent(c.value)) : say(FULL); }, true);
@@ -39,11 +40,13 @@
   function view() { const v = localStorage.getItem("lr-view") || "m"; document.documentElement.setAttribute("data-view", v); $$("[data-view-pick]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.viewPick === v)); }
   view();
 
-  function lamp() {
-    const img = document.querySelector(".room-lit"), sw = document.querySelector("header [role=switch]"), on = img.classList.toggle("is-on"), [track, knob] = [sw.children[0], sw.children[0].children[0]];
-    sw.setAttribute("aria-checked", on); sw.lastChild.textContent = on ? "طفّي النور" : "نوّر البيت";
-    ["bg-glow", "shadow-[0_0_24px_rgba(233,184,114,.7)]"].forEach((c) => track.classList.toggle(c, on)); track.classList.toggle("bg-ivory/15", !on); knob.classList.toggle("-translate-x-5", on);
+  // the same switch as components/LightSwitch.tsx
+  function light(flip) {
+    const h = document.documentElement;
+    if (flip) { const v = h.dataset.theme === "dark" ? "light" : "dark"; h.dataset.theme = v; try { localStorage.setItem("lr-theme", v); } catch { /* this visit only */ } dispatchEvent(new Event("lr-theme")); }
+    $$("[data-light-switch]").forEach((b) => b.setAttribute("aria-checked", h.dataset.theme !== "dark"));
   }
+  if (!document.documentElement.dataset.site) light();
 
   const read = () => { try { return JSON.parse(localStorage.getItem("lr-saved") || "[]"); } catch { return []; } };
   function paint() {
@@ -72,22 +75,10 @@
     const empty = $$("main h2, main p").find((x) => x.textContent.includes("مفيش عقارات محفوظة")); (empty?.closest("section, [data-empty]") || empty?.parentElement)?.replaceWith(ul); if (!ul.isConnected) document.querySelector("main").append(ul);
   });
 
-  if (window.L) $$("[data-map]").forEach((el) => {
-    const { pins, center, zoom } = JSON.parse(el.dataset.map); el.textContent = "";
-    const m = L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView(center, zoom); L.control.attribution({ prefix: false }).addTo(m);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
-    const layer = L.layerGroup().addTo(m);
-    const draw = () => {
-      const r = (70 * 360) / (256 * 2 ** m.getZoom()), g = []; layer.clearLayers();
-      for (const p of pins) { const n = g.find((q) => Math.abs(q[0].lat - p.lat) < r * 0.6 && Math.abs(q[0].lng - p.lng) < r); n ? n.push(p) : g.push([p]); }
-      for (const q of g) {
-        const lab = document.createElement("span"); lab.className = "demo-pin"; lab.textContent = q.length === 1 ? q[0].label : q.length === 2 ? "عقارين" : `${q.length} ${q.length <= 10 ? "عقارات" : "عقار"}`;
-        const box = document.createElement("div");
-        q.slice(0, 8).forEach((x) => { const a = document.createElement("a"); a.href = `property--${x.code.toLowerCase()}.html`; a.textContent = x.title; a.style.cssText = "display:block;font-weight:600"; box.append(a); });
-        L.marker([q[0].lat, q[0].lng], { icon: L.divIcon({ className: "", html: lab.outerHTML }) }).bindPopup(box).addTo(layer);
-      }
-    };
-    m.on("zoomend", draw); draw();
+  // the site's own map file; the popups' links are site paths, so the click handler above opens them
+  $$("[data-map]").forEach((el) => {
+    const { data, ...opts } = JSON.parse(el.dataset.map); el.textContent = "";
+    new IntersectionObserver(([e], see) => { if (!e.isIntersecting) return; see.disconnect(); import("../map/lr-map.js").then((m) => m.mountMap(el, data, opts)).catch(() => { el.textContent = "الخريطة مش بتشتغل على المتصفح ده"; }); }, { rootMargin: "300px" }).observe(el);
   });
   paint();
 })();

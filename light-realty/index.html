@@ -14,11 +14,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&text=Light%20the%20way%20home.&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("lr-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="stylesheet" href="home/style.css">
 <link rel="preload" as="image" type="image/avif" href="home/img/hero-night.avif" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" href="home/img/hero-mask.avif" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" href="home/img/hero-lit.avif" fetchpriority="high">
-<meta name="robots" content="noindex"><link rel="stylesheet" href="a/demo.css"><meta property="og:image" content="https://omarhesham88.github.io/light-design/light-realty/og.jpg"></head>
+<meta name="robots" content="noindex"><link rel="stylesheet" href="a/demo.css"><script>try{if(localStorage.getItem("lr-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><meta property="og:image" content="https://omarhesham88.github.io/light-design/light-realty/og.jpg"></head>
 <body>
 
 <div class="loader" id="loader" aria-hidden="true">
@@ -42,6 +43,7 @@
     <a href="#partners" data-hover>للمكاتب</a>
     <a href="#owners" class="nav-cta" data-hover>اعرض عقارك</a>
   </nav>
+  <button class="lightbtn" id="themeBtn" type="button" role="switch" aria-checked="true" aria-label="نور الموقع" data-hover><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulb" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
   <a class="saved next-only" href="saved.html" aria-label="العقارات المحفوظة" data-hover><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="savedN" hidden></b></a>
   <a class="pill-cta" href="#owners" data-hover>اعرض عقارك <span class="arr">↖</span></a>
 </header>

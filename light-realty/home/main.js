@@ -304,10 +304,17 @@ function intro(gl) {
     .from(".scroll-hint", { opacity: 0, duration: 1 }, "<0.3");
 }
 
+/* the site's own light: day or night theme, one key with the inner pages (src/components/LightSwitch.tsx) */
+const themeBtn = $("#themeBtn"), lit = () => document.documentElement.getAttribute("data-theme") !== "dark";
+const setTheme = (on, keep = true) => { document.documentElement.setAttribute("data-theme", on ? "light" : "dark"); themeBtn.setAttribute("aria-checked", on); if (keep) try { localStorage.setItem("lr-theme", on ? "light" : "dark"); } catch { /* this visit only */ } };
+setTheme(lit(), false);
+themeBtn.addEventListener("click", () => setTheme(!lit()));
+
 /* the light switch */
 const sw = $("#switch");
 sw.addEventListener("click", () => {
   S.on = !S.on; sw.setAttribute("aria-checked", S.on);
+  setTheme(S.on); // the house and the site share one light
   if (S.on) gsap.to(".scroll-hint", { opacity: 0, duration: 0.4 });
   $("#switchTxt").textContent = S.on ? "طفّي النور" : "نوّر البيت";
 });
