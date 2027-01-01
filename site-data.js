@@ -154,6 +154,8 @@ var SITE={
     "We run your page every month: designs, reels, copy and posting on Instagram, Facebook and TikTok."
    ],
    "smp": [
+    "ld-manage-1",
+    "ld-manage-2",
     "sx-03",
     "ld-02",
     "sn-06"
@@ -272,7 +274,52 @@ var SITE={
       10,
       8
      ]
-    ]
+    ],
+    "pub": {
+     "n": [
+      2,
+      3,
+      3
+     ],
+     "x": [
+      [
+       "النشر في مواعيده",
+       "Scheduled posting"
+      ],
+      [
+       "كتابة الكلام",
+       "Copywriting"
+      ],
+      [
+       "خطة للشهر",
+       "Monthly plan"
+      ],
+      [
+       "تقرير آخر الشهر",
+       "Month-end report"
+      ]
+     ],
+     "t": [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    }
    }
   },
   {
