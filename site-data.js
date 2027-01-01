@@ -60,6 +60,10 @@ var SITE={
       [
        "كتابة النصوص",
        "Copywriting"
+      ],
+      [
+       "النشر على فيسبوك هدية",
+       "Posting on Facebook, free"
       ]
      ],
      5,
@@ -83,6 +87,10 @@ var SITE={
       [
        "كتابة النصوص وخطة نشر للشهر",
        "Copy and a monthly posting plan"
+      ],
+      [
+       "النشر على فيسبوك هدية",
+       "Posting on Facebook, free"
       ]
      ],
      7,
