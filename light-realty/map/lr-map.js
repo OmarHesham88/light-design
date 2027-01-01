@@ -3,7 +3,7 @@
 import { Map, Marker, NavigationControl, FullscreenControl, AttributionControl, setWorkerUrl } from "../vendor/map/maplibre-gl.mjs";
 setWorkerUrl(new URL("../vendor/map/maplibre-gl-worker.mjs", import.meta.url).href);
 
-const DAY = { bg: "#f4ede5", town: "#efe5da", green: "#dbe4cb", field: "#e8ebd6", water: "#b5d2dd", build: "#e5d8ca", road: "#ffffff", edge: "#dccdc0", main: "#f6d8a6", rail: "#c9b8ad", text: "#5b484a", soft: "#8a7776", halo: "#f8f3ec", spot: "#741a35" };
+const DAY = { bg: "#f4ede5", town: "#efe5da", green: "#dbe4cb", field: "#e8ebd6", water: "#b5d2dd", build: "#e5d8ca", road: "#ffffff", edge: "#dccdc0", main: "#f6d8a6", rail: "#c9b8ad", text: "#5b484a", soft: "#6b5758", halo: "#f8f3ec", spot: "#741a35" };
 const NIGHT = { bg: "#1a1215", town: "#20171b", green: "#1d2a21", field: "#1b231c", water: "#15323f", build: "#2b1f24", road: "#5a4650", edge: "#120b0e", main: "#8d6438", rail: "#3a2b31", text: "#d6c8c0", soft: "#9b8a86", halo: "#140d10", spot: "#f0bf94" };
 const dark = () => document.documentElement.dataset.theme === "dark";
 const NAME = ["coalesce", ["get", "name:ar"], ["get", "name"]];
@@ -32,7 +32,7 @@ function style(spot) {
       road("small-edge", isSmall, c.edge, wide(12, 0.8, 16, 9), 12.5), road("mid-edge", isMid, c.edge, wide(9, 1.4, 16, 15), 9), road("main-edge", isMain, c.edge, wide(6, 1.6, 16, 20)),
       road("small", isSmall, c.road, wide(12, 0.4, 16, 7), 12.5), road("mid", isMid, c.road, wide(9, 0.8, 16, 12), 9), road("main", isMain, c.main, wide(6, 1, 16, 16)),
       ...(ring ? [{ id: "spot", type: "fill", source: "spot", paint: { "fill-color": c.spot, "fill-opacity": 0.14 } }, { id: "spot-line", type: "line", source: "spot", paint: { "line-color": c.spot, "line-width": 2, "line-opacity": 0.7 } }] : []),
-      label("street", "transportation_name", null, wide(13, 10.5, 17, 14), c.soft, { "symbol-placement": "line", "text-max-angle": 30 }, 13),
+      label("street", "transportation_name", null, wide(13, 11.5, 17, 15), c.soft, { "symbol-placement": "line", "text-max-angle": 30 }, 13),
       label("water-name", "water_name", null, 13, dark() ? "#7fb0c4" : "#4a7f93"),
       label("poi", "poi", ["all", ["in", ["get", "class"], ["literal", ["school", "college", "hospital", "town_hall", "stadium", "park", "place_of_worship", "bus", "railway", "shop", "grocery", "police", "library", "museum", "zoo"]]], ["has", "name"]], 11.5, c.soft, { "text-padding": 12 }, 15),
       label("area", "place", ["in", ["get", "class"], ["literal", ["suburb", "neighbourhood", "quarter", "village", "hamlet"]]], wide(11, 11, 16, 16), c.soft, {}, 11),
@@ -56,10 +56,12 @@ const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls)
 export function mountMap(box, data, opts = {}) {
   const link = opts.link ?? ((code) => `/property/${code.toLowerCase()}`), go = opts.go ?? ((h) => h);
   const { items = [], areas = [], cities = [] } = data ?? {};
-  const places = [
+  const all = [
     ...items.filter((i) => i.lat != null).map((i) => ({ lat: i.lat, lng: i.lng, city: i.city, n: 1, items: [i] })),
     ...areas.map((a, n) => ({ lat: a.lat, lng: a.lng, city: a.city, name: a.name, href: a.href, n: a.n, loose: a.loose, items: items.filter((i) => i.lat == null && i.area === n) })).filter((a) => a.items.length),
   ];
+  // homes whose district has no point yet: a button in the corner, not a pin that claims a spot. Alone in their city, they stand at the city.
+  const loose = all.filter((p) => p.loose && all.some((q) => !q.loose && q.city === p.city)), places = all.filter((p) => !loose.includes(p)).map((p) => (p.loose ? { ...p, name: cities[p.city] } : p));
   const bounds = (ps) => { const la = ps.map((p) => p.lat), ln = ps.map((p) => p.lng); return [[Math.min(...ln), Math.min(...la)], [Math.max(...ln), Math.max(...la)]]; };
   const view = places.length > 1 && !opts.spot ? { bounds: bounds(places), fitBoundsOptions: { padding: { top: 60, bottom: 50, left: 60, right: 60 }, maxZoom: 14.5 } }
     : { center: places[0] && !opts.spot ? [places[0].lng, places[0].lat] : [opts.center[1], opts.center[0]], zoom: opts.zoom ?? 13 };
@@ -89,6 +91,13 @@ export function mountMap(box, data, opts = {}) {
     shelf.append(head, row); shelf.hidden = false;
   }
 
+  const corner = el("div");
+  if (loose.length && !opts.spot) {
+    corner.style.cssText = "position:absolute;top:12px;right:12px;z-index:2;display:grid;gap:8px;justify-items:end";
+    for (const p of loose) { const b = el("button", "lrm-pin lrm-many"); b.type = "button"; b.append(el("span", "", p.name), el("b", "", String(p.n))); b.setAttribute("aria-label", `${p.name}: ${count(p.n)}`); b.onclick = () => open(p); corner.append(b); }
+    box.append(corner);
+  }
+
   let marks = [], drawn = null;
   function draw() {
     drawn = map.getZoom();
@@ -96,12 +105,12 @@ export function mountMap(box, data, opts = {}) {
     const groups = [];
     for (const p of places) {
       const at = map.project([p.lng, p.lat]);
-      const near = groups.find((g) => Math.abs(g.at.x - at.x) < 96 && Math.abs(g.at.y - at.y) < 44);
+      const near = groups.find((g) => Math.abs(g.at.x - at.x) < 120 && Math.abs(g.at.y - at.y) < 44);
       if (near) { near.ps.push(p); near.n += p.n; } else groups.push({ at, ps: [p], n: p.n });
     }
     for (const g of groups) {
       const p = g.ps[0], one = g.ps.length === 1, solo = one && !p.name && g.n === 1;
-      const top = [...g.ps].sort((a, b) => Number(!!a.loose) - Number(!!b.loose) || b.n - a.n)[0], whole = g.ps.every((q) => q.city === p.city) && places.every((q) => q.city !== p.city || g.ps.includes(q));
+      const top = [...g.ps].sort((a, b) => b.n - a.n)[0], whole = g.ps.every((q) => q.city === p.city) && places.every((q) => q.city !== p.city || g.ps.includes(q));
       const name = one ? p.name ?? "" : whole ? cities[p.city] : top.name ? `${top.name} وحواليها` : cities[p.city] ?? "";
       const b = el("button", `lrm-pin${solo ? "" : " lrm-many"}${solo && p.items[0].sold ? " lrm-sold" : ""}`); b.type = "button";
       if (solo) b.textContent = p.items[0].label;
@@ -128,5 +137,5 @@ export function mountMap(box, data, opts = {}) {
 
   const theme = () => map.setStyle(style(opts.spot));
   addEventListener("lr-theme", theme);
-  return { map, setPick, fly: (lat, lng, zoom = 14) => map.flyTo({ center: [lng, lat], zoom }), destroy() { removeEventListener("lr-theme", theme); marks.forEach((m) => m.remove()); map.remove(); shelf.remove(); } };
+  return { map, setPick, fly: (lat, lng, zoom = 14) => map.flyTo({ center: [lng, lat], zoom }), destroy() { removeEventListener("lr-theme", theme); marks.forEach((m) => m.remove()); map.remove(); corner.remove(); shelf.remove(); } };
 }
